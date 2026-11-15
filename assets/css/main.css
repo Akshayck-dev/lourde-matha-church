@@ -7087,10 +7087,10 @@ body.nav-open .floating-buttons { display: none !important; }
     margin-bottom: 0 !important;
 }
 
-/* FABs: single call button, anchored with top + dvh (bottom-anchored fixed is misplaced by iOS in-app browsers) */
+/* FABs: WhatsApp + call buttons, anchored with top + dvh (bottom-anchored fixed is misplaced by iOS in-app browsers) — 150px = 54 + 22 gap + 54 + 20 bottom margin */
 .floating-buttons {
-    top: calc(100vh - 74px);
-    top: calc(100dvh - 74px);
+    top: calc(100vh - 150px);
+    top: calc(100dvh - 150px);
     bottom: auto !important;
 }
 
