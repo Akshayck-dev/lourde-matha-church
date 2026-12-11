@@ -1,17 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MODULES } from '../config/modules';
 import { getGalleryAlbums, getGalleryImages, deleteGalleryImage } from '../api/services';
 import { DEMO_NOTE, isDemoMode } from '../api/demo';
-import { asList, apiErrorMessage, formatDateTime } from '../utils/helpers';
+import { asList, apiErrorMessage } from '../utils/helpers';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { ModuleFormModal } from '../components/Crud';
 
 const module = MODULES.galleryImages;
 
 // Gallery images have no global list endpoint — they are listed per album.
+// Add and Edit open as modals over the list — no route change.
 export default function GalleryImagesPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
   const [albums, setAlbums] = useState([]);
   const [albumId, setAlbumId] = useState('');
   const [items, setItems] = useState([]);
@@ -22,6 +21,8 @@ export default function GalleryImagesPage() {
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   const [notice, setNotice] = useState('');
+  // null | { mode: 'add' } | { mode: 'edit', id }
+  const [formModal, setFormModal] = useState(null);
 
   useEffect(() => {
     getGalleryAlbums()
@@ -29,18 +30,7 @@ export default function GalleryImagesPage() {
         const list = asList(res);
         setAlbums(list);
         if (list.length > 0) {
-          // After an add/edit save, ModuleForm passes the record's album
-          // back in the navigation state — open on that album so the
-          // change is visible instead of defaulting to the first album.
-          const wanted = location.state?.albumId;
-          const match =
-            wanted != null ? list.find((a) => String(a.albumId) === String(wanted)) : null;
-          setAlbumId(String(match ? match.albumId : list[0].albumId));
-        }
-        // Consume the one-shot demo notice passed by the form after a save.
-        if (location.state?.demoNotice) setNotice(DEMO_NOTE);
-        if (location.state && (location.state.demoNotice || location.state.albumId != null)) {
-          navigate(location.pathname, { replace: true, state: {} });
+          setAlbumId(String(list[0].albumId));
         }
       })
       .catch((err) => setAlbumsError(apiErrorMessage(err)));
@@ -78,6 +68,18 @@ export default function GalleryImagesPage() {
     }
   };
 
+  // After a successful save the modal closes and the list refreshes in
+  // place, staying on the album the record belongs to.
+  const handleSaved = (savedAlbumId) => {
+    setFormModal(null);
+    if (isDemoMode()) setNotice(DEMO_NOTE);
+    if (savedAlbumId != null && String(savedAlbumId) !== albumId) {
+      setAlbumId(String(savedAlbumId)); // load() runs via the albumId effect
+    } else {
+      load();
+    }
+  };
+
   return (
     <div>
       <div className="page-head">
@@ -87,9 +89,9 @@ export default function GalleryImagesPage() {
             {albumId ? `${items.length} image${items.length === 1 ? '' : 's'} in this album` : 'Pick an album to see its images.'}
           </p>
         </div>
-        <Link className="btn btn-primary" to={`/gallery-images/new${albumId ? `?album=${albumId}` : ''}`}>
+        <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
           + Add Gallery Image
-        </Link>
+        </button>
       </div>
 
       {albumsError ? (
@@ -133,9 +135,9 @@ export default function GalleryImagesPage() {
       ) : albumId && items.length === 0 ? (
         <div className="empty-state">
           <p>No images in this album yet.</p>
-          <Link className="btn btn-primary" to={`/gallery-images/new?album=${albumId}`}>
+          <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
             + Add Gallery Image
-          </Link>
+          </button>
         </div>
       ) : albumId ? (
         <div className="table-wrap">
@@ -164,7 +166,7 @@ export default function GalleryImagesPage() {
                     <button
                       type="button"
                       className="btn btn-small"
-                      onClick={() => navigate(`/gallery-images/${item.galleryImageId}/edit?album=${albumId}`)}
+                      onClick={() => setFormModal({ mode: 'edit', id: item.galleryImageId })}
                     >
                       Edit
                     </button>
@@ -181,6 +183,18 @@ export default function GalleryImagesPage() {
             </tbody>
           </table>
         </div>
+      ) : null}
+
+      {formModal ? (
+        <ModuleFormModal
+          key={formModal.mode === 'edit' ? `edit-${formModal.id}` : 'add'}
+          module={module}
+          id={formModal.mode === 'edit' ? formModal.id : null}
+          listArgs={albumId ? [Number(albumId)] : []}
+          defaultAlbumId={albumId ? Number(albumId) : null}
+          onClose={() => setFormModal(null)}
+          onSaved={handleSaved}
+        />
       ) : null}
 
       {deleting ? (

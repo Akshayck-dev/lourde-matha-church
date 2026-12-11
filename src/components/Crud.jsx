@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getGalleryAlbums, getGalleryImages } from '../api/services';
 import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import {
@@ -7,6 +6,7 @@ import {
   isoToLocalInput, localInputToIso, isoToDateInput, dateInputToIso,
 } from '../utils/helpers';
 import ConfirmDialog from './ConfirmDialog';
+import Modal from './Modal';
 import {
   Field, TextInput, TextArea, NumberInput, Checkbox,
   DateTimeInput, DateInput, DatalistInput, MediaField,
@@ -23,11 +23,10 @@ function cellValue(item, col) {
 }
 
 // ---------------------------------------------------------------------------
-// List page for a module (table + Add / Edit / Delete).
+// List page for a module (table + Add / Edit / Delete). Add and Edit open
+// as modals over the list — no route change, no page navigation.
 // ---------------------------------------------------------------------------
 export function ModuleList({ module }) {
-  const navigate = useNavigate();
-  const location = useLocation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -35,16 +34,8 @@ export function ModuleList({ module }) {
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-
-  // Consume the one-shot demo notice passed by the form after a save.
-  useEffect(() => {
-    if (location.state?.demoNotice) {
-      setNotice(DEMO_NOTE);
-      navigate(location.pathname, { replace: true, state: {} });
-    }
-    // Run once on mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // null | { mode: 'add' } | { mode: 'edit', id }
+  const [formModal, setFormModal] = useState(null);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -76,6 +67,13 @@ export function ModuleList({ module }) {
     }
   };
 
+  // After a successful save the modal closes and the list refreshes in place.
+  const handleSaved = () => {
+    setFormModal(null);
+    if (isDemoMode()) setNotice(DEMO_NOTE);
+    load();
+  };
+
   return (
     <div>
       <div className="page-head">
@@ -87,9 +85,9 @@ export function ModuleList({ module }) {
           <button type="button" className="btn btn-secondary" onClick={load} disabled={loading}>
             Refresh
           </button>
-          <Link className="btn btn-primary" to={`${module.path}/new`}>
+          <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
             + Add {module.singular}
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -113,9 +111,9 @@ export function ModuleList({ module }) {
       ) : items.length === 0 ? (
         <div className="empty-state">
           <p>No {module.label.toLowerCase()} yet.</p>
-          <Link className="btn btn-primary" to={`${module.path}/new`}>
+          <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
             + Add {module.singular}
-          </Link>
+          </button>
         </div>
       ) : (
         <div className="table-wrap">
@@ -140,7 +138,7 @@ export function ModuleList({ module }) {
                     <button
                       type="button"
                       className="btn btn-small"
-                      onClick={() => navigate(`${module.path}/${item[module.idField]}/edit`)}
+                      onClick={() => setFormModal({ mode: 'edit', id: item[module.idField] })}
                     >
                       Edit
                     </button>
@@ -158,6 +156,16 @@ export function ModuleList({ module }) {
           </table>
         </div>
       )}
+
+      {formModal ? (
+        <ModuleFormModal
+          key={formModal.mode === 'edit' ? `edit-${formModal.id}` : 'add'}
+          module={module}
+          id={formModal.mode === 'edit' ? formModal.id : null}
+          onClose={() => setFormModal(null)}
+          onSaved={handleSaved}
+        />
+      ) : null}
 
       {deleting ? (
         <ConfirmDialog
@@ -177,7 +185,10 @@ export function ModuleList({ module }) {
 }
 
 // ---------------------------------------------------------------------------
-// Add / Edit form for a module. PUT includes the record ID; POST omits it.
+// Add / Edit form for a module, rendered as a modal over the list.
+// PUT includes the record ID; POST omits it. The component is mounted fresh
+// on every open (keyed by the caller), so Add is always empty and Edit
+// always shows the record's current values — no stale data.
 // ---------------------------------------------------------------------------
 function defaultValue(field) {
   switch (field.type) {
@@ -238,8 +249,7 @@ function buildPayload(module, values, record) {
   return record ? { ...record, ...payload } : payload;
 }
 
-export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null }) {
-  const navigate = useNavigate();
+export function ModuleFormModal({ module, id, listArgs = [], defaultAlbumId = null, onClose, onSaved }) {
   const isEdit = id != null;
   const [values, setValues] = useState(() => {
     const initial = {};
@@ -294,19 +304,10 @@ export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null })
       const payload = buildPayload(module, values, record);
       if (isEdit) await module.update(payload);
       else await module.create(payload);
-      // In demo mode the list shows a "changes are not saved" note. For
-      // Gallery Images also pass the album back so the list opens on the
-      // album the record belongs to (it otherwise defaults to the first
-      // album and the change would not be visible).
-      if (isDemoMode()) {
-        const state = { demoNotice: true };
-        if (module.key === 'galleryImages') {
-          state.albumId = values.albumId ?? record?.albumId ?? null;
-        }
-        navigate(module.path, { state });
-      } else {
-        navigate(module.path);
-      }
+      // The caller closes the modal and refreshes its list in place. For
+      // Gallery Images the saved album is passed back so the list can stay
+      // on the album the record belongs to.
+      onSaved(module.key === 'galleryImages' ? (values.albumId ?? record?.albumId ?? null) : undefined);
     } catch (err) {
       setError(apiErrorMessage(err));
     } finally {
@@ -314,98 +315,93 @@ export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null })
     }
   };
 
-  if (loading) return <p className="muted">Loading…</p>;
-  if (loadError) {
-    return (
-      <div>
-        <div className="alert alert-error">{loadError}</div>
-        <button type="button" className="btn btn-secondary" onClick={() => navigate(module.path)}>
-          Back to {module.label}
-        </button>
-      </div>
-    );
-  }
+  const title = `${isEdit ? 'Edit' : 'Add'} ${module.singular}`;
 
   return (
-    <div>
-      <div className="page-head">
+    <Modal title={title} subtitle={isEdit ? `ID ${id}` : null} onClose={onClose} wide>
+      {loading ? (
+        <p className="muted">Loading…</p>
+      ) : loadError ? (
         <div>
-          <h1>
-            {isEdit ? 'Edit' : 'Add'} {module.singular}
-          </h1>
-          {isEdit ? <p className="muted">ID {id}</p> : null}
+          <div className="alert alert-error">{loadError}</div>
+          <div className="modal-actions">
+            <button type="button" className="btn btn-secondary" onClick={onClose}>
+              Close
+            </button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          {module.fields.map((field) => (
+            <Field key={field.name} label={field.label} hint={field.hint} required={field.required}>
+              {field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'url' ? (
+                <TextInput
+                  type={field.type}
+                  name={field.name}
+                  value={values[field.name]}
+                  onChange={set(field.name)}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                />
+              ) : field.type === 'textarea' ? (
+                <TextArea
+                  name={field.name}
+                  value={values[field.name]}
+                  onChange={set(field.name)}
+                  rows={field.rows || 4}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                />
+              ) : field.type === 'datetime' ? (
+                <DateTimeInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+              ) : field.type === 'date' ? (
+                <DateInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+              ) : field.type === 'number' ? (
+                <NumberInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+              ) : field.type === 'checkbox' ? (
+                <Checkbox checked={values[field.name]} onChange={set(field.name)} label={field.label} />
+              ) : field.type === 'datalist' ? (
+                <DatalistInput
+                  name={field.name}
+                  value={values[field.name]}
+                  onChange={set(field.name)}
+                  options={field.options || []}
+                  required={field.required}
+                  placeholder={field.placeholder}
+                />
+              ) : field.type === 'media' ? (
+                <MediaField value={values[field.name]} onChange={set(field.name)} />
+              ) : field.type === 'album' ? (
+                <select
+                  className="input"
+                  name={field.name}
+                  value={values[field.name] ?? ''}
+                  onChange={(e) => set(field.name)(e.target.value === '' ? null : Number(e.target.value))}
+                  required={field.required}
+                >
+                  <option value="">Select an album…</option>
+                  {albums.map((a) => (
+                    <option key={a.albumId} value={a.albumId}>
+                      {a.albumName} (ID {a.albumId})
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+            </Field>
+          ))}
 
-      <form onSubmit={handleSubmit} className="card form-card">
-        {module.fields.map((field) => (
-          <Field key={field.name} label={field.label} hint={field.hint} required={field.required}>
-            {field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'url' ? (
-              <TextInput
-                type={field.type}
-                name={field.name}
-                value={values[field.name]}
-                onChange={set(field.name)}
-                required={field.required}
-                placeholder={field.placeholder}
-              />
-            ) : field.type === 'textarea' ? (
-              <TextArea
-                name={field.name}
-                value={values[field.name]}
-                onChange={set(field.name)}
-                rows={field.rows || 4}
-                required={field.required}
-                placeholder={field.placeholder}
-              />
-            ) : field.type === 'datetime' ? (
-              <DateTimeInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-            ) : field.type === 'date' ? (
-              <DateInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-            ) : field.type === 'number' ? (
-              <NumberInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-            ) : field.type === 'checkbox' ? (
-              <Checkbox checked={values[field.name]} onChange={set(field.name)} label={field.label} />
-            ) : field.type === 'datalist' ? (
-              <DatalistInput
-                name={field.name}
-                value={values[field.name]}
-                onChange={set(field.name)}
-                options={field.options || []}
-                required={field.required}
-                placeholder={field.placeholder}
-              />
-            ) : field.type === 'media' ? (
-              <MediaField value={values[field.name]} onChange={set(field.name)} />
-            ) : field.type === 'album' ? (
-              <select
-                className="input"
-                value={values[field.name] ?? ''}
-                onChange={(e) => set(field.name)(e.target.value === '' ? null : Number(e.target.value))}
-                required={field.required}
-              >
-                <option value="">Select an album…</option>
-                {albums.map((a) => (
-                  <option key={a.albumId} value={a.albumId}>
-                    {a.albumName} (ID {a.albumId})
-                  </option>
-                ))}
-              </select>
-            ) : null}
-          </Field>
-        ))}
+          {error ? <div className="alert alert-error">{error}</div> : null}
 
-        {error ? <div className="alert alert-error">{error}</div> : null}
-
-        <div className="form-actions">
-          <button type="button" className="btn btn-secondary" onClick={() => navigate(module.path)} disabled={saving}>
-            Cancel
-          </button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
-            {saving ? 'Saving…' : isEdit ? 'Save changes' : `Add ${module.singular}`}
-          </button>
-        </div>
-      </form>
-    </div>
+          <div className="form-actions">
+            <button type="button" className="btn btn-secondary" onClick={onClose} disabled={saving}>
+              Cancel
+            </button>
+            <button type="submit" className="btn btn-primary" disabled={saving}>
+              {saving ? 'Saving…' : isEdit ? 'Save changes' : `Add ${module.singular}`}
+            </button>
+          </div>
+        </form>
+      )}
+    </Modal>
   );
 }

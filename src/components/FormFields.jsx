@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { getMediaAssets, uploadMedia } from '../api/services';
 import { asList, apiErrorMessage, mediaUrl, isImageFile } from '../utils/helpers';
+import Modal from './Modal';
 
 // Shared field inputs for module forms.
 export function Field({ label, hint, required, children }) {
@@ -239,21 +239,16 @@ export function MediaPicker({ value, onSelect, onClose }) {
     }
   };
 
-  // Rendered in a portal at document.body: the picker is opened from
-  // inside edit forms, and a <form> nested inside another <form> is
+  // Rendered in a portal at document.body (via Modal): the picker is opened
+  // from inside edit forms, and a <form> nested inside another <form> is
   // invalid HTML — the browser then submits the upload natively (full
   // page reload, upload never runs) instead of calling onSubmit. The
   // portal also keeps Enter in the search box from submitting the
-  // outer edit form.
-  return createPortal(
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal modal-large" role="dialog" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-head">
-          <h3 className="modal-title">Choose image</h3>
-          <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Close">
-            ✕
-          </button>
-        </div>
+  // outer edit form. Sharing the Modal component also gives the picker
+  // the same ESC / backdrop / focus behaviour, with ESC closing the
+  // topmost modal first (the picker, not the form behind it).
+  return (
+    <Modal title="Choose image" onClose={onClose} wide>
         <div className="tabs">
           <button type="button" className={`tab${tab === 'choose' ? ' active' : ''}`} onClick={() => setTab('choose')}>
             Media Library
@@ -340,8 +335,6 @@ export function MediaPicker({ value, onSelect, onClose }) {
             </div>
           </form>
         )}
-      </div>
-    </div>,
-    document.body
+    </Modal>
   );
 }
