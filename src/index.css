@@ -139,6 +139,12 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; backgr
 .alert { padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 14px; }
 .alert-error { background: var(--danger-bg); color: #991b1b; border: 1px solid #fecaca; }
 .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+.alert-info { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ---------- Demo mode ---------- */
+.demo-banner { background: #f59e0b; color: #451a03; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-align: center; padding: 8px 16px; }
+.badge-demo { background: #fef3c7; color: #92400e; }
+.demo-hint { margin-top: 16px; padding: 12px 14px; border: 1px dashed var(--border); border-radius: 8px; background: #fffbeb; color: #92400e; font-size: 0.88rem; line-height: 1.6; }
 .empty-state { background: #fff; border: 1px dashed var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; color: var(--muted); }
 .empty-state .btn { margin-top: 12px; }
 

@@ -6,6 +6,7 @@ import {
 } from '../api/services';
 import { asList } from '../utils/helpers';
 import { API_BASE_URL } from '../api/client';
+import { isDemoMode } from '../api/demo';
 
 const CARDS = [
   { label: 'News', path: '/news', fetch: getNews },
@@ -60,6 +61,8 @@ export default function Dashboard() {
         </div>
         {loading ? (
           <span className="muted">Checking…</span>
+        ) : isDemoMode() ? (
+          <span className="badge badge-demo">Demo mode — sample data, not connected to the real API</span>
         ) : failed.length === CARDS.length ? (
           <span className="badge badge-no">Unreachable — the API is not responding. Content cannot be loaded or saved until it is back.</span>
         ) : failed.length > 0 ? (

@@ -71,10 +71,11 @@ export function formatFileSize(bytes) {
 }
 
 // MediaAsset filePath is relative (e.g. /uploads/church/banner.jpg) — resolve
-// it against the API host. Absolute URLs pass through unchanged.
+// it against the API host. Absolute URLs, blob: URLs (demo uploads) and
+// data: URLs pass through unchanged.
 export function mediaUrl(filePath) {
   if (!filePath) return '';
-  if (/^https?:\/\//i.test(filePath)) return filePath;
+  if (/^(https?:|blob:|data:)/i.test(filePath)) return filePath;
   const base = API_BASE_URL.replace(/\/$/, '');
   const path = filePath.startsWith('/') ? filePath : `/${filePath}`;
   return `${base}${path}`;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getGalleryAlbums } from '../api/services';
+import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import {
   asList, apiErrorMessage, formatDateTime, formatDate,
   isoToLocalInput, localInputToIso, isoToDateInput, dateInputToIso,
@@ -26,12 +27,24 @@ function cellValue(item, col) {
 // ---------------------------------------------------------------------------
 export function ModuleList({ module }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+
+  // Consume the one-shot demo notice passed by the form after a save.
+  useEffect(() => {
+    if (location.state?.demoNotice) {
+      setNotice(DEMO_NOTE);
+      navigate(location.pathname, { replace: true, state: {} });
+    }
+    // Run once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -54,6 +67,7 @@ export function ModuleList({ module }) {
     try {
       await module.remove(deleting[module.idField]);
       setDeleting(null);
+      if (isDemoMode()) setNotice(DEMO_NOTE);
       load();
     } catch (err) {
       setDeleteError(apiErrorMessage(err));
@@ -82,6 +96,15 @@ export function ModuleList({ module }) {
       {error ? (
         <div className="alert alert-error">
           {error} <button type="button" className="btn btn-ghost" onClick={load}>Retry</button>
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div className="alert alert-info">
+          {notice}
+          <button type="button" className="btn btn-ghost" onClick={() => setNotice('')} aria-label="Dismiss">
+            ✕
+          </button>
         </div>
       ) : null}
 
@@ -269,7 +292,8 @@ export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null })
       const payload = buildPayload(module, values, record);
       if (isEdit) await module.update(payload);
       else await module.create(payload);
-      navigate(module.path);
+      // In demo mode the list shows a "changes are not saved" note.
+      navigate(module.path, isDemoMode() ? { state: { demoNotice: true } } : undefined);
     } catch (err) {
       setError(apiErrorMessage(err));
     } finally {
