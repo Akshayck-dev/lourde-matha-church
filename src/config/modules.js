@@ -40,7 +40,7 @@ export const MODULES = {
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
       { name: 'shortDescription', label: 'Short Description', type: 'text' },
-      { name: 'description', label: 'Description', type: 'textarea', rows: 6 },
+      { name: 'description', label: 'Description', type: 'textarea', rows: 3 },
       { name: 'featuredImageId', label: 'Featured Image', type: 'media' },
       { name: 'publishedDate', label: 'Published Date', type: 'datetime' },
       { name: 'isPublished', label: 'Published', type: 'checkbox' },
@@ -71,7 +71,7 @@ export const MODULES = {
     ],
     fields: [
       { name: 'title', label: 'Title', type: 'text', required: true },
-      { name: 'description', label: 'Description', type: 'textarea', rows: 5 },
+      { name: 'description', label: 'Description', type: 'textarea', rows: 3 },
       { name: 'eventImageId', label: 'Event Image', type: 'media' },
       { name: 'startDate', label: 'Start Date', type: 'datetime' },
       { name: 'endDate', label: 'End Date', type: 'datetime' },

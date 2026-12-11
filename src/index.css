@@ -250,7 +250,7 @@ a.card:hover { border-color: #b48c4f; box-shadow: 0 5px 16px #15273b0c; }
 .toolbar input { width: min(100%, 270px); }
 .tablewrap, .table-wrap { overflow: auto; }
 table, .table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-size: 0.92rem; }
-th, td { padding: 13px 15px; border-top: 1px solid var(--line); vertical-align: middle; }
+th, td { padding: 13px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
 th, .table th {
   background: #f7f8fa;
   color: var(--muted);
@@ -262,7 +262,13 @@ tbody tr:hover { background: #f8fafc; }
 td:nth-child(2) { font-weight: 650; }
 td .identity { white-space: normal; min-width: 145px; }
 .col-actions { white-space: nowrap; text-align: right; }
-.col-actions .btn + .btn { margin-left: 6px; }
+/* No margin between row buttons: the .actions flex gap already spaces
+   them — the legacy margin double-spaced them and cost width. */
+/* Row action buttons stay on one line — the shared .actions flex container
+   wraps by default, which stacked Edit above Delete on wide tables
+   (Notifications, 9 columns). Scoped to table cells so the page-head
+   and modal-footer .actions can still wrap on narrow screens. */
+.col-actions .actions { flex-wrap: nowrap; }
 .identity { display: flex; gap: 9px; align-items: center; }
 
 /* ---------- Badges / alerts / states ---------- */
@@ -328,7 +334,7 @@ td .identity { white-space: normal; min-width: 145px; }
 .field-row { display: grid; gap: 13px; align-items: start; }
 .field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-textarea.input { resize: vertical; min-height: 90px; }
+textarea.input { resize: vertical; min-height: 72px; }
 .checkbox-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; padding: 6px 0; }
 .checkbox-row input { width: 17px; height: 17px; min-height: auto; accent-color: var(--navy); }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
@@ -373,7 +379,7 @@ textarea.input { resize: vertical; min-height: 90px; }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0; }
 .modal-title { font-size: 18px; }
 .modal-close { flex-shrink: 0; width: 36px; height: 36px; padding: 0; border-radius: 8px; font-size: 15px; }
-.modal-form-body { overflow-y: auto; min-height: 0; margin-top: 14px; }
+.modal-form-body { overflow-y: auto; min-height: 0; margin-top: 14px; padding-bottom: 16px; }
 .modal-foot {
   flex-shrink: 0;
   display: flex;
