@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getMediaAssets, uploadMedia, deleteMediaAsset } from '../api/services';
-import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import {
   asList, apiErrorMessage, mediaUrl, isImageFile, formatFileSize, formatDate,
 } from '../utils/helpers';
@@ -18,7 +17,6 @@ export default function MediaLibrary() {
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const [notice, setNotice] = useState('');
 
   const load = useCallback(() => {
     setLoading(true);
@@ -42,19 +40,13 @@ export default function MediaLibrary() {
     try {
       const res = await uploadMedia(file, altText);
       const data = res.data?.data || res.data;
-      setUploadOk(
-        `Uploaded: ${data?.fileName || file.name} (Media ID ${data?.mediaId ?? '?'})${
-          isDemoMode() ? ` — ${DEMO_NOTE}.` : ''
-        }`
-      );
+      setUploadOk(`Uploaded: ${data?.fileName || file.name} (Media ID ${data?.mediaId ?? '?'})`);
       setFile(null);
       setAltText('');
       e.target.reset();
       load();
     } catch (err) {
-      setUploadError(
-        `${apiErrorMessage(err)} UploadMedia is a proposed backend endpoint and may not be implemented yet.`
-      );
+      setUploadError(apiErrorMessage(err));
     } finally {
       setUploading(false);
     }
@@ -68,7 +60,6 @@ export default function MediaLibrary() {
       // Existing route: deletes the media record only (not the physical file).
       await deleteMediaAsset(deleting.mediaId);
       setDeleting(null);
-      if (isDemoMode()) setNotice(DEMO_NOTE);
       load();
     } catch (err) {
       setDeleteError(apiErrorMessage(err));
@@ -119,26 +110,9 @@ export default function MediaLibrary() {
           </button>
         </div>
         <p className="muted small">
-          {isDemoMode() ? (
-            <>Demo mode: the file is kept in memory for this session only — nothing is uploaded.</>
-          ) : (
-            <>
-              Upload uses POST /UploadMedia (multipart/form-data). It is a proposed endpoint —
-              if the backend has not implemented it yet, the upload will fail with the API
-              error shown above.
-            </>
-          )}
+          Upload uses POST /UploadMedia (multipart/form-data).
         </p>
       </form>
-
-      {notice ? (
-        <div className="alert alert-info mt-16">
-          {notice}
-          <button type="button" className="btn btn-ghost" onClick={() => setNotice('')} aria-label="Dismiss">
-            ✕
-          </button>
-        </div>
-      ) : null}
 
       {error ? (
         <div className="alert alert-error mt-16">

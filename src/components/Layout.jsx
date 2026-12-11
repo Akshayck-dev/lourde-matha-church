@@ -1,13 +1,12 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { NAV_ITEMS } from '../config/modules';
-import { DEMO_NOTE, isDemoMode, disableDemoMode } from '../api/demo';
+import { TOKEN_KEY } from '../api/client';
 
 export default function Layout() {
   const navigate = useNavigate();
 
   const logout = () => {
-    // Clears both the token and the demo flag.
-    disableDemoMode();
+    localStorage.removeItem(TOKEN_KEY);
     navigate('/login');
   };
 
@@ -44,9 +43,6 @@ export default function Layout() {
           <span className="topbar-title">Church CMS</span>
           <span className="topbar-note">lourdemathathalayanad.in</span>
         </header>
-        {isDemoMode() ? (
-          <div className="demo-banner">DEMO MODE — sample data · {DEMO_NOTE}</div>
-        ) : null}
         <main className="content">
           <Outlet />
         </main>

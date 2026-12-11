@@ -5,28 +5,16 @@ Church CMS API (live prefix `/Church` — the API guide says `/api/Church`, but
 that 404s on the live API; verified 2026-12-11) documented in the
 [Lourde Matha Church Website CMS — API Integration Guide](https://docs.google.com/document/d/1XablM0prDAJGFyOWBrOgC-LuCdu2QVFe6jHB-CsKF-Q/edit).
 
-## Demo mode (view the panel while the API is unreachable)
+## Production only — no demo mode
 
-No backend needed. On the login page, click **View demo panel**, or sign in
-with:
-
-| | |
-|---|---|
-| Email | `demo@lourdematha` |
-| Password | `demo123` |
-
-Demo mode is client-side only: the service layer serves realistic sample data
-from `src/api/mockData.js` (real hero slides, real ticker texts, the real
-vicar) and makes **no network calls at all**. Adds, edits, deletes and uploads
-update an in-memory copy for the current session and the UI shows
-“Demo mode — changes are not saved”; reloading the page resets everything.
-A `DEMO MODE — sample data` banner shows on every authenticated page, and
-logging out clears the demo flag. No real credentials or tokens are used.
-
-**Remove demo mode before production use**: delete `src/api/demo.js` and
-`src/api/mockData.js`, remove the demo branches in `src/api/services.js`,
-the demo login in `src/pages/Login.jsx`, and the banner in
-`src/components/Layout.jsx`.
+This panel talks to the real API only. Sign in with the admin credentials
+provided by the backend team; there is no demo login and no sample data.
+(Demo mode was removed 2026-12-11, once the real API was live and the real
+login verified: `src/api/demo.js` and `src/api/mockData.js` deleted, demo
+branches removed from `src/api/services.js`, `src/pages/Login.jsx`,
+`src/components/Layout.jsx`, `src/components/Crud.jsx`,
+`src/pages/GalleryImagesPage.jsx` and `src/pages/MediaLibrary.jsx`, and the
+API status card removed from the Dashboard.)
 
 ## Setup
 

@@ -1,18 +1,6 @@
 import axios from 'axios';
 import { api, API_BASE_URL } from './client';
-import { isDemoMode } from './demo';
 import { asList } from '../utils/helpers';
-import {
-  demoList, demoListGalleryImages, demoCreate, demoUpdate, demoDelete, demoUpload,
-} from './mockData';
-
-// ---------------------------------------------------------------------------
-// Demo mode: when the demo flag is set, every service below returns data from
-// the in-memory mock store (src/api/mockData.js) and makes NO network call at
-// all. Responses keep the axios shape ({ data }) so the UI is unchanged.
-// The write-payload transform below runs ONLY on the live-API branch.
-// ---------------------------------------------------------------------------
-const demoOk = (value) => Promise.resolve({ data: value });
 
 // ---------------------------------------------------------------------------
 // Write-payload transform (live API only).
@@ -89,8 +77,7 @@ async function prepareWritePayload(moduleKey, data) {
 
 // ---------------------------------------------------------------------------
 // Auth — NOTE: GenerateToken is NOT under /Church, so it uses the API root
-// directly. (Demo login is checked client-side in Login.jsx before this is
-// ever called.)
+// directly.
 // ---------------------------------------------------------------------------
 export const login = (email, password) =>
   axios.post(`${API_BASE_URL}/User/GenerateToken`, { email, password });
@@ -98,126 +85,82 @@ export const login = (email, password) =>
 // ---------------------------------------------------------------------------
 // News
 // ---------------------------------------------------------------------------
-export const getNews = () => (isDemoMode() ? demoOk(demoList('news')) : api.get('/GetNews'));
+export const getNews = () => api.get('/GetNews');
 export const addNews = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('news', data))
-    : prepareWritePayload('news', data).then((payload) => api.post('/AddNews', payload)));
+  prepareWritePayload('news', data).then((payload) => api.post('/AddNews', payload));
 export const updateNews = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('news', data))
-    : prepareWritePayload('news', data).then((payload) => api.put('/UpdateNews', payload)));
-export const deleteNews = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('news', id)) : api.delete(`/DeleteNews/${id}`));
+  prepareWritePayload('news', data).then((payload) => api.put('/UpdateNews', payload));
+export const deleteNews = (id) => api.delete(`/DeleteNews/${id}`);
 
 // ---------------------------------------------------------------------------
 // Events
 // ---------------------------------------------------------------------------
-export const getEvents = () => (isDemoMode() ? demoOk(demoList('events')) : api.get('/GetEvents'));
+export const getEvents = () => api.get('/GetEvents');
 export const addEvent = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('events', data))
-    : prepareWritePayload('events', data).then((payload) => api.post('/AddEvent', payload)));
+  prepareWritePayload('events', data).then((payload) => api.post('/AddEvent', payload));
 export const updateEvent = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('events', data))
-    : prepareWritePayload('events', data).then((payload) => api.put('/UpdateEvent', payload)));
-export const deleteEvent = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('events', id)) : api.delete(`/DeleteEvent/${id}`));
+  prepareWritePayload('events', data).then((payload) => api.put('/UpdateEvent', payload));
+export const deleteEvent = (id) => api.delete(`/DeleteEvent/${id}`);
 
 // ---------------------------------------------------------------------------
 // Notifications
 // ---------------------------------------------------------------------------
-export const getNotifications = () =>
-  (isDemoMode() ? demoOk(demoList('notifications')) : api.get('/GetNotifications'));
+export const getNotifications = () => api.get('/GetNotifications');
 export const addNotification = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('notifications', data))
-    : prepareWritePayload('notifications', data).then((payload) => api.post('/AddNotification', payload)));
+  prepareWritePayload('notifications', data).then((payload) => api.post('/AddNotification', payload));
 export const updateNotification = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('notifications', data))
-    : prepareWritePayload('notifications', data).then((payload) => api.put('/UpdateNotification', payload)));
-export const deleteNotification = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('notifications', id)) : api.delete(`/DeleteNotification/${id}`));
+  prepareWritePayload('notifications', data).then((payload) => api.put('/UpdateNotification', payload));
+export const deleteNotification = (id) => api.delete(`/DeleteNotification/${id}`);
 
 // ---------------------------------------------------------------------------
 // Homepage Sliders
 // ---------------------------------------------------------------------------
-export const getSliders = () => (isDemoMode() ? demoOk(demoList('sliders')) : api.get('/GetSliders'));
+export const getSliders = () => api.get('/GetSliders');
 export const addSlider = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('sliders', data))
-    : prepareWritePayload('sliders', data).then((payload) => api.post('/AddSlider', payload)));
+  prepareWritePayload('sliders', data).then((payload) => api.post('/AddSlider', payload));
 export const updateSlider = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('sliders', data))
-    : prepareWritePayload('sliders', data).then((payload) => api.put('/UpdateSlider', payload)));
-export const deleteSlider = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('sliders', id)) : api.delete(`/DeleteSlider/${id}`));
+  prepareWritePayload('sliders', data).then((payload) => api.put('/UpdateSlider', payload));
+export const deleteSlider = (id) => api.delete(`/DeleteSlider/${id}`);
 
 // ---------------------------------------------------------------------------
 // Gallery Albums
 // ---------------------------------------------------------------------------
-export const getGalleryAlbums = () =>
-  (isDemoMode() ? demoOk(demoList('albums')) : api.get('/GetGalleryAlbums'));
+export const getGalleryAlbums = () => api.get('/GetGalleryAlbums');
 export const addGalleryAlbum = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('albums', data))
-    : prepareWritePayload('albums', data).then((payload) => api.post('/AddGalleryAlbum', payload)));
+  prepareWritePayload('albums', data).then((payload) => api.post('/AddGalleryAlbum', payload));
 export const updateGalleryAlbum = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('albums', data))
-    : prepareWritePayload('albums', data).then((payload) => api.put('/UpdateGalleryAlbum', payload)));
-export const deleteGalleryAlbum = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('albums', id)) : api.delete(`/DeleteGalleryAlbum/${id}`));
+  prepareWritePayload('albums', data).then((payload) => api.put('/UpdateGalleryAlbum', payload));
+export const deleteGalleryAlbum = (id) => api.delete(`/DeleteGalleryAlbum/${id}`);
 
 // ---------------------------------------------------------------------------
 // Gallery Images
 // ---------------------------------------------------------------------------
-export const getGalleryImages = (albumId) =>
-  (isDemoMode() ? demoOk(demoListGalleryImages(albumId)) : api.get(`/GetGalleryImages/${albumId}`));
+export const getGalleryImages = (albumId) => api.get(`/GetGalleryImages/${albumId}`);
 export const addGalleryImage = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('galleryImages', data))
-    : prepareWritePayload('galleryImages', data).then((payload) => api.post('/AddGalleryImage', payload)));
+  prepareWritePayload('galleryImages', data).then((payload) => api.post('/AddGalleryImage', payload));
 export const updateGalleryImage = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('galleryImages', data))
-    : prepareWritePayload('galleryImages', data).then((payload) => api.put('/UpdateGalleryImage', payload)));
-export const deleteGalleryImage = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('galleryImages', id)) : api.delete(`/DeleteGalleryImage/${id}`));
+  prepareWritePayload('galleryImages', data).then((payload) => api.put('/UpdateGalleryImage', payload));
+export const deleteGalleryImage = (id) => api.delete(`/DeleteGalleryImage/${id}`);
 
 // ---------------------------------------------------------------------------
 // Parish Administration
 // ---------------------------------------------------------------------------
-export const getParishAdministration = () =>
-  (isDemoMode() ? demoOk(demoList('administration')) : api.get('/GetParishAdministration'));
+export const getParishAdministration = () => api.get('/GetParishAdministration');
 export const addParishAdministration = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('administration', data))
-    : prepareWritePayload('administration', data).then((payload) => api.post('/AddParishAdministration', payload)));
+  prepareWritePayload('administration', data).then((payload) => api.post('/AddParishAdministration', payload));
 export const updateParishAdministration = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('administration', data))
-    : prepareWritePayload('administration', data).then((payload) => api.put('/UpdateParishAdministration', payload)));
-export const deleteParishAdministration = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('administration', id)) : api.delete(`/DeleteParishAdministration/${id}`));
+  prepareWritePayload('administration', data).then((payload) => api.put('/UpdateParishAdministration', payload));
+export const deleteParishAdministration = (id) => api.delete(`/DeleteParishAdministration/${id}`);
 
 // ---------------------------------------------------------------------------
 // Media Assets
 // ---------------------------------------------------------------------------
-export const getMediaAssets = () => (isDemoMode() ? demoOk(demoList('media')) : api.get('/GetMediaAssets'));
+export const getMediaAssets = () => api.get('/GetMediaAssets');
 export const addMediaAsset = (data) =>
-  (isDemoMode()
-    ? demoOk(demoCreate('media', data))
-    : prepareWritePayload('media', data).then((payload) => api.post('/AddMediaAsset', payload)));
+  prepareWritePayload('media', data).then((payload) => api.post('/AddMediaAsset', payload));
 export const updateMediaAsset = (data) =>
-  (isDemoMode()
-    ? demoOk(demoUpdate('media', data))
-    : prepareWritePayload('media', data).then((payload) => api.put('/UpdateMediaAsset', payload)));
-export const deleteMediaAsset = (id) =>
-  (isDemoMode() ? demoOk(demoDelete('media', id)) : api.delete(`/DeleteMediaAsset/${id}`));
+  prepareWritePayload('media', data).then((payload) => api.put('/UpdateMediaAsset', payload));
+export const deleteMediaAsset = (id) => api.delete(`/DeleteMediaAsset/${id}`);
 
 // File upload — verified against the live API 2026-12-11
 // (POST /Church/UploadMedia, multipart/form-data → 200
@@ -225,17 +168,7 @@ export const deleteMediaAsset = (id) =>
 // fileSize, altText } }). Do not set Content-Type manually: the client
 // interceptor removes it for FormData so the browser adds the multipart
 // boundary.
-// In demo mode the file is kept in memory for this session only (blob URL).
 export const uploadMedia = (file, altText) => {
-  if (isDemoMode()) {
-    return Promise.resolve({
-      data: {
-        success: true,
-        message: 'Uploaded (demo mode — not saved).',
-        data: demoUpload(file, altText),
-      },
-    });
-  }
   const formData = new FormData();
   formData.append('file', file);
   if (altText) formData.append('altText', altText);
@@ -244,5 +177,4 @@ export const uploadMedia = (file, altText) => {
 
 // Delete file + record — PROPOSED backend endpoint (not verified against the
 // live API). The Media Library deletes via DeleteMediaAsset (record only).
-export const deleteMedia = (mediaId) =>
-  (isDemoMode() ? demoOk(demoDelete('media', mediaId)) : api.delete(`/DeleteMedia/${mediaId}`));
+export const deleteMedia = (mediaId) => api.delete(`/DeleteMedia/${mediaId}`);

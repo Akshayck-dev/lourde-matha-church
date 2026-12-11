@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getGalleryAlbums, getGalleryImages } from '../api/services';
-import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import {
   asList, apiErrorMessage, formatDateTime, formatDate,
   isoToLocalInput, localInputToIso, isoToDateInput, dateInputToIso,
@@ -30,7 +29,6 @@ export function ModuleList({ module }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
@@ -58,7 +56,6 @@ export function ModuleList({ module }) {
     try {
       await module.remove(deleting[module.idField]);
       setDeleting(null);
-      if (isDemoMode()) setNotice(DEMO_NOTE);
       load();
     } catch (err) {
       setDeleteError(apiErrorMessage(err));
@@ -70,7 +67,6 @@ export function ModuleList({ module }) {
   // After a successful save the modal closes and the list refreshes in place.
   const handleSaved = () => {
     setFormModal(null);
-    if (isDemoMode()) setNotice(DEMO_NOTE);
     load();
   };
 
@@ -94,15 +90,6 @@ export function ModuleList({ module }) {
       {error ? (
         <div className="alert alert-error">
           {error} <button type="button" className="btn btn-ghost" onClick={load}>Retry</button>
-        </div>
-      ) : null}
-
-      {notice ? (
-        <div className="alert alert-info">
-          {notice}
-          <button type="button" className="btn btn-ghost" onClick={() => setNotice('')} aria-label="Dismiss">
-            ✕
-          </button>
         </div>
       ) : null}
 

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MODULES } from '../config/modules';
 import { getGalleryAlbums, getGalleryImages, deleteGalleryImage } from '../api/services';
-import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import { asList, apiErrorMessage } from '../utils/helpers';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { ModuleFormModal } from '../components/Crud';
@@ -20,7 +19,6 @@ export default function GalleryImagesPage() {
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const [notice, setNotice] = useState('');
   // null | { mode: 'add' } | { mode: 'edit', id }
   const [formModal, setFormModal] = useState(null);
 
@@ -59,7 +57,6 @@ export default function GalleryImagesPage() {
     try {
       await deleteGalleryImage(deleting.galleryImageId);
       setDeleting(null);
-      if (isDemoMode()) setNotice(DEMO_NOTE);
       load();
     } catch (err) {
       setDeleteError(apiErrorMessage(err));
@@ -72,7 +69,6 @@ export default function GalleryImagesPage() {
   // place, staying on the album the record belongs to.
   const handleSaved = (savedAlbumId) => {
     setFormModal(null);
-    if (isDemoMode()) setNotice(DEMO_NOTE);
     if (savedAlbumId != null && String(savedAlbumId) !== albumId) {
       setAlbumId(String(savedAlbumId)); // load() runs via the albumId effect
     } else {
@@ -118,15 +114,6 @@ export default function GalleryImagesPage() {
       {error ? (
         <div className="alert alert-error">
           {error} <button type="button" className="btn btn-ghost" onClick={load}>Retry</button>
-        </div>
-      ) : null}
-
-      {notice ? (
-        <div className="alert alert-info">
-          {notice}
-          <button type="button" className="btn btn-ghost" onClick={() => setNotice('')} aria-label="Dismiss">
-            ✕
-          </button>
         </div>
       ) : null}
 

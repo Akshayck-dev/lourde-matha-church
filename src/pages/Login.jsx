@@ -2,9 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../api/services';
 import { TOKEN_KEY } from '../api/client';
-import {
-  DEMO_EMAIL, DEMO_PASSWORD, isDemoLogin, enableDemoMode,
-} from '../api/demo';
 import { apiErrorMessage } from '../utils/helpers';
 
 function extractToken(data) {
@@ -25,19 +22,8 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const enterDemo = () => {
-    enableDemoMode();
-    navigate('/');
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // Demo login is checked client-side BEFORE any API call: it never hits
-    // the network. Any other credentials go through the real API login.
-    if (isDemoLogin(email, password)) {
-      enterDemo();
-      return;
-    }
     setBusy(true);
     setError('');
     try {
@@ -95,20 +81,6 @@ export default function Login() {
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <button
-          type="button"
-          className="btn btn-secondary btn-block mt-12"
-          onClick={enterDemo}
-        >
-          View demo panel
-        </button>
-        <div className="demo-hint">
-          <strong>Demo mode</strong> — sample data, nothing is saved.
-          <br />
-          Email: <code>{DEMO_EMAIL}</code>
-          <br />
-          Password: <code>{DEMO_PASSWORD}</code>
-        </div>
         <p className="muted small mt-16">
           Use the admin credentials provided by the backend team. The token is stored in
           this browser only.

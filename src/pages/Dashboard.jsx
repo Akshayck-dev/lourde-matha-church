@@ -5,8 +5,6 @@ import {
   getGalleryAlbums, getParishAdministration, getMediaAssets,
 } from '../api/services';
 import { asList } from '../utils/helpers';
-import { API_BASE_URL } from '../api/client';
-import { isDemoMode } from '../api/demo';
 
 const CARDS = [
   { label: 'News', path: '/news', fetch: getNews },
@@ -53,23 +51,6 @@ export default function Dashboard() {
           <h1>Dashboard</h1>
           <p className="muted">Manage the Lourde Matha Church website content.</p>
         </div>
-      </div>
-
-      <div className="api-status card">
-        <div>
-          <strong>API:</strong> <code>{API_BASE_URL}</code>
-        </div>
-        {loading ? (
-          <span className="muted">Checking…</span>
-        ) : isDemoMode() ? (
-          <span className="badge badge-demo">Demo mode — sample data, not connected to the real API</span>
-        ) : failed.length === CARDS.length ? (
-          <span className="badge badge-no">Unreachable — the API is not responding. Content cannot be loaded or saved until it is back.</span>
-        ) : failed.length > 0 ? (
-          <span className="badge badge-no">Some sections failed to load: {failed.join(', ')}</span>
-        ) : (
-          <span className="badge badge-yes">Connected</span>
-        )}
       </div>
 
       <div className="dash-grid">
