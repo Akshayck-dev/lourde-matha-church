@@ -113,6 +113,10 @@ export function MediaField({ value, onChange, label }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [media, setMedia] = useState(null);
   const [loadError, setLoadError] = useState('');
+  // Media id whose thumbnail failed to load (file missing on the server).
+  // Compared against the current value, so a new selection gets a fresh
+  // thumbnail attempt without an effect.
+  const [failedThumbId, setFailedThumbId] = useState(null);
 
   useEffect(() => {
     if (!value) {
@@ -141,14 +145,12 @@ export function MediaField({ value, onChange, label }) {
   return (
     <div>
       <div className="media-field-box">
-        {media && isImageFile(media.filePath, media.fileType) ? (
+        {media && isImageFile(media.filePath, media.fileType) && failedThumbId !== value ? (
           <img
             src={mediaUrl(media.filePath)}
             alt={media.altText || media.fileName}
             className="media-field-thumb"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
+            onError={() => setFailedThumbId(value)}
           />
         ) : (
           <span className="media-field-placeholder" aria-hidden="true">
@@ -188,6 +190,36 @@ export function MediaField({ value, onChange, label }) {
         />
       ) : null}
     </div>
+  );
+}
+
+// Thumbnail for one picker item. A failed image (file missing on the
+// server) shows a placeholder tile at the same 84px height instead of
+// hiding the <img> — hiding it collapsed the card and left uneven grid
+// rows of blank boxes. Non-image files show the document icon.
+function PickerThumb({ media }) {
+  const [failed, setFailed] = useState(false);
+  if (!isImageFile(media.filePath, media.fileType)) {
+    return (
+      <span className="picker-file-icon" aria-hidden="true">
+        📄
+      </span>
+    );
+  }
+  if (failed) {
+    return (
+      <span className="picker-file-icon" aria-hidden="true">
+        🖼️
+      </span>
+    );
+  }
+  return (
+    <img
+      src={mediaUrl(media.filePath)}
+      alt={media.altText || media.fileName}
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
   );
 }
 
@@ -320,18 +352,7 @@ export function MediaPicker({ value, onSelect, onClose }) {
                     className={`picker-item${m.mediaId === value ? ' selected' : ''}`}
                     onClick={() => onSelect(m.mediaId)}
                   >
-                    {isImageFile(m.filePath, m.fileType) ? (
-                      <img
-                        src={mediaUrl(m.filePath)}
-                        alt={m.altText || m.fileName}
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      <span className="picker-file-icon">📄</span>
-                    )}
+                    <PickerThumb media={m} />
                     <span className="picker-item-name">{m.fileName}</span>
                     <span className="muted small">ID {m.mediaId}</span>
                   </button>

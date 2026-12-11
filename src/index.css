@@ -41,7 +41,7 @@ p { color: var(--muted); }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid #ad7830; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #ad7830; outline-offset: 1px; }
 code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
 
 .muted { color: var(--muted); }
@@ -332,6 +332,14 @@ td .identity { white-space: normal; min-width: 145px; }
 /* Related short fields side by side (dates, order + flags); stacked on
    narrow screens. */
 .field-row { display: grid; gap: 13px; align-items: start; }
+/* A checkbox beside a labelled field (Display Order + Published /
+   Featured) sat on the field's label line, ~18px above its input. The
+   margin drops the checkbox onto the input line and the 40px min-height
+   centres it on the input. Desktop only — rows stack on mobile, where
+   the margin would leave a gap above the checkbox. */
+@media (min-width: 561px) {
+  .field-row:has(> .field) .checkbox-row { margin-top: 27px; min-height: 40px; }
+}
 .field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .field-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 textarea.input { resize: vertical; min-height: 72px; }
