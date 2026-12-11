@@ -1,7 +1,8 @@
 # Lourde Matha Church — CMS Admin
 
 React + Vite admin panel for the Lourde Matha Church website CMS. It talks to the
-Church CMS API (`/api/Church`) documented in the
+Church CMS API (live prefix `/Church` — the API guide says `/api/Church`, but
+that 404s on the live API; verified 2026-12-11) documented in the
 [Lourde Matha Church Website CMS — API Integration Guide](https://docs.google.com/document/d/1XablM0prDAJGFyOWBrOgC-LuCdu2QVFe6jHB-CsKF-Q/edit).
 
 ## Demo mode (view the panel while the API is unreachable)
@@ -72,18 +73,32 @@ include the record ID; DELETE passes the ID in the URL path with a confirm
 dialog. Images are chosen through a shared Media Picker (pick from the library
 or upload a new file).
 
+## Live API status (verified 2026-12-11)
+
+- **Prefix is `/Church`, not `/api/Church`.** Login is `POST /User/GenerateToken`
+  (API root, 200 + JWT, raw `Authorization` header, no `Bearer` prefix).
+- **7 of 8 GETs return 200** with real dummy data (News 1, Events 1,
+  Notifications 2, Sliders 2, Albums 2, Administration 2, Media 11).
+  `GetGalleryImages/{albumId}` returns **500** for both albums — a backend
+  bug; the panel shows the error gracefully.
+- **Writes need the nested image object**: create/update send the image FK
+  (e.g. `featuredImageId`) PLUS the sibling object (`featuredImage`) built
+  from the picked media record **without** `mediaId` (with it, the backend
+  400s; FK alone also 400s). `redirectUrl` is sent as `""`, never `null`.
+- **Known side effect**: every create/update with an image inserts a
+  **duplicate MediaAsset row** — the backend should accept the FK alone
+  instead (see `src/api/services.js`).
+- **Media files are not on the server yet** (`/uploads/church/church-news.jpg`
+  → 404) — image files must be placed in the API server's uploads folder.
+- **UploadMedia works** (`POST /Church/UploadMedia`, multipart file + altText
+  → 200). `DeleteMediaAsset` works except when the media is referenced by a
+  record (then 404/500 — backend issue).
+
 ## Known backend gaps (from the API guide — verify with the backend team)
 
-- **`UploadMedia` is a proposed endpoint, not implemented yet**
-  (`POST /api/Church/UploadMedia`, multipart/form-data). Until the backend
-  implements it, image uploads from the admin will fail and the UI will show
-  the API error. Picking already-uploaded media still works.
-- **`DeleteMedia` (file + record) is also proposed only.** The admin deletes
+- **`DeleteMedia` (file + record) is proposed only.** The admin deletes
   media via the existing `DeleteMediaAsset/{id}`, which removes the database
   record only.
-- **API host was unreachable on 2026-12-11**
-  (`https://api.lourdemathathalayanad.in` gave no response). Confirm the
-  deployed URL, or run the backend locally on `http://localhost:7001`.
 - **Sample JWT in the API guide is expired** (exp 2026-04-12). Always generate a
   fresh token via login; never reuse the printed token.
 - **Notification Type values are undefined** — only `General` appears in the

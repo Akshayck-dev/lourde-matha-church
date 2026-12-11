@@ -3,13 +3,18 @@ import axios from 'axios';
 // Base URL of the Church CMS API. Falls back to the production host so the
 // built app works even without an env file. Local testing: set
 // VITE_API_BASE_URL=http://localhost:7001 in a .env file.
+//
+// NOTE: the live API serves the Church controller under /Church, NOT under
+// /api/Church as the API guide says — /api/Church 404s on every endpoint
+// (verified against the live API 2026-12-11). GenerateToken lives at the API
+// root (/User/GenerateToken) and is called separately in services.js.
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'https://api.lourdemathathalayanad.in';
 
 export const TOKEN_KEY = 'lm-admin-token';
 
 export const api = axios.create({
-  baseURL: `${API_BASE_URL}/api/Church`,
+  baseURL: `${API_BASE_URL}/Church`,
   headers: { 'Content-Type': 'application/json' },
 });
 
