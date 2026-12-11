@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getGalleryAlbums } from '../api/services';
+import { getGalleryAlbums, getGalleryImages } from '../api/services';
 import { DEMO_NOTE, isDemoMode } from '../api/demo';
 import {
   asList, apiErrorMessage, formatDateTime, formatDate,
@@ -269,8 +269,10 @@ export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null })
     if (!isEdit) return;
     setLoading(true);
     setLoadError('');
-    module
-      .list(...listArgs)
+    // Gallery Images have no global list endpoint (list is null in the
+    // module config) — they are fetched per album via getGalleryImages.
+    const listFn = module.key === 'galleryImages' ? getGalleryImages : module.list;
+    listFn(...listArgs)
       .then((res) => {
         const found = asList(res).find((r) => String(r[module.idField]) === String(id));
         if (!found) throw new Error(`${module.singular} #${id} was not found.`);
@@ -292,8 +294,19 @@ export function ModuleForm({ module, id, listArgs = [], defaultAlbumId = null })
       const payload = buildPayload(module, values, record);
       if (isEdit) await module.update(payload);
       else await module.create(payload);
-      // In demo mode the list shows a "changes are not saved" note.
-      navigate(module.path, isDemoMode() ? { state: { demoNotice: true } } : undefined);
+      // In demo mode the list shows a "changes are not saved" note. For
+      // Gallery Images also pass the album back so the list opens on the
+      // album the record belongs to (it otherwise defaults to the first
+      // album and the change would not be visible).
+      if (isDemoMode()) {
+        const state = { demoNotice: true };
+        if (module.key === 'galleryImages') {
+          state.albumId = values.albumId ?? record?.albumId ?? null;
+        }
+        navigate(module.path, { state });
+      } else {
+        navigate(module.path);
+      }
     } catch (err) {
       setError(apiErrorMessage(err));
     } finally {

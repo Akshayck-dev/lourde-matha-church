@@ -475,6 +475,10 @@ export function demoList(moduleKey) {
 }
 
 export function demoListGalleryImages(albumId) {
+  // No album filter (e.g. an edit link without ?album=) returns every
+  // image, so the record can still be found. The real API has no global
+  // list endpoint, so this fallback only applies to the demo store.
+  if (albumId == null || albumId === '') return [...store.galleryImages];
   return store.galleryImages.filter((img) => String(img.albumId) === String(albumId));
 }
 

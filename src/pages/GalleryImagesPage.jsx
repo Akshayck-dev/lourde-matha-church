@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MODULES } from '../config/modules';
 import { getGalleryAlbums, getGalleryImages, deleteGalleryImage } from '../api/services';
 import { DEMO_NOTE, isDemoMode } from '../api/demo';
@@ -11,6 +11,7 @@ const module = MODULES.galleryImages;
 // Gallery images have no global list endpoint — they are listed per album.
 export default function GalleryImagesPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [albums, setAlbums] = useState([]);
   const [albumId, setAlbumId] = useState('');
   const [items, setItems] = useState([]);
@@ -27,9 +28,24 @@ export default function GalleryImagesPage() {
       .then((res) => {
         const list = asList(res);
         setAlbums(list);
-        if (list.length > 0) setAlbumId(String(list[0].albumId));
+        if (list.length > 0) {
+          // After an add/edit save, ModuleForm passes the record's album
+          // back in the navigation state — open on that album so the
+          // change is visible instead of defaulting to the first album.
+          const wanted = location.state?.albumId;
+          const match =
+            wanted != null ? list.find((a) => String(a.albumId) === String(wanted)) : null;
+          setAlbumId(String(match ? match.albumId : list[0].albumId));
+        }
+        // Consume the one-shot demo notice passed by the form after a save.
+        if (location.state?.demoNotice) setNotice(DEMO_NOTE);
+        if (location.state && (location.state.demoNotice || location.state.albumId != null)) {
+          navigate(location.pathname, { replace: true, state: {} });
+        }
       })
       .catch((err) => setAlbumsError(apiErrorMessage(err)));
+    // Run once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const load = useCallback(() => {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { getMediaAssets, uploadMedia } from '../api/services';
 import { asList, apiErrorMessage, mediaUrl, isImageFile } from '../utils/helpers';
 
@@ -212,6 +213,10 @@ export function MediaPicker({ value, onSelect, onClose }) {
 
   const handleUpload = async (e) => {
     e.preventDefault();
+    // The submit event bubbles through the React tree even though this
+    // modal is portalled — without this, the outer edit form submits too
+    // (saving with the old image and navigating away from the form).
+    e.stopPropagation();
     if (!file) return;
     setUploading(true);
     setUploadError('');
@@ -234,7 +239,13 @@ export function MediaPicker({ value, onSelect, onClose }) {
     }
   };
 
-  return (
+  // Rendered in a portal at document.body: the picker is opened from
+  // inside edit forms, and a <form> nested inside another <form> is
+  // invalid HTML — the browser then submits the upload natively (full
+  // page reload, upload never runs) instead of calling onSubmit. The
+  // portal also keeps Enter in the search box from submitting the
+  // outer edit form.
+  return createPortal(
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal modal-large" role="dialog" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
@@ -330,6 +341,7 @@ export function MediaPicker({ value, onSelect, onClose }) {
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
