@@ -16,6 +16,21 @@ branches removed from `src/api/services.js`, `src/pages/Login.jsx`,
 `src/pages/GalleryImagesPage.jsx` and `src/pages/MediaLibrary.jsx`, and the
 API status card removed from the Dashboard.)
 
+## UI — navy-and-gold redesign (2026-12-11)
+
+Tokens in `src/index.css`: navy `#15273b`, gold `#e4bd76`, ink `#1b2d40`,
+muted `#5c6b7b`, paper `#f5f6f8`, line `#e2e7ed`. Shared shell: 248px navy
+sidebar (grouped nav: Overview / Content / Gallery / Parish, gold ✝ brand
+mark) + white 68px header (breadcrumb `Church CMS / <Page>` + "View website ↗").
+Dashboard = gradient hero + 8 stat cards (Gallery Images shows "—": the API
+returns 500 for it). Tables have client-side search + "N of M shown" +
+Published/Active and Yes/No status pills. Saves, deletes and uploads report
+via the bottom-right navy toast (`src/components/Toast.jsx` + `toastBus.js`).
+Gallery Images has separate loading / error-with-Retry / empty states.
+Media Library upload shows the server's actual response message in the toast.
+Events is a normal working section (the reference preview showed it disabled).
+No API status card on the Dashboard (removed 2026-12-11 at the user's ask).
+
 ## Setup
 
 ```bash

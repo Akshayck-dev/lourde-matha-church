@@ -22,6 +22,8 @@ export const MODULES = {
     key: 'news',
     label: 'News',
     singular: 'News item',
+    plural: 'news items',
+    tile: '',
     path: '/news',
     idField: 'newsId',
     list: getNews,
@@ -51,6 +53,8 @@ export const MODULES = {
     key: 'events',
     label: 'Events',
     singular: 'Event',
+    plural: 'events',
+    tile: 'purple',
     path: '/events',
     idField: 'eventId',
     list: getEvents,
@@ -83,6 +87,8 @@ export const MODULES = {
     key: 'notifications',
     label: 'Notifications',
     singular: 'Notification',
+    plural: 'notifications',
+    tile: 'gold',
     path: '/notifications',
     idField: 'notificationId',
     list: getNotifications,
@@ -117,6 +123,8 @@ export const MODULES = {
     key: 'sliders',
     label: 'Homepage Sliders',
     singular: 'Slider',
+    plural: 'sliders',
+    tile: '',
     path: '/sliders',
     idField: 'sliderId',
     list: getSliders,
@@ -148,6 +156,8 @@ export const MODULES = {
     key: 'albums',
     label: 'Gallery Albums',
     singular: 'Gallery Album',
+    plural: 'gallery albums',
+    tile: 'gold',
     path: '/albums',
     idField: 'albumId',
     list: getGalleryAlbums,
@@ -174,6 +184,8 @@ export const MODULES = {
     key: 'galleryImages',
     label: 'Gallery Images',
     singular: 'Gallery Image',
+    plural: 'gallery images',
+    tile: 'purple',
     path: '/gallery-images',
     idField: 'galleryImageId',
     list: null, // fetched per album: getGalleryImages(albumId)
@@ -200,6 +212,8 @@ export const MODULES = {
     key: 'administration',
     label: 'Parish Administration',
     singular: 'Parish Member',
+    plural: 'parish members',
+    tile: 'green',
     path: '/administration',
     idField: 'administrationId',
     list: getParishAdministration,
@@ -233,14 +247,36 @@ export const MODULES = {
   },
 };
 
-export const NAV_ITEMS = [
-  { label: 'Dashboard', path: '/' },
-  { label: 'News', path: '/news' },
-  { label: 'Events', path: '/events' },
-  { label: 'Notifications', path: '/notifications' },
-  { label: 'Homepage Sliders', path: '/sliders' },
-  { label: 'Gallery Albums', path: '/albums' },
-  { label: 'Gallery Images', path: '/gallery-images' },
-  { label: 'Parish Administration', path: '/administration' },
-  { label: 'Media Library', path: '/media' },
+// Sidebar navigation, grouped as in the redesign. Events is a normal,
+// working item (the reference preview shows it disabled, but the panel's
+// Events CRUD is live and stays enabled).
+export const NAV_GROUPS = [
+  {
+    group: 'Overview',
+    items: [{ label: 'Dashboard', path: '/', icon: 'dashboard' }],
+  },
+  {
+    group: 'Content',
+    items: [
+      { label: 'News', path: '/news', icon: 'news' },
+      { label: 'Events', path: '/events', icon: 'events' },
+      { label: 'Notifications', path: '/notifications', icon: 'notifications' },
+      { label: 'Homepage Sliders', path: '/sliders', icon: 'sliders' },
+    ],
+  },
+  {
+    group: 'Gallery',
+    items: [
+      { label: 'Gallery Albums', path: '/albums', icon: 'albums' },
+      { label: 'Gallery Images', path: '/gallery-images', icon: 'images' },
+      { label: 'Media Library', path: '/media', icon: 'media' },
+    ],
+  },
+  {
+    group: 'Parish',
+    items: [{ label: 'Parish Administration', path: '/administration', icon: 'administration' }],
+  },
 ];
+
+// Flat list of all nav items (label + path), derived from the groups.
+export const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);

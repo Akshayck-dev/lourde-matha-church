@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getGalleryAlbums, getGalleryImages } from '../api/services';
 import {
-  asList, apiErrorMessage, formatDateTime, formatDate,
+  asList, apiErrorMessage, formatDateTime,
   isoToLocalInput, localInputToIso, isoToDateInput, dateInputToIso,
 } from '../utils/helpers';
 import ConfirmDialog from './ConfirmDialog';
 import Modal from './Modal';
+import Icon from './Icon';
+import { notify } from './toastBus';
 import {
   Field, TextInput, TextArea, NumberInput, Checkbox,
   DateTimeInput, DateInput, DatalistInput, MediaField,
@@ -15,10 +17,28 @@ function cellValue(item, col) {
   const v = item[col.key];
   if (col.type === 'date') return formatDateTime(v);
   if (col.type === 'bool') {
-    return v ? <span className="badge badge-yes">Yes</span> : <span className="badge badge-no">No</span>;
+    // Status columns read Published/Draft or Active/Inactive; flag columns
+    // (Featured, Important) read Yes/No — same pill style either way.
+    let on = 'Yes';
+    let off = 'No';
+    if (col.key === 'isPublished') {
+      on = 'Published';
+      off = 'Draft';
+    } else if (col.key === 'isActive') {
+      on = 'Active';
+      off = 'Inactive';
+    }
+    return <span className={`badge${v ? '' : ' off'}`}>{v ? on : off}</span>;
   }
   if (v == null || v === '') return '—';
   return String(v);
+}
+
+// Display name used for search and delete confirmations: title (news,
+// events, notifications, sliders), albumName (albums) or memberName
+// (administration).
+function displayName(item) {
+  return item.title || item.albumName || item.memberName || '';
 }
 
 // ---------------------------------------------------------------------------
@@ -29,11 +49,17 @@ export function ModuleList({ module }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
   const [deleting, setDeleting] = useState(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   // null | { mode: 'add' } | { mode: 'edit', id }
   const [formModal, setFormModal] = useState(null);
+
+  // Client-side search by display name.
+  const filtered = items.filter((item) =>
+    displayName(item).toLowerCase().includes(search.toLowerCase())
+  );
 
   const load = useCallback(() => {
     setLoading(true);
@@ -56,6 +82,7 @@ export function ModuleList({ module }) {
     try {
       await module.remove(deleting[module.idField]);
       setDeleting(null);
+      notify('Deleted.');
       load();
     } catch (err) {
       setDeleteError(apiErrorMessage(err));
@@ -67,21 +94,22 @@ export function ModuleList({ module }) {
   // After a successful save the modal closes and the list refreshes in place.
   const handleSaved = () => {
     setFormModal(null);
+    notify('Saved.');
     load();
   };
 
   return (
     <div>
-      <div className="page-head">
+      <div className="head">
         <div>
           <h1>{module.label}</h1>
-          <p className="muted">{items.length} record{items.length === 1 ? '' : 's'}</p>
+          <p>{items.length} {items.length === 1 ? module.singular.toLowerCase() : module.plural}</p>
         </div>
-        <div className="row gap-8">
-          <button type="button" className="btn btn-secondary" onClick={load} disabled={loading}>
-            Refresh
+        <div className="actions">
+          <button type="button" className="btn" onClick={load} disabled={loading}>
+            <Icon name="retry" /> Refresh
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
+          <button type="button" className="btn primary" onClick={() => setFormModal({ mode: 'add' })}>
             + Add {module.singular}
           </button>
         </div>
@@ -94,54 +122,88 @@ export function ModuleList({ module }) {
       ) : null}
 
       {loading ? (
-        <p className="muted">Loading…</p>
+        <div className="panel state-panel">
+          <div className="spinner" aria-hidden="true" />
+          <p>Loading {module.plural}…</p>
+        </div>
       ) : items.length === 0 ? (
         <div className="empty-state">
-          <p>No {module.label.toLowerCase()} yet.</p>
-          <button type="button" className="btn btn-primary" onClick={() => setFormModal({ mode: 'add' })}>
+          <p>No {module.plural} yet.</p>
+          <button type="button" className="btn primary" onClick={() => setFormModal({ mode: 'add' })}>
             + Add {module.singular}
           </button>
         </div>
       ) : (
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                {module.columns.map((col) => (
-                  <th key={col.key}>{col.label}</th>
-                ))}
-                <th className="col-actions">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item[module.idField]}>
-                  <td>{item[module.idField]}</td>
+        <section className="panel">
+          <div className="toolbar">
+            <input
+              type="search"
+              aria-label={`Search ${module.plural}`}
+              placeholder={`Search ${module.plural}…`}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <small id="results">{filtered.length} of {items.length} shown</small>
+          </div>
+          <div className="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
                   {module.columns.map((col) => (
-                    <td key={col.key}>{cellValue(item, col)}</td>
+                    <th scope="col" key={col.key}>{col.label}</th>
                   ))}
-                  <td className="col-actions">
-                    <button
-                      type="button"
-                      className="btn btn-small"
-                      onClick={() => setFormModal({ mode: 'edit', id: item[module.idField] })}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-small btn-danger-outline"
-                      onClick={() => setDeleting(item)}
-                    >
-                      Delete
-                    </button>
-                  </td>
+                  <th scope="col" className="col-actions">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan={module.columns.length + 2}>No matching records.</td>
+                  </tr>
+                ) : (
+                  filtered.map((item) => (
+                    <tr key={item[module.idField]}>
+                      <td>{item[module.idField]}</td>
+                      {module.columns.map((col, ci) => (
+                        <td key={col.key}>
+                          {ci === 0 ? (
+                            <div className="identity">
+                              <span className={`tile${module.tile ? ` ${module.tile}` : ''}`}>
+                                <Icon name={module.key} />
+                              </span>
+                              {cellValue(item, col)}
+                            </div>
+                          ) : (
+                            cellValue(item, col)
+                          )}
+                        </td>
+                      ))}
+                      <td className="col-actions">
+                        <div className="actions">
+                          <button
+                            type="button"
+                            className="btn rowbtn"
+                            onClick={() => setFormModal({ mode: 'edit', id: item[module.idField] })}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="btn rowbtn danger"
+                            onClick={() => setDeleting(item)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
 
       {formModal ? (
@@ -157,7 +219,7 @@ export function ModuleList({ module }) {
       {deleting ? (
         <ConfirmDialog
           title={`Delete ${module.singular.toLowerCase()}?`}
-          message={`This will permanently delete "${deleting.title || deleting.memberName || deleting.albumName || deleting[module.idField]}" (ID ${deleting[module.idField]}). This cannot be undone.`}
+          message={`This will permanently delete "${displayName(deleting) || deleting[module.idField]}" (ID ${deleting[module.idField]}). This cannot be undone.`}
           onConfirm={confirmDelete}
           onCancel={() => {
             setDeleting(null);
@@ -312,7 +374,7 @@ export function ModuleFormModal({ module, id, listArgs = [], defaultAlbumId = nu
         <div>
           <div className="alert alert-error">{loadError}</div>
           <div className="modal-actions">
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
+            <button type="button" className="btn" onClick={onClose}>
               Close
             </button>
           </div>
@@ -380,10 +442,10 @@ export function ModuleFormModal({ module, id, listArgs = [], defaultAlbumId = nu
           {error ? <div className="alert alert-error">{error}</div> : null}
 
           <div className="form-actions">
-            <button type="button" className="btn btn-secondary" onClick={onClose} disabled={saving}>
+            <button type="button" className="btn" onClick={onClose} disabled={saving}>
               Cancel
             </button>
-            <button type="submit" className="btn btn-primary" disabled={saving}>
+            <button type="submit" className="btn primary" disabled={saving}>
               {saving ? 'Saving…' : isEdit ? 'Save changes' : `Add ${module.singular}`}
             </button>
           </div>

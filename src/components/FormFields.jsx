@@ -222,7 +222,7 @@ export function MediaPicker({ value, onSelect, onClose }) {
     setUploadError('');
     try {
       const res = await uploadMedia(file, altText);
-      // Proposed UploadMedia response: { success, message, data: { mediaId } }
+      // UploadMedia response (verified live): { success, message, data: { mediaId } }
       const data = res.data?.data || res.data;
       const mediaId = data?.mediaId;
       if (!mediaId) {
@@ -231,9 +231,7 @@ export function MediaPicker({ value, onSelect, onClose }) {
       load();
       onSelect(mediaId);
     } catch (err) {
-      setUploadError(
-        `${apiErrorMessage(err)} (UploadMedia may not be implemented on the backend yet.)`
-      );
+      setUploadError(apiErrorMessage(err));
     } finally {
       setUploading(false);
     }
