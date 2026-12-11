@@ -1,6 +1,6 @@
 // Inline SVG icons (stroke style) matching the redesign reference.
 // Keys: dashboard, news, events, notifications, sliders, albums, images,
-// administration, media, retry.
+// administration, media, retry, menu, close.
 const PATHS = {
   dashboard: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   news: 'M5 3h14v18H5zM8 7h8M8 11h8M8 15h5',
@@ -12,6 +12,8 @@ const PATHS = {
   administration: 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M20 21v-2a4 4 0 0 0-2-3.5M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 3.5a4 4 0 0 1 0 7',
   media: 'M4 4h16v16H4zM10 8l6 4-6 4z',
   retry: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
 };
 
 export default function Icon({ name, className = 'icon' }) {

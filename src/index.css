@@ -111,6 +111,8 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; backgr
   font: 25px Georgia, serif;
 }
 .sidebar-brand-name { display: block; font-size: 15px; font-weight: 700; color: white; }
+/* Mobile menu toggle — hidden on desktop, shown at ≤760px. */
+.nav-toggle { display: none; }
 .sidebar-brand-sub { color: #bdc8d4; font-size: 12px; }
 .sidebar-nav { display: grid; gap: 4px; flex: 1; overflow-y: auto; }
 .sidebar-nav-group {
@@ -452,7 +454,7 @@ textarea.input { resize: vertical; min-height: 72px; }
 .gallery p { margin: 8px auto 17px; max-width: 430px; }
 
 /* ---------- Toast ---------- */
-#notice { position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: white; padding: 10px 15px; border-radius: 8px; z-index: 100; box-shadow: 0 8px 30px #15273b40; }
+#notice { position: fixed; bottom: 20px; right: 20px; max-width: calc(100vw - 40px); background: var(--navy); color: white; padding: 10px 15px; border-radius: 8px; z-index: 100; box-shadow: 0 8px 30px #15273b40; }
 #notice:empty { display: none; }
 
 /* ---------- Responsive ---------- */
@@ -462,9 +464,31 @@ textarea.input { resize: vertical; min-height: 72px; }
 @media (max-width: 760px) {
   .app-shell { display: block; }
   .sidebar { padding: 13px; gap: 10px; position: static; height: auto; }
-  .sidebar-nav { display: flex; overflow: auto; }
-  .sidebar-nav > div { display: flex; }
-  .sidebar-nav-group, .sidebar-foot { display: none; }
+  /* Mobile menu: the nav is collapsed behind a hamburger in the brand
+     row (a wrapped nav took ~400px of chrome). When open it shows the
+     full grouped vertical list, like the desktop sidebar. */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    background: transparent;
+    border: 1px solid #35475a;
+    border-radius: 8px;
+    color: #f5d394;
+  }
+  .nav-toggle:hover { background: #233c54; }
+  .sidebar-nav { display: none; }
+  .sidebar-nav.open { display: grid; }
+  .sidebar-nav.open .sidebar-nav-group { display: block; }
+  /* Log out was hidden on mobile (display:none) — show it as a row under
+     the nav so the session can be ended from a phone. */
+  .sidebar-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 0; }
+  .sidebar-foot-label { margin-bottom: 0; }
+  .sidebar-foot .btn { width: auto; }
   .sidebar-link { white-space: nowrap; }
   .topbar { padding: 0 14px; height: 52px; }
   .crumb { font-size: 12px; }
@@ -474,6 +498,42 @@ textarea.input { resize: vertical; min-height: 72px; }
   .site-link { font-size: 12px; }
   .section { margin-top: 19px; }
   .modal-backdrop { padding: 16px 10px; }
+  .albumbar select { min-width: 0; flex: 1 1 200px; }
+
+  /* Stacked tables: each row becomes a labelled card, so every column and
+     Edit/Delete are visible without sideways scrolling. The desktop table
+     is untouched — this only applies below 760px. The header row is hidden
+     (labels come from each cell's data-label); the "No matching records"
+     cell has no data-label, so it gets no ::before label. */
+  .tablewrap { overflow: visible; }
+  .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; }
+  .responsive-table thead { display: none; }
+  .responsive-table { white-space: normal; }
+  .responsive-table tbody tr { border-top: 1px solid var(--line); }
+  .responsive-table tbody tr:first-child { border-top: none; }
+  .responsive-table td {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 16px;
+    border-top: none;
+  }
+  .responsive-table td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    width: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+  .responsive-table td[data-label="Actions"]::before { display: none; }
+  .responsive-table td[data-label="Actions"] { padding-top: 2px; }
+  .responsive-table td[data-label="Actions"] .actions { flex: 1; }
+  .responsive-table td[data-label="Actions"] .actions .btn { flex: 1; }
+  .responsive-table td .identity { flex: 1; min-width: 0; }
 }
 @media (max-width: 560px) {
   .field-row-2, .field-row-3 { grid-template-columns: 1fr; }

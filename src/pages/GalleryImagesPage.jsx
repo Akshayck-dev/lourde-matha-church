@@ -165,7 +165,7 @@ export default function GalleryImagesPage() {
       ) : (
         <section className="panel">
           <div className="tablewrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th scope="col">ID</th>
@@ -179,8 +179,8 @@ export default function GalleryImagesPage() {
               <tbody>
                 {items.map((item) => (
                   <tr key={item.galleryImageId}>
-                    <td>{item.galleryImageId}</td>
-                    <td>
+                    <td data-label="ID">{item.galleryImageId}</td>
+                    <td data-label="Title">
                       <div className="identity">
                         <span className="tile purple">
                           <Icon name="images" />
@@ -188,14 +188,14 @@ export default function GalleryImagesPage() {
                         {item.title || '—'}
                       </div>
                     </td>
-                    <td>{item.mediaId}</td>
-                    <td>
+                    <td data-label="Media ID">{item.mediaId}</td>
+                    <td data-label="Active">
                       <span className={`badge${item.isActive ? '' : ' off'}`}>
                         {item.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </td>
-                    <td>{item.displayOrder}</td>
-                    <td className="col-actions">
+                    <td data-label="Order">{item.displayOrder}</td>
+                    <td className="col-actions" data-label="Actions">
                       <div className="actions">
                         <button
                           type="button"

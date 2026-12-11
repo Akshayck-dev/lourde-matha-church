@@ -146,7 +146,7 @@ export function ModuleList({ module }) {
             <small id="results">{filtered.length} of {items.length} shown</small>
           </div>
           <div className="tablewrap">
-            <table>
+            <table className="responsive-table">
               <thead>
                 <tr>
                   <th scope="col">ID</th>
@@ -164,9 +164,12 @@ export function ModuleList({ module }) {
                 ) : (
                   filtered.map((item) => (
                     <tr key={item[module.idField]}>
-                      <td>{item[module.idField]}</td>
+                      <td data-label="ID">{item[module.idField]}</td>
                       {module.columns.map((col, ci) => (
-                        <td key={col.key}>
+                        <td
+                          key={col.key}
+                          data-label={col.key === 'publishedDate' ? 'Published Date' : col.label}
+                        >
                           {ci === 0 ? (
                             <div className="identity">
                               <span className={`tile${module.tile ? ` ${module.tile}` : ''}`}>
@@ -179,7 +182,7 @@ export function ModuleList({ module }) {
                           )}
                         </td>
                       ))}
-                      <td className="col-actions">
+                      <td className="col-actions" data-label="Actions">
                         <div className="actions">
                           <button
                             type="button"

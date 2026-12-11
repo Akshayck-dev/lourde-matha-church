@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { NAV_GROUPS, NAV_ITEMS } from '../config/modules';
 import { TOKEN_KEY } from '../api/client';
@@ -7,6 +8,9 @@ import Toast from './Toast';
 export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
+  // Mobile menu: collapsed by default so the nav does not eat half the
+  // viewport; the toggle lives in the brand row.
+  const [navOpen, setNavOpen] = useState(false);
 
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);
@@ -30,8 +34,18 @@ export default function Layout() {
             <div className="sidebar-brand-name">Lourde Matha Church</div>
             <div className="sidebar-brand-sub">Thalayanad</div>
           </div>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={navOpen}
+            aria-controls="cms-nav"
+            aria-label={navOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setNavOpen((v) => !v)}
+          >
+            <Icon name={navOpen ? 'close' : 'menu'} />
+          </button>
         </div>
-        <nav className="sidebar-nav" aria-label="CMS navigation">
+        <nav id="cms-nav" className={`sidebar-nav${navOpen ? ' open' : ''}`} aria-label="CMS navigation">
           {NAV_GROUPS.map((group) => (
             <div key={group.group}>
               <h2 className="sidebar-nav-group">{group.group}</h2>
@@ -40,6 +54,7 @@ export default function Layout() {
                   key={item.path}
                   to={item.path}
                   end={item.path === '/'}
+                  onClick={() => setNavOpen(false)}
                   className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}
                 >
                   <Icon name={item.icon} />
