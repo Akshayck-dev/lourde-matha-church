@@ -166,7 +166,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; backgr
   color: var(--ink);
 }
 .site-link:hover { background: #eef2f7; }
-.content { max-width: 1450px; margin: auto; padding: 35px 34px 48px; width: 100%; }
+.content { max-width: 1450px; margin: 0 auto; padding: 35px 34px 48px; width: 100%; }
 
 /* ---------- Page head / panels / cards ---------- */
 .head, .page-head {
