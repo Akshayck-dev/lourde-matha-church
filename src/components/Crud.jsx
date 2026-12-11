@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { getGalleryAlbums, getGalleryImages } from '../api/services';
 import {
   asList, apiErrorMessage, formatDateTime,
@@ -226,9 +226,9 @@ export function ModuleList({ module }) {
             setDeleteError('');
           }}
           busy={deleteBusy}
+          error={deleteError}
         />
       ) : null}
-      {deleteError ? <div className="alert alert-error mt-12">{deleteError}</div> : null}
     </div>
   );
 }
@@ -298,6 +298,42 @@ function buildPayload(module, values, record) {
   return record ? { ...record, ...payload } : payload;
 }
 
+// Group related short fields into one row (side by side on desktop,
+// stacked on mobile): date/datetime pairs, and runs of number/checkbox
+// controls (display order + flags). All other fields stay full width.
+// Field order, names, and values are unchanged — this is layout only.
+function fieldRows(fields) {
+  const rows = [];
+  let i = 0;
+  while (i < fields.length) {
+    const f = fields[i];
+    if (f.type === 'date' || f.type === 'datetime') {
+      const pair = [f];
+      if (i + 1 < fields.length && (fields[i + 1].type === 'date' || fields[i + 1].type === 'datetime')) {
+        pair.push(fields[i + 1]);
+        i += 2;
+      } else {
+        i += 1;
+      }
+      rows.push(pair);
+      continue;
+    }
+    if (f.type === 'number' || f.type === 'checkbox') {
+      const group = [f];
+      i += 1;
+      while (i < fields.length && (fields[i].type === 'number' || fields[i].type === 'checkbox')) {
+        group.push(fields[i]);
+        i += 1;
+      }
+      rows.push(group);
+      continue;
+    }
+    rows.push([f]);
+    i += 1;
+  }
+  return rows;
+}
+
 export function ModuleFormModal({ module, id, listArgs = [], defaultAlbumId = null, onClose, onSaved }) {
   const isEdit = id != null;
   const [values, setValues] = useState(() => {
@@ -365,90 +401,122 @@ export function ModuleFormModal({ module, id, listArgs = [], defaultAlbumId = nu
   };
 
   const title = `${isEdit ? 'Edit' : 'Add'} ${module.singular}`;
+  const formId = useId();
+
+  // One field renderer per field type. A checkbox carries its own label,
+  // so it renders without the Field wrapper (which would repeat the label
+  // above it).
+  const renderField = (field) => {
+    if (field.type === 'checkbox') {
+      return (
+        <Checkbox
+          key={field.name}
+          checked={values[field.name]}
+          onChange={set(field.name)}
+          label={field.label}
+        />
+      );
+    }
+    return (
+      <Field key={field.name} label={field.label} hint={field.hint} required={field.required}>
+        {field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'url' ? (
+          <TextInput
+            type={field.type}
+            name={field.name}
+            value={values[field.name]}
+            onChange={set(field.name)}
+            required={field.required}
+            placeholder={field.placeholder}
+          />
+        ) : field.type === 'textarea' ? (
+          <TextArea
+            name={field.name}
+            value={values[field.name]}
+            onChange={set(field.name)}
+            rows={field.rows || 4}
+            required={field.required}
+            placeholder={field.placeholder}
+          />
+        ) : field.type === 'datetime' ? (
+          <DateTimeInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+        ) : field.type === 'date' ? (
+          <DateInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+        ) : field.type === 'number' ? (
+          <NumberInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
+        ) : field.type === 'datalist' ? (
+          <DatalistInput
+            name={field.name}
+            value={values[field.name]}
+            onChange={set(field.name)}
+            options={field.options || []}
+            required={field.required}
+            placeholder={field.placeholder}
+          />
+        ) : field.type === 'media' ? (
+          <MediaField value={values[field.name]} onChange={set(field.name)} />
+        ) : field.type === 'album' ? (
+          <select
+            className="input"
+            name={field.name}
+            value={values[field.name] ?? ''}
+            onChange={(e) => set(field.name)(e.target.value === '' ? null : Number(e.target.value))}
+            required={field.required}
+          >
+            <option value="">Select an album…</option>
+            {albums.map((a) => (
+              <option key={a.albumId} value={a.albumId}>
+                {a.albumName} (ID {a.albumId})
+              </option>
+            ))}
+          </select>
+        ) : null}
+      </Field>
+    );
+  };
+
+  // The footer stays pinned below the scrolling body. The submit button
+  // lives in the footer and targets the form by id, so it still submits
+  // the form (and Enter in a field still submits too).
+  const footer = loading ? null : loadError ? (
+    <button type="button" className="btn" onClick={onClose}>
+      Close
+    </button>
+  ) : (
+    <>
+      <button type="button" className="btn" onClick={onClose} disabled={saving}>
+        Cancel
+      </button>
+      <button type="submit" className="btn primary" form={formId} disabled={saving}>
+        {saving ? 'Saving…' : isEdit ? 'Save changes' : `Add ${module.singular}`}
+      </button>
+    </>
+  );
 
   return (
-    <Modal title={title} subtitle={isEdit ? `ID ${id}` : null} onClose={onClose} wide>
+    <Modal
+      title={title}
+      subtitle={isEdit ? `ID ${id}` : null}
+      onClose={onClose}
+      busy={saving}
+      footer={footer}
+    >
       {loading ? (
         <p className="muted">Loading…</p>
       ) : loadError ? (
-        <div>
-          <div className="alert alert-error">{loadError}</div>
-          <div className="modal-actions">
-            <button type="button" className="btn" onClick={onClose}>
-              Close
-            </button>
-          </div>
-        </div>
+        <div className="alert alert-error">{loadError}</div>
       ) : (
-        <form onSubmit={handleSubmit}>
-          {module.fields.map((field) => (
-            <Field key={field.name} label={field.label} hint={field.hint} required={field.required}>
-              {field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'url' ? (
-                <TextInput
-                  type={field.type}
-                  name={field.name}
-                  value={values[field.name]}
-                  onChange={set(field.name)}
-                  required={field.required}
-                  placeholder={field.placeholder}
-                />
-              ) : field.type === 'textarea' ? (
-                <TextArea
-                  name={field.name}
-                  value={values[field.name]}
-                  onChange={set(field.name)}
-                  rows={field.rows || 4}
-                  required={field.required}
-                  placeholder={field.placeholder}
-                />
-              ) : field.type === 'datetime' ? (
-                <DateTimeInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-              ) : field.type === 'date' ? (
-                <DateInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-              ) : field.type === 'number' ? (
-                <NumberInput name={field.name} value={values[field.name]} onChange={set(field.name)} />
-              ) : field.type === 'checkbox' ? (
-                <Checkbox checked={values[field.name]} onChange={set(field.name)} label={field.label} />
-              ) : field.type === 'datalist' ? (
-                <DatalistInput
-                  name={field.name}
-                  value={values[field.name]}
-                  onChange={set(field.name)}
-                  options={field.options || []}
-                  required={field.required}
-                  placeholder={field.placeholder}
-                />
-              ) : field.type === 'media' ? (
-                <MediaField value={values[field.name]} onChange={set(field.name)} />
-              ) : field.type === 'album' ? (
-                <select
-                  className="input"
-                  name={field.name}
-                  value={values[field.name] ?? ''}
-                  onChange={(e) => set(field.name)(e.target.value === '' ? null : Number(e.target.value))}
-                  required={field.required}
-                >
-                  <option value="">Select an album…</option>
-                  {albums.map((a) => (
-                    <option key={a.albumId} value={a.albumId}>
-                      {a.albumName} (ID {a.albumId})
-                    </option>
-                  ))}
-                </select>
-              ) : null}
-            </Field>
-          ))}
+        <form id={formId} onSubmit={handleSubmit}>
+          {fieldRows(module.fields).map((row, ri) =>
+            row.length === 1 ? (
+              renderField(row[0])
+            ) : (
+              <div key={ri} className={`field-row field-row-${row.length}`}>
+                {row.map((field) => renderField(field))}
+              </div>
+            )
+          )}
 
           {error ? <div className="alert alert-error">{error}</div> : null}
-
-          <div className="form-actions">
-            <button type="button" className="btn" onClick={onClose} disabled={saving}>
-              Cancel
-            </button>
-            <button type="submit" className="btn primary" disabled={saving}>
-              {saving ? 'Saving…' : isEdit ? 'Save changes' : `Add ${module.singular}`}
-            </button>
-          </div>
         </form>
       )}
     </Modal>

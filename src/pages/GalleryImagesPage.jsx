@@ -243,9 +243,9 @@ export default function GalleryImagesPage() {
             setDeleteError('');
           }}
           busy={deleteBusy}
+          error={deleteError}
         />
       ) : null}
-      {deleteError ? <div className="alert alert-error mt-12">{deleteError}</div> : null}
     </div>
   );
 }

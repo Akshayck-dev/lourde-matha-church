@@ -134,6 +134,10 @@ export function MediaField({ value, onChange, label }) {
     };
   }, [value]);
 
+  // One compact row: thumbnail (or placeholder) + file name + actions.
+  // The picker opens as a nested modal over the form; closing it returns
+  // to this form with its values intact (the form state lives in the
+  // parent and is untouched by the picker).
   return (
     <div>
       <div className="media-field-box">
@@ -146,7 +150,11 @@ export function MediaField({ value, onChange, label }) {
               e.currentTarget.style.display = 'none';
             }}
           />
-        ) : null}
+        ) : (
+          <span className="media-field-placeholder" aria-hidden="true">
+            🖼️
+          </span>
+        )}
         <div className="media-field-info">
           {value ? (
             <>
@@ -158,16 +166,16 @@ export function MediaField({ value, onChange, label }) {
             <div className="muted">No image selected.</div>
           )}
         </div>
-      </div>
-      <div className="row gap-8 mt-8">
-        <button type="button" className="btn btn-secondary" onClick={() => setPickerOpen(true)}>
-          {value ? 'Change image…' : 'Choose image…'}
-        </button>
-        {value ? (
-          <button type="button" className="btn btn-ghost" onClick={() => onChange(null)}>
-            Remove
+        <div className="media-field-actions">
+          <button type="button" className="btn btn-secondary" onClick={() => setPickerOpen(true)}>
+            {value ? 'Replace…' : 'Choose image…'}
           </button>
-        ) : null}
+          {value ? (
+            <button type="button" className="btn btn-ghost" onClick={() => onChange(null)}>
+              Remove
+            </button>
+          ) : null}
+        </div>
       </div>
       {pickerOpen ? (
         <MediaPicker
@@ -245,18 +253,45 @@ export function MediaPicker({ value, onSelect, onClose }) {
   // outer edit form. Sharing the Modal component also gives the picker
   // the same ESC / backdrop / focus behaviour, with ESC closing the
   // topmost modal first (the picker, not the form behind it).
+  //
+  // The footer stays pinned below the scrolling body. On the Upload tab
+  // the submit button lives in the footer and targets the upload form by
+  // id; on the Choose tab the footer is just Cancel (an item click
+  // selects it). Closing the picker returns to the form behind it with
+  // its values intact.
+  const footer =
+    tab === 'upload' ? (
+      <>
+        <button type="button" className="btn" onClick={onClose} disabled={uploading}>
+          Cancel
+        </button>
+        <button
+          type="submit"
+          className="btn primary"
+          form="media-picker-upload"
+          disabled={uploading || !file}
+        >
+          {uploading ? 'Uploading…' : 'Upload & Select'}
+        </button>
+      </>
+    ) : (
+      <button type="button" className="btn" onClick={onClose}>
+        Cancel
+      </button>
+    );
+
   return (
-    <Modal title="Choose image" onClose={onClose} wide>
-        <div className="tabs">
-          <button type="button" className={`tab${tab === 'choose' ? ' active' : ''}`} onClick={() => setTab('choose')}>
-            Media Library
-          </button>
-          <button type="button" className={`tab${tab === 'upload' ? ' active' : ''}`} onClick={() => setTab('upload')}>
-            Upload New
-          </button>
-        </div>
-        {tab === 'choose' ? (
-          <>
+    <Modal title="Choose image" onClose={onClose} size="picker" busy={uploading} footer={footer}>
+        <div className="picker-tools">
+          <div className="tabs">
+            <button type="button" className={`tab${tab === 'choose' ? ' active' : ''}`} onClick={() => setTab('choose')}>
+              Media Library
+            </button>
+            <button type="button" className={`tab${tab === 'upload' ? ' active' : ''}`} onClick={() => setTab('upload')}>
+              Upload New
+            </button>
+          </div>
+          {tab === 'choose' ? (
             <input
               type="search"
               className="input mt-12"
@@ -264,6 +299,10 @@ export function MediaPicker({ value, onSelect, onClose }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
+          ) : null}
+        </div>
+        {tab === 'choose' ? (
+          <>
             {loading ? (
               <p className="muted mt-12">Loading media…</p>
             ) : error ? (
@@ -301,7 +340,7 @@ export function MediaPicker({ value, onSelect, onClose }) {
             )}
           </>
         ) : (
-          <form onSubmit={handleUpload} className="mt-12">
+          <form id="media-picker-upload" onSubmit={handleUpload} className="mt-12">
             <div className="field">
               <label className="field-label">File <span className="required">*</span></label>
               <input
@@ -323,14 +362,6 @@ export function MediaPicker({ value, onSelect, onClose }) {
               />
             </div>
             {uploadError ? <div className="alert alert-error">{uploadError}</div> : null}
-            <div className="modal-actions">
-              <button type="button" className="btn btn-secondary" onClick={onClose}>
-                Cancel
-              </button>
-              <button type="submit" className="btn btn-primary" disabled={uploading || !file}>
-                {uploading ? 'Uploading…' : 'Upload & Select'}
-              </button>
-            </div>
           </form>
         )}
     </Modal>

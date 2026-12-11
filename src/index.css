@@ -323,6 +323,11 @@ td .identity { white-space: normal; min-width: 145px; }
 }
 .input { width: 100%; padding: 9px 12px; font-size: 0.92rem; }
 .input-number { max-width: 160px; }
+/* Related short fields side by side (dates, order + flags); stacked on
+   narrow screens. */
+.field-row { display: grid; gap: 13px; align-items: start; }
+.field-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 textarea.input { resize: vertical; min-height: 90px; }
 .checkbox-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; padding: 6px 0; }
 .checkbox-row input { width: 17px; height: 17px; min-height: auto; accent-color: var(--navy); }
@@ -347,27 +352,44 @@ textarea.input { resize: vertical; min-height: 90px; }
   z-index: 50;
   overflow-y: auto;
 }
+/* Modal: flex column with a max-height — the header and footer stay
+   pinned while only the body scrolls, so Close / Cancel / primary stay
+   reachable on short screens and at 125% zoom. */
 .modal {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 15px;
   padding: 24px;
-  width: min(460px, calc(100% - 30px));
   color: var(--ink);
   box-shadow: 0 18px 80px #15273b40;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
 }
-.modal-large { width: min(720px, calc(100% - 30px)); }
-/* Form modal: wide, header pinned, body scrolls when the form is long. */
-.modal-form { max-height: calc(100vh - 48px); display: flex; flex-direction: column; }
-.modal-form .modal-head { flex-shrink: 0; }
-.modal-form-body { overflow-y: auto; min-height: 0; margin-top: 14px; }
-.modal-head { display: flex; justify-content: space-between; align-items: center; }
+/* Sizes: forms ~660px, short confirmations ~420px, media picker ~780px. */
+.modal-size-form { width: min(660px, calc(100% - 30px)); }
+.modal-size-confirm { width: min(420px, calc(100% - 30px)); }
+.modal-size-picker { width: min(780px, calc(100% - 30px)); }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0; }
 .modal-title { font-size: 18px; }
+.modal-close { flex-shrink: 0; width: 36px; height: 36px; padding: 0; border-radius: 8px; font-size: 15px; }
+.modal-form-body { overflow-y: auto; min-height: 0; margin-top: 14px; }
+.modal-foot {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
 .modal-body { color: var(--muted); margin-top: 10px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 .modal form { display: grid; gap: 13px; }
 .modal form .field { margin-bottom: 0; }
-.modal form label:not(.checkbox-row) { display: grid; gap: 4px; font-weight: 600; }
+/* NOTE: modal form labels must NOT be display:grid — the Field label holds
+   the text and the required "*" as siblings, and grid put the "*" on its
+   own line under the label. .field-label (display:block) already gives
+   the weight; the "*" stays inline next to the label text. */
 .modal form .check { display: flex; align-items: center; }
 .modal form input[type="checkbox"] { min-height: auto; }
 
@@ -377,15 +399,24 @@ textarea.input { resize: vertical; min-height: 90px; }
 .tab.active { color: var(--navy); border-bottom-color: var(--gold); }
 
 /* ---------- Media picker / library ---------- */
-.picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; max-height: 420px; overflow-y: auto; }
+/* Picker tools (tabs + search) stay pinned at the top of the scrolling
+   modal body; the grid itself scrolls with the body (no nested scroll). */
+.picker-tools { position: sticky; top: 0; background: #fff; z-index: 1; padding-bottom: 4px; }
+.picker-tools .tabs { margin-top: 0; }
+.picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
 .picker-item { border: 2px solid var(--border); border-radius: 8px; background: #fff; padding: 6px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); }
 .picker-item:hover { border-color: var(--gold); }
 .picker-item.selected { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(21, 39, 59, 0.2); }
 .picker-item img { width: 100%; height: 84px; object-fit: cover; border-radius: 5px; display: block; }
 .picker-file-icon { display: flex; align-items: center; justify-content: center; height: 84px; font-size: 1.8rem; background: #f1f5f9; border-radius: 5px; }
 .picker-item-name { display: block; font-size: 0.78rem; font-weight: 600; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.media-field-box { display: flex; gap: 12px; align-items: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #f8fafc; }
+/* Image field: one compact row — thumbnail (or placeholder) + file name
+   + Choose / Replace / Remove. Wraps on narrow screens. */
+.media-field-box { display: flex; gap: 12px; align-items: center; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #f8fafc; flex-wrap: wrap; }
 .media-field-thumb { width: 84px; height: 64px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.media-field-placeholder { width: 84px; height: 64px; flex-shrink: 0; display: grid; place-items: center; font-size: 1.6rem; background: #eef2f7; border-radius: 6px; }
+.media-field-info { flex: 1; min-width: 140px; }
+.media-field-actions { display: flex; gap: 8px; flex-shrink: 0; }
 .media-field-name { font-weight: 600; font-size: 0.9rem; word-break: break-all; }
 .media-grid { margin-top: 15px; }
 .media-card { padding: 0; overflow: hidden; }
@@ -429,6 +460,11 @@ textarea.input { resize: vertical; min-height: 90px; }
   .site-link { font-size: 12px; }
   .section { margin-top: 19px; }
   .modal-backdrop { padding: 16px 10px; }
+}
+@media (max-width: 560px) {
+  .field-row-2, .field-row-3 { grid-template-columns: 1fr; }
+  .modal { padding: 20px 16px; }
+  .modal-foot { flex-wrap: wrap; }
 }
 @media (max-width: 370px) {
   .grid { grid-template-columns: 1fr; }
