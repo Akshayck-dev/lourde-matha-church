@@ -1321,6 +1321,8 @@ I would like to know more about your courses.`;
         try { localStorage.setItem(I18N_KEY, lang); } catch (e) {}
         applyI18n(lang);
     }
+    // Hook for cms.js: re-run the translation pass after CMS content renders.
+    window.LM_applySiteLang = function () { applyI18n(getSiteLang()); };
     document.addEventListener('click', function (e) {
         var el = e.target && e.target.closest ? e.target.closest('.lang-btn') : null;
         if (!el) return;
