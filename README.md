@@ -8,33 +8,35 @@ bump the fragment `?v=` in `app.js` when header/footer/modals change.
 
 ## CMS integration (`assets/js/cms.js`) — DORMANT
 
-The site can render content from the CMS API
-(`https://api.lourdemathathalayanad.in/Church`) so admin-panel changes
-appear publicly: notification ticker, homepage News & Events carousel,
-news page cards, homepage hero sliders, and Parish Administration
-(homepage slider + administration page grid). The gallery page is not
-wired (its images endpoint returns 500).
+The site can render content from the CMS public API
+(`https://api.lourdemathathalayanad.in/PublicChurch`) so admin-panel
+changes appear publicly: notification ticker, homepage News & Events
+carousel, news page cards, homepage hero sliders, Parish Administration
+(homepage slider + administration page grid), and the gallery page
+(albums + images, existing Fancybox lightbox). Image URLs are the API
+host + media `filePath` (`https://api.lourdemathathalayanad.in/uploads/...`),
+never under the `/PublicChurch/` prefix.
 
-It ships **disabled** (`enabled: false` in `cms.js`) because today:
+Public reads are open (verified 2026-12-15): every `PublicChurch` GET
+endpoint returns 200 without a token, including `GetGalleryImages`
+(the old 500 is fixed there), and uploaded files under
+`/uploads/church/` load publicly. No token is needed, and a public page
+must never embed an admin credential.
 
-- the API requires an admin login token for reads (anonymous GET → 401),
-  and a public page must never embed an admin credential;
-- the database still holds dummy seed data and the uploaded image files
-  are missing on the server (`/uploads/church/*` → 404).
+It still ships **disabled** (`enabled: false` in `cms.js`) because the
+database holds dummy/test content (demo names, test items, seed image
+files that 404) — enabling now would publish that.
 
 While disabled, no requests are made and the site renders exactly the
 hardcoded content. When enabled, any failed/empty fetch silently falls
-back to the hardcoded content per section.
+back to the hardcoded content per section (gallery included; images
+that 404 drop their tile, and if all fail the hardcoded grid returns).
 
-### To activate (backend prerequisites first)
+### To activate (real content first)
 
-1. Backend enables **anonymous read access** on the GET endpoints
-   (`GetNews`, `GetEvents`, `GetNotifications`, `GetSliders`,
-   `GetParishAdministration`, `GetMediaAssets`) — or issues a
-   **read-only** token that cannot create/update/delete.
-2. Real content is entered in the admin panel and image files exist on
-   the server (image URLs return 200).
-3. In `assets/js/cms.js` set `enabled: true`; if a read-only token was
-   issued, paste it into `token` (leave empty for anonymous reads).
-   **Never** paste the admin login token or password into this file.
-4. Bump `cms.js?v=` on all 8 pages, commit, push, Pull in Plesk.
+1. Real content is entered in the admin panel, dummy/test records are
+   removed, and image files exist on the server (image URLs return 200).
+2. In `assets/js/cms.js` set `enabled: true`. Leave `token` empty —
+   `PublicChurch` reads are anonymous. **Never** paste the admin login
+   token or password into this file.
+3. Bump `cms.js?v=` on all 8 pages, commit, push, Pull in Plesk.
