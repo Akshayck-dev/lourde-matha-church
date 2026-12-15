@@ -33,7 +33,7 @@
     'use strict';
 
     var CMS_CONFIG = {
-        enabled: false, // <-- flip to true only once real content replaces the dummy data (see header)
+        enabled: true, // enabled 2026-12-15 at the owner's request — admin content now drives the site
         apiBase: 'https://api.lourdemathathalayanad.in/PublicChurch',
         token: '',      // <-- leave empty: PublicChurch reads are anonymous. Never an admin token.
         timeoutMs: 6000
