@@ -8,7 +8,19 @@ Merged from the two original repositories with full commit history preserved:
 - Akshayck-dev/lourde-matha-church-admin (admin)
 
 ## Deploy
-- Vercel: one project per app, Root Directory set to `apps/website` / `apps/admin`.
-- Plesk (live domain): do NOT pull this repo root into the web root.
-  Deploy only `apps/website/` contents to the domain root, and the
-  `apps/admin/` build (`npm run build` -> `dist/`) to the admin subdomain root.
+
+Edit only `main`. After pushing changes to `apps/website/` or `apps/admin/`,
+run `scripts/publish-deploy-branches.sh` to publish two generated deploy
+branches from `main`:
+
+- `plesk-deploy` — `apps/website/` contents at branch root.
+  Plesk (lourdemathathalayanad.in) pulls this branch into the domain root.
+- `admin-deploy` — `apps/admin/` production build (`dist/`) at branch root,
+  with SPA fallback config. Plesk (admin.lourdemathathalayanad.in) pulls
+  this branch into the admin subdomain root.
+
+Never edit the deploy branches by hand and never pull `main` into a web
+root — `main` contains both apps plus admin source code.
+
+Vercel: one project per app from this repo, Root Directory set to
+`apps/website` / `apps/admin`.
