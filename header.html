@@ -23,7 +23,7 @@
                     <span class="brand-sub">Thalayanadu · Est. 1935</span>
                 </span>
             </a>
-            <button class="menu-toggle d-lg-none" aria-label="Open menu">
+            <button class="menu-toggle d-lg-none" type="button" aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -74,18 +74,15 @@
                 <a class="nav-link" href="contact-us" data-page="contact-us">Contact Us</a>
             </li>
             </ul>
-<div class="lang-toggle" role="group" aria-label="Language">
-                <button type="button" class="lang-btn active" data-lang="en">EN</button>
-                <button type="button" class="lang-btn" data-lang="ml">മ</button>
+            <a href="services#schedule" class="nav-mass-link">Mass Timings</a>
+            <div class="lang-toggle" role="group" aria-label="Language">
+                <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                <button type="button" class="lang-btn" data-lang="ml" aria-pressed="false" aria-label="മലയാളം">മ</button>
             </div>
         </div>
     </nav>
 </div>
 
-<!-- Floating menu button (mobile only) — outside sticky-wrap for iOS reliability -->
-<button class="menu-toggle menu-fab d-lg-none" aria-label="Open menu">
-    <span></span><span></span><span></span>
-</button>
 
 <!-- Mobile drawer + overlay live OUTSIDE the sticky container (iOS renders fixed
      elements inside sticky ancestors transparent/broken) -->
@@ -94,11 +91,12 @@
     <div class="nav-head">
         <div class="lang-toggle" role="group" aria-label="Language">
             <button type="button" class="lang-btn active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="ml">മ</button>
+            <button type="button" class="lang-btn" data-lang="ml" aria-label="മലയാളം">മ</button>
         </div>
-        <button class="nav-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        <button type="button" class="nav-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
     </div>
     <ul class="nav-list">
+            <li class="nav-item"><a href="services#schedule" class="nav-link">Mass Timings</a></li>
             <li class="nav-item">
                 <a class="nav-link" href="/" data-page="index">Home</a>
             </li>

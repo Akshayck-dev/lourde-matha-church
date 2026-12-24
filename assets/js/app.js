@@ -96,7 +96,7 @@ $(function() {
             const file = $this.data('include') + '.html';
             
             // Simplified load with error handling and cache-busting
-            fetch(file + '?v=28.0')
+            fetch(file + '?v=29.0')
                 .then(response => {
                     if (!response.ok) throw new Error('CORS or File Not Found');
                     return response.text();
@@ -149,10 +149,10 @@ $(function() {
     function initializePlugins() {
         if (typeof AOS !== 'undefined') {
             AOS.init({
-                duration: 1000,
+                duration: 300,
                 once: true,
-                offset: window.innerWidth < 768 ? 0 : 100, // No offset on mobile to ensure clicks aren't blocked
-                disable: false // Support AOS on all devices for continuity
+                offset: 0,
+                disable: true // Content must remain visible without scroll-triggered animation
             });
             AOS.refresh();
         }
@@ -271,14 +271,13 @@ $(function() {
             new Swiper('.hero-slider', {
                 speed: 800,
                 loop: heroCount > 1,
-                autoplay: heroCount > 1 ? {
-                    delay: 5000,
-                    disableOnInteraction: false
-                } : false,
+                autoplay: false,
                 effect: 'fade',
                 fadeEffect: { crossFade: true },
+                keyboard: { enabled: true, onlyInViewport: true },
+                a11y: { enabled: true },
                 pagination: {
-                    el: '.swiper-pagination',
+                    el: '.hero-slider .swiper-pagination',
                     clickable: true
                 }
             });
@@ -289,11 +288,7 @@ $(function() {
             new Swiper('.admin-slider', {
                 speed: 700,
                 loop: true,
-                autoplay: {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true
-                },
+                autoplay: false,
                 slidesPerView: 2,
                 spaceBetween: 12,
                 pagination: {
@@ -922,9 +917,9 @@ $(function() {
 
     // Dynamic body offset for the fixed desktop header (no white gap)
     function fixHeaderOffset() {
-        if (window.innerWidth < 992) return; // mobile handled by CSS
+        // Both desktop and mobile now retain the fixed branded header.
         var header = document.querySelector('header[data-include="header"]');
-        if (!header) return;
+        if (!header || !header.offsetHeight) return;
         document.body.style.paddingTop = header.offsetHeight + 'px';
         document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
     }
@@ -1220,11 +1215,18 @@ I would like to know more about your courses.`;
 
 
     /* ---- Reference-style menu: drawer + accordion submenus (delegated: header loads via fetch) ---- */
+    function closeParishDrawer(restoreFocus) {
+        $('body').removeClass('nav-open');
+        $('.menu-toggle').attr('aria-expanded', 'false');
+        if (restoreFocus) $('.brand-row .menu-toggle').trigger('focus');
+    }
     $(document).on('click', '.menu-toggle', function () {
         $('body').addClass('nav-open');
+        $(this).attr('aria-expanded', 'true');
+        $('#mobileDrawer .nav-close').trigger('focus');
     });
     $(document).on('click', '.nav-close, .nav-overlay', function () {
-        $('body').removeClass('nav-open');
+        closeParishDrawer(true);
     });
     $(document).on('click', '.sub-toggle', function (e) {
         e.preventDefault();
@@ -1239,10 +1241,26 @@ I would like to know more about your courses.`;
     });
     // Close drawer when a link is tapped (mobile) or Escape is pressed
     $(document).on('click', '#mobileDrawer a', function () {
-        $('body').removeClass('nav-open');
+        closeParishDrawer(false);
     });
     $(document).on('keydown', function (e) {
-        if (e.key === 'Escape') $('body').removeClass('nav-open');
+        if (!$('body').hasClass('nav-open')) return;
+        if (e.key === 'Escape') closeParishDrawer(true);
+        if (e.key === 'Tab') {
+            var focusable = $('#mobileDrawer').find('a[href], button:not(:disabled)').filter(':visible').toArray();
+            if (!focusable.length) return;
+            var first = focusable[0], last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+    $(window).on('resize', function () {
+        if (window.innerWidth >= 992 && $('body').hasClass('nav-open')) closeParishDrawer(false);
     });
     // Highlight the current page's menu item once the header include has loaded
     function markActiveNav() {
@@ -1270,7 +1288,9 @@ I would like to know more about your courses.`;
     }
     function updateLangButtons(lang) {
         document.querySelectorAll('.lang-btn').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+            var active = b.getAttribute('data-lang') === lang;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
         });
     }
     function applyI18n(lang) {
