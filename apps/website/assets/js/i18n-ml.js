@@ -177,6 +177,7 @@ const I18N_ML = {
  "Mar Raphael Thattil": "മാർ റാഫേൽ തട്ടിൽ",
  "Marian Devotion": "മരിയൻ ഭക്തി",
  "Mass Timings": "കുർബാന സമയങ്ങൾ",
+ "More notices": "കൂടുതൽ അറിയിപ്പുകൾ",
  "Media": "മീഡിയ",
  "Meet the Parish Administration": "ഇടവക ഭരണത്തെ പരിചയപ്പെടൂ",
  "Message from Fr. Vicar": "വികാരിയച്ചന്റെ സന്ദേശം",
