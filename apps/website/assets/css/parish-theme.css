@@ -1,0 +1,277 @@
+/* Lourde Matha Parish — shared visual system
+   Loaded after main.css and legacy per-page styles. Keep CMS selectors intact. */
+:root {
+  --parish-navy: #142d46;
+  --parish-blue: #245782;
+  --parish-gold: #96733b;
+  --parish-ivory: #f8f5ef;
+  --parish-pale: #eaf1f7;
+  --parish-ink: #475569;
+  --parish-border: #e0e5e9;
+  --parish-display: "Playfair Display", Georgia, serif;
+  --parish-body: "Inter", system-ui, sans-serif;
+  --parish-radius: 14px;
+  --parish-space: clamp(48px, 6vw, 88px);
+  --header-h: 78px;
+  --primary-navy: var(--parish-navy);
+  --text-dark: var(--parish-navy);
+  --accent-gold: var(--parish-gold);
+  --menu-accent: var(--parish-blue);
+}
+body { font-family: var(--parish-body); color: var(--parish-ink); background: #fff; padding-top: var(--header-h); }
+html[lang="ml"] body { font-family: "Noto Sans Malayalam", var(--parish-body); }
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+html[lang="ml"] { --parish-display: "Noto Sans Malayalam", Georgia, serif; }
+.wrapper { overflow-x: clip; }
+.wrapper h1,.wrapper h2,.wrapper .display-font,.wrapper .section-title {
+  font-family: var(--parish-display); font-weight: 500; letter-spacing: -.025em;
+  line-height: 1.18; color: var(--parish-navy);
+}
+.wrapper .section h2,.wrapper .section h2.display-6,.wrapper .section h2.section-title {
+  font-size: clamp(1.875rem, 3vw, 2.65rem) !important; font-weight: 500; text-transform: none !important;
+}
+.wrapper h3,.wrapper h4,.wrapper h5,.wrapper h6 { letter-spacing: 0; }
+.wrapper p { line-height: 1.7; }
+.wrapper .text-muted { color: var(--parish-ink) !important; }
+.wrapper .text-navy { color: var(--parish-navy) !important; }
+.wrapper .text-gold { color: var(--parish-gold) !important; }
+.wrapper .bg-light { background-color: var(--parish-ivory) !important; }
+.wrapper .ornament { color: var(--parish-gold); font-size: .8rem !important; margin: 12px 0 20px !important; }
+.wrapper .section { padding: var(--parish-space) 0; }
+.wrapper .container { max-width: 1280px; padding-inline: 24px; }
+.wrapper .section-divider { display: none; }
+.wrapper .btn { border-radius: 9px !important; font-family: var(--parish-body); font-weight: 600; min-height: 44px; box-shadow: none !important; transition: background-color .2s, color .2s, border-color .2s; }
+.wrapper .btn-primary,.wrapper .btn.ne-viewall,.wrapper .btn.ne-cta { background: var(--parish-blue) !important; border: 1px solid var(--parish-blue) !important; color: white !important; }
+.wrapper .btn-primary:hover,.wrapper .btn.ne-viewall:hover,.wrapper .btn.ne-cta:hover { background: var(--parish-navy) !important; border-color: var(--parish-navy) !important; }
+.wrapper a:focus-visible,.wrapper button:focus-visible { outline: 3px solid var(--parish-gold); outline-offset: 4px; }
+.wrapper .feature-card,.wrapper .news-card { border: 1px solid var(--parish-border) !important; border-radius: var(--parish-radius) !important; box-shadow: 0 4px 18px rgba(20,45,70,.05) !important; }
+.wrapper .feature-card:hover { box-shadow: 0 8px 22px rgba(20,45,70,.09) !important; }
+.wrapper .badge.bg-gold { background: #eee5d5 !important; color: #674b21 !important; }
+.wrapper .subpage-banner { padding: clamp(52px, 7vw, 90px) 0 !important; background-image: linear-gradient(90deg,rgba(20,45,70,.94),rgba(20,45,70,.68)),url('../images/gallery-real-01.jpg') !important; background-position: center !important; background-size: cover !important; }
+.wrapper .subpage-banner h1 { color: #fff !important; font-size: clamp(2.1rem, 4.2vw, 3.6rem) !important; }
+.wrapper .subpage-banner p,.wrapper .subpage-banner .breadcrumb-item,.wrapper .subpage-banner a { color: #f1f5f9 !important; }
+.wrapper .subpage-banner .breadcrumb-item.active { color: #e7d5af !important; }
+/* Fixed header: stable container width; desktop and mobile branding. */
+header[data-include="header"] { background: #fff !important; box-shadow: 0 1px 10px rgba(20,45,70,.09) !important; }
+header .desktop-nav,header .brand-row { background: #fff !important; }
+header .desktop-nav-inner,header.scrolled .desktop-nav-inner { max-width: 1328px !important; width: 100%; min-height: 78px; padding: 12px 24px !important; gap: 14px; transition: none; }
+header .brand-nav .brand-logo-img { margin-right: 0; }
+header .brand-logo-img { width: 45px; height: 45px; }
+header .brand-text { margin-left: 10px; }
+header .brand-name,header .brand-nav .brand-name { color: var(--parish-navy) !important; font-family: var(--parish-display); font-size: 1.1rem; font-weight: 500; letter-spacing: 0; }
+header .brand-sub,header .brand-nav .brand-sub { color: var(--parish-blue) !important; font-family: var(--parish-body); font-size: .72rem; font-style: normal; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+header .desktop-nav .nav-link { color: var(--parish-navy) !important; font-size: .82rem; text-transform: none; font-weight: 600; letter-spacing: 0; padding: 13px 10px; min-height: 44px; }
+header .desktop-nav .nav-link.active,header .desktop-nav .nav-link:hover,header .desktop-nav .nav-item.has-sub.active-parent > .sub-toggle { color: var(--parish-blue) !important; }
+header .desktop-nav .sub-menu { border-radius: 9px; border: 1px solid var(--parish-border); border-top: 2px solid var(--parish-gold); background: #fff; }
+header .desktop-nav .sub-menu a { color: var(--parish-navy); text-transform: none; font-size: .84rem; letter-spacing: 0; }
+header .desktop-nav .sub-menu a:hover { background: var(--parish-pale); color: var(--parish-blue); padding-left: 22px; }
+header .lang-toggle { flex-shrink: 0; margin-left: 0; }
+header .lang-btn { min-height: 32px; padding-inline: 10px; color: var(--parish-navy); }
+header .lang-btn.active { background: var(--parish-blue) !important; color: white !important; }
+header .nav-mass-link { display: inline-flex; align-items: center; white-space: nowrap; color: #fff; background: var(--parish-blue); border-radius: 8px; padding: 10px 13px; min-height: 44px; font-size: .82rem; font-weight: 600; text-decoration: none; }
+header .nav-mass-link:hover { background: var(--parish-navy); color: #fff; }
+@media (min-width:992px) and (max-width:1199px) {
+  header .desktop-nav-inner,header.scrolled .desktop-nav-inner { gap: 8px; padding-inline: 16px !important; }
+  header .desktop-nav .nav-link { padding-inline: 7px; font-size: .78rem; }
+  header .brand-name,header .brand-nav .brand-name { font-size: .98rem; }
+  header .nav-mass-link { display: none; }
+}
+@media (max-width:991.98px) {
+  :root { --header-h: 70px; }
+  body { padding-top: var(--header-h) !important; }
+  header .sticky-wrap,header .brand-row { display: block !important; }
+  header .brand-row-inner { max-width: 1280px; padding: 10px 16px; min-height: 70px; }
+  header .brand-logo-img { width: 42px; height: 42px; }
+  header .brand-name { font-size: 1rem; }
+  header .brand-sub { font-size: .68rem; }
+  header .brand-row .menu-toggle { display: flex; align-items: center; justify-content: center; flex-direction: column; min-width: 44px; min-height: 44px; border: 1px solid var(--parish-border); border-radius: 9px; padding: 0; }
+  header .brand-row .menu-toggle span { background: var(--parish-navy); margin: 2.5px 0; }
+  header .menu-fab { display: none !important; }
+  #mobileDrawer { background: var(--parish-navy); visibility: hidden; width: min(360px, 88vw); }
+  body.nav-open #mobileDrawer { visibility: visible; }
+  #mobileDrawer .nav-link { min-height: 48px; }
+  #mobileDrawer .nav-link.active,#mobileDrawer .nav-item.open > .nav-link { color: #ead6a9 !important; }
+  #mobileDrawer .nav-head .lang-btn { min-height: 42px; }
+  body.nav-open .nav-overlay { background: rgba(20,45,70,.55); }
+}
+/* Homepage hero: manual slide selection preserves all CMS content. */
+.page-home .hero-slider { height: clamp(520px, 68vh, 660px) !important; min-height: 0; background: var(--parish-navy); }
+.page-home .hero-slide { background: var(--parish-navy); }
+.page-home .hero-overlay { background: linear-gradient(90deg,rgba(10,28,45,.86),rgba(10,28,45,.58) 48%,rgba(10,28,45,.18) 100%) !important; text-align: left; align-items: center; }
+.page-home .hero-content { max-width: 1280px !important; width: 100%; padding: 24px 40px 54px; margin: 0 auto; text-align: left; }
+.page-home .hero-content h1 { font-family: var(--parish-display); color: #fff; max-width: 760px; font-weight: 500; line-height: 1.12; font-size: clamp(2.8rem, 4.6vw, 4.2rem) !important; margin: 0 0 20px; text-wrap: balance; }
+.page-home .hero-content p { color: #f3f5f7 !important; font-size: clamp(1rem,1.45vw,1.17rem) !important; max-width: 610px; margin: 0 0 28px; font-weight: 400; }
+.page-home .hero-content .hero-buttons { justify-content: flex-start; flex-wrap: wrap; gap: 12px; }
+.page-home .hero-content .hero-buttons .btn { min-height: 48px; padding: 12px 24px !important; border-radius: 9px !important; }
+.page-home .hero-content .hero-buttons .btn:first-child { background: #fff !important; color: var(--parish-navy) !important; border: 1px solid #fff !important; }
+.page-home .hero-content .hero-buttons .btn:first-child:hover { background: var(--parish-pale) !important; color: var(--parish-navy) !important; }
+.page-home .hero-content .hero-buttons .btn:not(:first-child) { color: #fff !important; border: 1px solid #fff !important; background: transparent !important; }
+.page-home .hero-slider > .swiper-pagination { bottom: 22px !important; }
+.page-home .hero-slider .swiper-pagination-bullet { width: 24px; height: 24px; background: transparent; position: relative; }
+.page-home .hero-slider .swiper-pagination-bullet::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; opacity: .65; }
+.page-home .hero-slider .swiper-pagination-bullet-active::after { inset: 7px 3px; border-radius: 8px; opacity: 1; }
+.page-home .hero-slider:not(.swiper-initialized) .swiper-slide:not(:first-child) { display: none; }
+/* Announcements are static, readable and linked to the notice page. */
+.notice-ticker { background: var(--parish-ivory); padding: 12px max(24px,calc((100% - 1232px)/2)); gap: 16px; align-items: center; border-bottom: 1px solid var(--parish-border); }
+.notice-ticker-label,.notice-ticker-label:hover { background: transparent; color: var(--parish-blue); font-size: .85rem; font-weight: 650; padding: 8px 0; }
+.notice-ticker-track { overflow: visible; }
+.notice-ticker-scroll { display: block; white-space: normal; padding: 0; animation: none !important; transform: none !important; }
+.notice-ticker-scroll a,.notice-ticker-scroll a:hover { color: var(--parish-navy); font-size: .9rem; line-height: 1.5; }
+.notice-ticker .nt-sep { display: none; }
+/* Schedule first, with time values easy to scan. */
+.page-home #mass-timings { background: #fff !important; padding: 48px 0 !important; }
+.page-home #mass-timings .feature-card { border-top: 3px solid var(--parish-gold) !important; text-align: left !important; padding: 24px !important; }
+.page-home #mass-timings .feature-card i { font-size: 1.4rem; }
+.page-home #mass-timings .feature-card h4 { font-family: var(--parish-display); font-size: 1.35rem; color: var(--parish-navy); }
+.page-home #mass-timings .feature-card p { font-size: 1.08rem; font-weight: 600; color: var(--parish-navy) !important; }
+.page-home #mass-timings .ornament { display: none; }
+/* A more compact editorial introduction (no repeated feature carousel). */
+.page-home section#about { background: var(--parish-ivory) !important; padding: var(--parish-space) 0 !important; }
+.page-home #about .about-container { max-width: 1232px; gap: clamp(24px,5vw,64px); align-items: center; }
+.page-home #about .about-image-wrapper { margin: 0; max-width: none; width: 100%; }
+.page-home #about .about-video-link { display: block; max-width: none; aspect-ratio: 5/4; border-radius: var(--parish-radius); overflow: hidden; }
+.page-home #about .about-video-link img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.page-home #about .about-shape,.page-home #about .ornament { display: none; }
+.page-home #about .about-image { margin-bottom: 0 !important; }
+.page-home #about .badge-30 { background: var(--parish-navy); color: #fff; border-radius: 9px; }
+.page-home #about .about-content h2 { font-family: var(--parish-display); font-size: clamp(2rem,3.5vw,3rem) !important; color: var(--parish-navy) !important; }
+.page-home #about .about-content h5 { color: var(--parish-blue) !important; font-weight: 500; font-size: 1.05rem; }
+.page-home #about .about-content { text-align: left; margin: 0; }
+.page-home #about .about-stats-staggered { max-width: none; margin-top: 26px !important; }
+.page-home #about .stat-item { background: #fff; color: var(--parish-navy); border: 1px solid var(--parish-border); border-radius: 9px; box-shadow: none; }
+.page-home #about .about-features-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; padding: 0; }
+.page-home #about .about-feature-item { min-height: 0 !important; height: auto !important; padding: 18px 12px !important; border: 1px solid var(--parish-border) !important; border-radius: 10px !important; box-shadow: none !important; }
+.page-home #about .about-feature-item i { font-size: 1.25rem; }
+.page-home #about #featuresCarousel,.page-home #about .stat-box { display: none !important; }
+.page-home .vicar-message-card { border: none !important; box-shadow: none; background: var(--parish-pale); border-radius: var(--parish-radius); padding: 24px !important; }
+.page-home .vicar-message-card img { width: 220px; height: 220px; max-width: 100%; object-fit: cover; border-radius: 12px; }
+.page-home .vicar-message-card h5 { color: var(--parish-navy); text-transform: none !important; }
+.page-home .vicar-message-text { border-left: 3px solid var(--parish-gold); padding-left: 24px; color: var(--parish-ink); font-size: 1.03rem; }
+.page-home #parish-administration { background: var(--parish-pale) !important; }
+.page-home #parish-administration .container { background: none; border: none; border-radius: 0; padding: 0 24px; }
+#parish-administration .admin-card,#parish-admin .vicar-card { display: flex; flex-direction: column; aspect-ratio: auto; height: 100%; background: #fff; border: 1px solid var(--parish-border); border-radius: 12px; box-shadow: none; }
+#parish-administration .admin-card .vicar-card-img,#parish-admin .vicar-card .vicar-card-img { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4/4.5; object-fit: cover; object-position: center 25%; }
+#parish-administration .admin-card .vicar-card-avatar,#parish-admin .vicar-card .vicar-card-avatar { position: relative; inset: auto; width: 100%; aspect-ratio: 4/4.5; background: var(--parish-blue); }
+#parish-administration .admin-card .vicar-card-avatar:has(+ .vicar-card-img),#parish-admin .vicar-card .vicar-card-avatar:has(+ .vicar-card-img) { display:none; }
+#parish-administration .admin-card .vicar-card-body,#parish-admin .vicar-card .vicar-card-body { position: static; color: var(--parish-navy); background: #fff; padding: 15px !important; flex: 1; text-align: left; }
+#parish-administration .vicar-card-role,#parish-admin .vicar-card-role { color: var(--parish-blue); font-size: .7rem; letter-spacing: .04em; }
+#parish-administration .vicar-card-name,#parish-admin .vicar-card-name { color: var(--parish-navy); font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
+#parish-admin .vicar-card-dates { color: var(--parish-ink); }
+.page-home .admin-slider .swiper-slide { height: auto; }
+.page-home .admin-slider:not(.swiper-initialized) .swiper-wrapper { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.page-home .admin-slider .swiper-pagination-bullet { background: var(--parish-blue); }
+/* Both fallback and CMS article cards share a responsive grid. */
+.page-home .news-events-redesign { background: #fff; }
+.page-home .ne-title { background: none; font-family: var(--parish-display); color: var(--parish-navy); font-size: clamp(2rem,3.5vw,2.75rem) !important; }
+.page-home .ne-eyebrow { color: var(--parish-gold); font-size: .72rem; letter-spacing: .12em; }
+.page-home .ne-eyebrow .ne-line { display: none; }
+.page-home .ne-sub { color: var(--parish-ink); }
+.page-home #newsCarousel .parish-news-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; overflow: visible; }
+.page-home #newsCarousel .parish-news-item { display: block; float: none; width: auto; margin: 0; height: 100%; }
+.page-home .ne-card { height: 100%; min-height: 0; flex-direction: column; border: 1px solid var(--parish-border); border-radius: var(--parish-radius); box-shadow: none; }
+.page-home .ne-img-wrap { flex: none; height: auto; min-height: 0; aspect-ratio: 16/10; background: var(--parish-pale); }
+.page-home .ne-img-wrap::after,.page-home .ne-body::after { display: none; }
+.page-home .ne-body { padding: 22px; flex: 1; background: white; justify-content: flex-start; overflow: visible; }
+.page-home .ne-card-title { font-family: var(--parish-display); font-size: 1.45rem !important; color: var(--parish-navy); }
+.page-home .ne-badge { background: #eee5d5; color: #674b21; border-radius: 5px; padding: 5px 9px; letter-spacing: .03em; margin-bottom: 12px; }
+.page-home .ne-desc { color: var(--parish-ink); font-size: .95rem; margin-bottom: 20px; }
+.page-home .ne-cta { margin-top: auto; }
+.page-home .ne-arrow,.page-home .ne-dots { display: none !important; }
+/* Editorial gallery composition; actual parish photos and lightbox kept. */
+.page-home .gallery-preview { background: var(--parish-ivory) !important; }
+.page-home .gallery-section-row { display: grid !important; grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, 210px); gap: 14px; margin: 0; }
+.page-home .gallery-section-row > div { width: 100%; padding: 0; margin: 0; }
+.page-home .gallery-section-row > div:first-child { grid-row: span 2; }
+.page-home .gallery-section-row a { display: block; height: 100%; overflow: hidden; border-radius: var(--parish-radius); }
+.page-home .gallery-section-row img { display: block; height: 100% !important; width: 100%; object-fit: cover; border-radius: var(--parish-radius) !important; box-shadow: none !important; }
+.page-home #galleryCarousel { display: none !important; }
+.page-home .final-cta-banner { background-image: linear-gradient(90deg,rgba(20,45,70,.94),rgba(20,45,70,.77)),url('../images/gallery-real-02.jpg') !important; padding: 80px 24px !important; }
+.page-home .final-cta-banner h2 { font-family: var(--parish-display); color: #fff !important; font-size: clamp(2rem,4vw,3rem) !important; }
+.page-home .final-cta-banner p { color: #f3f5f7 !important; }
+.page-home .final-cta-banner .btn { border: 1px solid white !important; }
+.page-home .final-cta-banner .btn:not(:first-child) { color: #fff !important; background: transparent !important; }
+/* Footer contrast and calmer contact actions. */
+.footer-main { background: var(--parish-navy) !important; color: #fff !important; padding: 48px 0 34px !important; }
+.footer-main .text-white-50,.footer-main p,.footer-main .footer-links a,.footer-main .footer-contact-item span,.footer-main .footer-contact-item a { color: #e1e8ef !important; }
+.footer-main .footer-col::after { background: rgba(255,255,255,.14) !important; }
+.footer-main .footer-contact-item i { color: #e7d5af !important; }
+.footer-bottom-bar { background: #0d2236 !important; color: #e1e8ef !important; }
+.footer-bottom-bar p,.footer-bottom-bar a { color: #e1e8ef !important; }
+.floating-buttons { gap: 12px !important; top: calc(100dvh - 124px); } 
+.floating-buttons a { border-radius: 10px !important; width: 46px !important; height: 46px !important; min-width: 46px !important; }
+@media (max-width:767px) {
+  .wrapper .container { padding-inline: 18px; }
+  .wrapper .section { padding: 48px 0; }
+  .page-home .hero-slider { height: clamp(470px, 66svh, 590px) !important; }
+  .page-home .hero-overlay { background: linear-gradient(180deg,rgba(10,28,45,.24),rgba(10,28,45,.75) 65%,rgba(10,28,45,.88)) !important; align-items: flex-end; }
+  .page-home .hero-content { padding: 24px 22px 62px !important; }
+  .page-home .hero-content h1 { font-size: clamp(2rem,8vw,2.6rem) !important; }
+  .page-home .hero-content p { margin-bottom: 20px; line-height: 1.55; }
+  .page-home .hero-content .hero-buttons .btn { padding: 10px 14px !important; }
+  .notice-ticker { padding: 12px 18px; gap: 12px; align-items: flex-start; }
+  .notice-ticker-label { padding-top: 0; font-size: .78rem; }
+  .page-home #mass-timings { padding: 36px 0 !important; }
+  .page-home #mass-timings .row { --bs-gutter-y: 12px; }
+  .page-home #mass-timings .feature-card { padding: 18px !important; }
+  .page-home #about .about-content { padding: 0; }
+  .page-home #about .about-video-link { aspect-ratio: 4/3; }
+  .page-home #about .about-features-grid { grid-template-columns: 1fr !important; }
+  .page-home .vicar-message-text { padding-left: 16px; }
+  .page-home #parish-administration .container { padding-inline: 18px; }
+  .page-home #newsCarousel .parish-news-items { grid-template-columns: 1fr; gap: 16px; }
+  .page-home .gallery-section-row { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: 220px 140px; gap: 10px; }
+  .page-home .gallery-section-row > div:first-child { grid-row: auto; grid-column: span 2; }
+  .page-home .gallery-preview .d-flex.justify-content-between { flex-wrap: wrap; gap: 12px; }
+  .page-home .final-cta-banner { padding: 56px 18px !important; }
+  .floating-buttons { position: static !important; flex-direction: row !important; justify-content: center; transform: none !important; opacity: 1 !important; pointer-events: auto !important; padding: 14px; background: var(--parish-ivory); }
+  .floating-buttons a { width: auto !important; min-width: 116px !important; padding: 0 12px !important; gap: 8px; }
+  .floating-buttons a span { display: inline !important; }
+  .footer-main { padding: 38px 0 26px !important; }
+}
+@media (min-width:768px) and (max-width:991px) {
+  .page-home #newsCarousel .parish-news-items { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .page-home .admin-slider:not(.swiper-initialized) .swiper-wrapper { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:767px) {
+  .page-home .admin-slider:not(.swiper-initialized) .swiper-wrapper { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+/* Never make important information dependent on a scroll observer. */
+.wrapper [data-aos], .wrapper .fade-in { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.notice-ticker-scroll > a { display: block; }
+.notice-more { margin-top: 6px; font-size: .84rem; }
+.notice-more summary { color: var(--parish-blue); cursor: pointer; padding: 6px 0; width: fit-content; }
+.notice-more ul { margin: 5px 0 0; padding-left: 20px; }
+.notice-more li { margin-bottom: 5px; }
+@media (max-width:575px) { .notice-ticker { flex-direction: column; gap: 4px; } }
+
+/* Shared internal-page details and legacy specificity fixes. */
+.wrapper .contact-v12 { background: var(--parish-ivory) !important; padding: var(--parish-space) 24px !important; }
+.wrapper .v12-info-card h3,.wrapper .v12-form-card h2 { color: var(--parish-navy) !important; font-family: var(--parish-display) !important; font-weight: 500 !important; }
+.wrapper .v12-form-card { border: 1px solid var(--parish-border) !important; box-shadow: 0 6px 24px rgba(20,45,70,.06) !important; border-radius: var(--parish-radius) !important; }
+.wrapper .v12-info-items i { color: var(--parish-gold) !important; }
+.wrapper .v12-whatsapp-btn { background: #176c42 !important; box-shadow: none !important; }
+.wrapper .v12-submit-btn { background: var(--parish-blue) !important; text-transform: none !important; letter-spacing: 0 !important; min-height: 48px; }
+.wrapper .v12-submit-btn:hover { background: var(--parish-navy) !important; }
+.wrapper #gallery-start { padding-top: var(--parish-space) !important; }
+.wrapper #gallery-start .gallery-item { border-radius: var(--parish-radius); box-shadow: none !important; }
+.wrapper #gallery-start .gallery-item:hover img { transform: scale(1.04); }
+.wrapper .badge.bg-primary { background: var(--parish-blue) !important; }
+.wrapper .news-card .card-img-top { aspect-ratio: 16/10; object-fit: cover; }
+.wrapper .news-card .card-title { font-family: var(--parish-display); font-size: 1.35rem; font-weight: 500; }
+.page-home #about .about-image { display: block; }
+.page-home #about .about-video-link { position: relative; }
+@media(max-width: 991.98px) {
+  .page-home #about .about-image { margin-bottom: 24px !important; }
+  header .brand-row-inner .brand { min-width: 0; }
+  header .brand-row-inner .brand-text { min-width: 0; }
+  header .brand-row-inner .brand-name { overflow-wrap: anywhere; }
+}
+@media(max-width: 575px) {
+  .wrapper .contact-v12 { padding: 40px 18px !important; }
+  .wrapper .v12-info-card,.wrapper .v12-form-card { padding: 24px 18px !important; }
+}
