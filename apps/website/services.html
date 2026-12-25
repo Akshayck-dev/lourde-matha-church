@@ -13,250 +13,84 @@
     <link rel="stylesheet" href="./assets/css/main.css?v=100.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <meta name="description" content="Explore ministries, parish organisations, sacraments and Holy Mass timings at Lourde Matha Church, Thalayanadu.">
+    <link rel="stylesheet" href="./assets/css/home-figma.css?v=1.0">
+    <link rel="stylesheet" href="./assets/css/services-figma.css?v=1.0">
 </head>
 
-<body class="page-services">
-
-    <div class="wrapper">
-        <header data-include="header"></header>
-
-        <!-- Full-Bleed Integrated Hero Section -->
-        <section class="programs-hero-integrated">
-            <!-- Banner -->
-            <div class="subpage-banner">
-                <div class="container" data-aos="fade-up">
-                    <h1>Ministries &amp; Sacraments</h1>
-                    <p class="text-white-50">One parish, many ways to grow in faith and serve one another</p>
-                    <nav aria-label="breadcrumb">
-                        <ol class="breadcrumb justify-content-center mb-0">
-                            <li class="breadcrumb-item"><a href="/">Home</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Ministries</li>
-                        </ol>
-                    </nav>
+<body class="home-figma services-figma">
+    <div class="wrapper church-bg">
+        <header data-include="header" data-home-fragment="home-header"></header>
+        <main id="home-main">
+            <section class="svc-hero home-container" aria-labelledby="svc-title">
+                <img src="./assets/images/gallery-real-02.jpg" class="svc-hero-image" alt="" fetchpriority="high">
+                <div class="svc-hero-copy">
+                    <nav class="svc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Ministries &amp; Sacraments</span></nav>
+                    <h1 id="svc-title">One parish.<br><em>One mission of faith.</em></h1>
+                    <p>Grow in the grace of the sacraments, in fellowship with our parish family and in service to one another.</p>
+                    <a class="home-btn svc-btn-gold" href="#schedule">Explore worship schedule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
-            </div>
-
-            <!-- Programs Grid -->
-            <!-- How We Serve: three pillars -->
-            <div class="section programs-section-premium pt-0">
-            <div class="container">
-                <div class="text-center mb-4" data-aos="fade-up">
-                    <h2 class="display-6 text-navy">How We Serve</h2>
-                    <div class="ornament">&#10022; &#10022; &#10022;</div>
-                    <p class="text-muted">Three threads run through every ministry at Lourde Matha — worship, family, and charity.</p>
+            </section>
+            <nav class="svc-section-nav home-container" aria-label="Ministries page sections"><a href="#how-we-serve">How we serve</a><a href="#organisations">Parish organisations</a><a href="#schedule">Worship schedule</a><a href="#notices">Parish notices</a></nav>
+            <section class="home-section svc-serve" id="how-we-serve">
+                <div class="home-container">
+                    <div class="home-section-heading svc-section-heading"><div><p class="home-kicker">Ministries &amp; Sacraments</p><h2>Faith in action.</h2></div><p>Three threads run through every ministry at Lourde Matha — worship, family, and charity.</p></div>
+                    <div class="svc-pillar-grid">
+                        <article class="svc-pillar svc-pillar-featured" id="eucharist"><div class="svc-pillar-icon"><i class="fa-solid fa-cross" aria-hidden="true"></i></div><p class="svc-label">Worship</p><h3>Spiritual Life</h3><p>Holy Qurbana in the Syro-Malabar rite, the sacraments, weekly novenas and First Friday adoration.</p><a href="#schedule">View Mass timings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+                        <article class="svc-pillar"><div class="svc-pillar-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div><p class="svc-label">Community</p><h3>Parish Family</h3><p>Catechism for children and youth, youth fellowship, women's association, choir and altar servers, Legion of Mary and family prayer units — one family in faith.</p><a href="#organisations">Explore our organisations <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+                        <article class="svc-pillar"><div class="svc-pillar-icon"><i class="fa-regular fa-heart" aria-hidden="true"></i></div><p class="svc-label">Service</p><h3>Charity &amp; Outreach</h3><p>Charitable outreach to the poor and the suffering carries our parish mission beyond the church walls — serving Christ in our neighbours around Thalayanadu.</p><a href="contact-us">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></article>
+                    </div>
                 </div>
-                <div class="row g-4 justify-content-center">
-                    <!-- Pillar 1: Spiritual Life -->
-                    <div class="col-12 col-md-6 col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="0">
-                        <div class="card course-card-v3" id="eucharist">
-                            <div class="icon-box-v3 icon-teal">
-                                <i class="fas fa-church"></i>
+            </section>
+            <section class="home-section svc-organisations" id="organisations">
+                <div class="home-container">
+                    <div class="home-section-heading svc-section-heading"><div><p class="home-kicker">Community &amp; fellowship</p><h2>Parish organisations</h2></div><p>United by faith — dedicated organisations rooted in the Syro-Malabar tradition.</p></div>
+                    <div class="svc-org-grid">
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-kcym.png" alt="KCYM logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Youth &amp; leadership</p><h3>KCYM</h3><p>Empowers young Catholics through faith, leadership, service, and fellowship — inspiring them to grow spiritually and serve Church and society.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-mathurvedhi.jpg" alt="Mathurvedhi logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Mothers &amp; families</p><h3>Mathurvedhi</h3><p>Unites mothers in faith, prayer, and service — strengthening families, promoting Christian values, and inspiring Christ-centered leadership.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-family-apostolate.png" alt="Family Apostolate logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Family ministry</p><h3>Family Apostolate</h3><p>Strengthens parish life through family-centered pastoral care, lay participation, evangelization, unity, and spiritual growth.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-cml.png" alt="CML logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Children &amp; youth</p><h3>CML</h3><p>Cherupushpa Mission League — missionary organisation nurturing faith and mission spirit among children and youth.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-pithruvedhi.png" alt="Pithruvedhi logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Fathers &amp; families</p><h3>Pithruvedhi</h3><p>Catholic organisation for fathers — helping men grow spiritually and live their vocation as faithful husbands and loving fathers.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><img src="./assets/images/orgs/org-thirubala-sakyam.jpg" alt="Thirubala Sakyam logo" width="64" height="64" loading="lazy"></div><div class="svc-org-copy"><p class="svc-label">Children’s prayer</p><h3>Thirubala Sakyam</h3><p>Children gathering for special prayers dedicated to Unniyeshu — sowing seeds of faith in young hearts.</p></div></article>
+                    <article class="svc-org-card"><div class="svc-org-logo"><i class="fa-regular fa-heart" aria-hidden="true"></i></div><div class="svc-org-copy"><p class="svc-label">Charitable service</p><h3>Vincent De Paul</h3><p>International Catholic voluntary organisation dedicated to serving the poor and disadvantaged.</p></div></article>
+                    </div>
+                </div>
+            </section>
+            <section class="home-section svc-schedule" id="schedule">
+                <div class="home-container" id="mass-timings">
+                    <div class="home-section-heading svc-section-heading"><div><p class="home-kicker">All are welcome</p><h2>Worship schedule</h2></div><p>Our church is open every day from 6:00 AM to 8:00 PM. Join us in prayer and celebration.</p></div>
+                    <div class="svc-schedule-panel">
+                        <div class="svc-schedule-photo"><img src="./assets/images/gallery-real-01.jpg" alt="The church and the Risen Christ grotto" loading="lazy"><div class="svc-photo-caption"><p class="svc-label">Holy Qurbana</p><h3>A place<br>for every soul.</h3><p>Come, worship and grow in faith.</p></div></div>
+                        <div class="svc-schedule-details">
+                            <div class="svc-time-columns">
+                                <section><p class="svc-label">Sunday</p><h3>Holy Mass &amp; prayer</h3><dl class="svc-time-list"><div><dt>Holy Mass</dt><dd>7:00 AM</dd></div><div><dt>Holy Mass</dt><dd>9:30 AM</dd></div><div><dt>Evening prayer &amp; novena</dt><dd>4:30 PM</dd></div></dl></section>
+                                <section><p class="svc-label">Throughout the week</p><h3>Weekdays &amp; Saturday</h3><dl class="svc-time-list"><div><dt>Monday – Friday</dt><dd>6:30 AM</dd></div><div><dt>Saturday</dt><dd>6:45 AM</dd></div></dl></section>
                             </div>
-                            <span class="category-tag">WORSHIP</span>
-                            <h3 class="card-title">
-                                Spiritual Life
-                            </h3>
-                            <p class="small text-muted mb-3">Holy Qurbana in the Syro-Malabar rite — Sunday 7:00 &amp; 9:30 AM, Monday to Friday 6:30 AM, Saturday 6:45 AM — with the sacraments, weekly novenas and First Friday adoration.</p>
-                            <a href="services#schedule" class="btn btn-primary apply-course-btn">
-                                VIEW MASS TIMINGS <i class="fas fa-chevron-right ms-1"></i>
-                            </a>
+                            <div class="svc-special-days"><div><strong>First Friday</strong><p>Holy Mass &amp; adoration.</p></div><div><strong>Lourdes Novena</strong><p>11th of every month · 5:30 PM<br>Parish feast every February.</p></div></div>
                         </div>
                     </div>
-
-                    <!-- Pillar 2: Parish Family -->
-                    <div class="col-12 col-md-6 col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="100">
-                        <div class="card course-card-v3">
-                            <div class="icon-box-v3 icon-navy">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <span class="category-tag">COMMUNITY</span>
-                            <h3 class="card-title">
-                                Parish Family
-                            </h3>
-                            <p class="small text-muted mb-3">Catechism for children and youth, youth fellowship, women's association, choir and altar servers, Legion of Mary and family prayer units — one family in faith.</p>
-                            <a href="about" class="btn btn-primary apply-course-btn">
-                                OUR PARISH <i class="fas fa-chevron-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Pillar 3: Charity & Outreach -->
-                    <div class="col-12 col-md-6 col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
-                        <div class="card course-card-v3">
-                            <div class="icon-box-v3 icon-teal">
-                                <i class="fas fa-hands-helping"></i>
-                            </div>
-                            <span class="category-tag">SERVICE</span>
-                            <h3 class="card-title">
-                                Charity &amp; Outreach
-                            </h3>
-                            <p class="small text-muted mb-3">Charitable outreach to the poor and the suffering carries our parish mission beyond the church walls — serving Christ in our neighbours around Thalayanadu.</p>
-                            <a href="contact-us" class="btn btn-primary apply-course-btn">
-                                GET IN TOUCH <i class="fas fa-chevron-right ms-1"></i>
-                            </a>
-                        </div>
-                    </div>
+                    <p class="svc-time-note">Timings may vary — please confirm with the parish office.</p>
                 </div>
-            </div>
-            </div>
-    </section>
-
-        <!-- Parish Organisations -->
-        <section class="section bg-white" id="organisations">
-            <div class="container">
-                <div class="text-center mb-4" data-aos="fade-up">
-                    <h2 class="display-6 text-navy">Parish Organisations</h2>
-                    <div class="ornament">&#10022; &#10022; &#10022;</div>
-                    <p class="text-muted">United by faith — dedicated organisations rooted in the Syro-Malabar tradition.</p>
+            </section>
+            <section class="svc-notices home-container" id="notices">
+                <div class="svc-notice-panel">
+                    <div><p class="home-kicker">Parish office</p><h2>Parish notices &amp; assistance</h2><p>For Mass intentions, certificates, baptisms and marriages, please contact the parish office directly. The Sunday bulletin with weekly announcements is available at the church entrance.</p></div>
+                    <div class="svc-notice-actions"><a class="home-btn svc-btn-primary" href="tel:+914862258257">Call the parish</a><a class="home-btn home-btn-outline" href="contact-us">Plan a visit <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
                 </div>
-                <div class="row g-4">
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-kcym.png" alt="KCYM logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">KCYM</h5>
-                            <p class="org-desc small text-muted mb-0">Empowers young Catholics through faith, leadership, service, and fellowship — inspiring them to grow spiritually and serve Church and society.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-mathurvedhi.jpg" alt="Mathurvedhi logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">Mathurvedhi</h5>
-                            <p class="org-desc small text-muted mb-0">Unites mothers in faith, prayer, and service — strengthening families, promoting Christian values, and inspiring Christ-centered leadership.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-family-apostolate.png" alt="Family Apostolate logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">Family Apostolate</h5>
-                            <p class="org-desc small text-muted mb-0">Strengthens parish life through family-centered pastoral care, lay participation, evangelization, unity, and spiritual growth.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-cml.png" alt="CML logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">CML</h5>
-                            <p class="org-desc small text-muted mb-0">Cherupushpa Mission League — missionary organisation nurturing faith and mission spirit among children and youth.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-pithruvedhi.png" alt="Pithruvedhi logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">Pithruvedhi</h5>
-                            <p class="org-desc small text-muted mb-0">Catholic organisation for fathers — helping men grow spiritually and live their vocation as faithful husbands and loving fathers.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-                        <div class="card org-card h-100">
-                            <img src="./assets/images/orgs/org-thirubala-sakyam.jpg" alt="Thirubala Sakyam logo" class="org-logo" loading="lazy">
-                            <h5 class="org-name">Thirubala Sakyam</h5>
-                            <p class="org-desc small text-muted mb-0">Children gathering for special prayers dedicated to Unniyeshu — sowing seeds of faith in young hearts.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-                        <div class="card org-card h-100">
-                            <span class="org-logo-emoji" aria-hidden="true">&#x1F91D;</span>
-                            <h5 class="org-name">Vincent De Paul</h5>
-                            <p class="org-desc small text-muted mb-0">International Catholic voluntary organisation dedicated to serving the poor and disadvantaged.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Worship Schedule -->
-        <section class="section bg-light pb-3" id="schedule">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 text-center mb-4" data-aos="fade-up">
-                        <h2 class="display-font">Worship Schedule</h2>
-                        <div class="divider mx-auto mb-3"></div>
-                        <p class="text-muted">All are welcome · Church open daily 6:00 AM – 8:00 PM</p>
-                    </div>
-                    <div class="col-md-6 mb-4" data-aos="fade-up">
-                        <div class="service-mini-card">
-                            <div class="service-mini-icon icon-gold">
-                                <i class="fas fa-sun"></i>
-                            </div>
-                            <h4>Sunday</h4>
-                            <p class="small text-muted mb-0">Holy Mass at 7:00 AM and 9:30 AM, with evening prayer and novena to Our Lady of Lourdes at 4:30 PM.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="service-mini-card">
-                            <div class="service-mini-icon icon-teal">
-                                <i class="fas fa-calendar-day"></i>
-                            </div>
-                            <h4>Weekdays &amp; Special Days</h4>
-                            <p class="small text-muted mb-0">Holy Mass at 6:30 AM Monday to Friday and 6:45 AM on Saturday. First Friday Mass &amp; Adoration; Lourdes Novena on the 11th of every month at 5:30 PM; parish feast every February.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Downloads Section -->
-        <section class="section" id="notices">
-            <div class="container">
-                <div class="row g-4 align-items-center">
-                    <div class="col-lg-6 text-center text-lg-start" data-aos="fade-right">
-                        <h2 class="display-font mb-4">Parish Notices</h2>
-                        <p class="text-muted mx-auto mx-lg-0" style="max-width: 600px;">For Mass intentions, certificates, baptisms and marriages, please contact the parish office directly. The Sunday bulletin with weekly announcements is available at the church entrance.
-                        </p>
-                    </div>
-                    <div class="col-lg-6 text-lg-end" data-aos="fade-left">
-                        <div class="d-flex flex-column flex-lg-row align-items-center justify-content-center justify-content-lg-end gap-3 mt-4 mt-lg-0">
-                            <a href="tel:+914862258257" class="btn btn-primary">
-                                <i class="fas fa-phone me-2" aria-hidden="true"></i> CALL THE PARISH
-                            </a>
-                            <a href="contact-us" class="btn btn-primary">
-                                <i class="fas fa-location-arrow me-2" aria-hidden="true"></i> PLAN A VISIT
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            <p class="text-center text-muted small mt-4 mb-0"><i class="fas fa-circle-info me-1"></i>Timings may vary — please confirm with the parish office.</p>
-            </div>
-</section>
-
-
-
-        <footer data-include="footer"></footer>
+            </section>
+        </main>
+        <footer data-include="footer" data-home-fragment="home-footer"></footer>
     </div>
-
     <script src="./assets/js/jquery.js" defer></script>
     <script src="./assets/js/bootstrap.bundle.min.js" defer></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
     <script src="./assets/js/courses-data.js" defer></script>
-    <script src="./assets/js/app.js?v=48.0" defer></script>
-    <script src="./assets/js/cms.js?v=1.2" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/bundled/lenis.min.js" defer></script>
-    <script>
-        (function () {
-            // Lenis smooth-scroll only on desktop (fine pointer). On touch
-            // devices native scrolling is used — Lenis touch smoothing
-            // causes visible flickering on iOS Safari.
-            var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-            if (!finePointer || typeof Lenis === 'undefined') return;
-            window.lenis = new Lenis({
-                duration: 1.2,
-                smooth: true,
-                smoothTouch: false
-            });
-
-            function raf(time) {
-                window.lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-        })();
-    </script>
+    <script src="./assets/js/app.js?v=50.0" defer></script>
+    <script src="./assets/js/cms.js?v=1.4" defer></script>
     <div data-include="modals"></div>
-
-
-
-    <script src="./assets/js/i18n-ml.js?v=1.7" defer></script>
+    <script src="./assets/js/i18n-ml.js?v=1.9" defer></script>
+    <script src="./assets/js/services-i18n.js?v=1.0" defer></script>
 </body>
-
 </html>
