@@ -594,7 +594,8 @@
             try { renderTicker(results[0]); } catch (e) { /* keep hardcoded */ }
             try { renderHomeCarousel(results[1], results[2], mediaById); } catch (e) { /* keep hardcoded */ }
             try { renderNewsGrid(results[1], results[2], mediaById); } catch (e) { /* keep hardcoded */ }
-            try { renderHero(results[3], mediaById); } catch (e) { /* keep hardcoded */ }
+            // Figma hero is static ("Where faith finds a home.") — CMS
+            // sliders must not replace it with the old slide titles.
             try { renderAdminSlider(results[4], mediaById); } catch (e) { /* keep hardcoded */ }
             try { renderAdminGrid(results[4], mediaById); } catch (e) { /* keep hardcoded */ }
 
