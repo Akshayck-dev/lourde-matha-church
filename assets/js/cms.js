@@ -171,7 +171,7 @@
         var frag = document.createDocumentFragment();
         // The CSS loop translates -50%, so the set must repeat an even number
         // of times (and be wide enough): 3 items -> x2 (as hardcoded today).
-        var repeats = 2 * Math.max(1, Math.ceil(3 / items.length));
+        var repeats = document.body.classList.contains('home-figma') ? 1 : 2 * Math.max(1, Math.ceil(3 / items.length));
         for (var r = 0; r < repeats; r++) {
             items.forEach(function (n) {
                 var text = (n.title || '').trim();
@@ -303,7 +303,7 @@
         if (window.bootstrap && bootstrap.Carousel) {
             var existing = bootstrap.Carousel.getInstance(carousel);
             if (existing) existing.dispose();
-            new bootstrap.Carousel(carousel, { interval: 6000, ride: 'carousel' });
+            new bootstrap.Carousel(carousel, document.body.classList.contains('home-figma') ? { interval: false, ride: false } : { interval: 6000, ride: 'carousel' });
         }
     }
 
@@ -399,7 +399,7 @@
             slide.appendChild(adminCard(member, mediaById, 'admin-card', false));
             wrapper.appendChild(slide);
         });
-        if (typeof Swiper !== 'undefined') {
+        if (typeof Swiper !== 'undefined' && !slider.classList.contains('home-admin-grid')) {
             new Swiper('.admin-slider', {
                 speed: 700,
                 loop: members.length >= 5,
@@ -459,7 +459,10 @@
         if (slider.swiper && slider.swiper.destroy) {
             try { slider.swiper.destroy(true, true); } catch (e) { /* ignore */ }
         }
+        // Keep the reference's homepage welcome slide as the first slide; CMS slides follow it.
+        var featured = document.body.classList.contains('home-figma') ? wrapper.querySelector('[data-home-featured]') : null;
         wrapper.textContent = '';
+        if (featured) wrapper.appendChild(featured);
         items.forEach(function (item) {
             var slide = el('div', 'swiper-slide hero-slide');
             var imgUrl = imageUrl(item, 'image', 'imageId', mediaById);
@@ -474,6 +477,9 @@
             }
             var overlay = el('div', 'hero-overlay');
             var content = el('div', 'container hero-content');
+            if (document.body.classList.contains('home-figma')) {
+                content.appendChild(el('p', 'home-kicker', 'Lourde Matha Church, Thalayanadu'));
+            }
             content.appendChild(el('h1', null, item.title || item.subTitle));
             var sub = item.title ? (item.subTitle || item.description) : item.description;
             if (sub) content.appendChild(el('p', null, truncate(sub, 180)));
@@ -492,11 +498,12 @@
         if (typeof Swiper !== 'undefined') {
             new Swiper('.hero-slider', {
                 speed: 800,
-                loop: items.length > 1,
-                autoplay: items.length > 1 ? { delay: 5000, disableOnInteraction: false } : false,
+                initialSlide: 0,
+                loop: wrapper.children.length > 1,
+                autoplay: items.length > 1 && !document.body.classList.contains('home-figma') ? { delay: 5000, disableOnInteraction: false } : false,
                 effect: 'fade',
                 fadeEffect: { crossFade: true },
-                pagination: { el: '.swiper-pagination', clickable: true }
+                pagination: { el: '.hero-slider .swiper-pagination', clickable: true }
             });
         }
     }
