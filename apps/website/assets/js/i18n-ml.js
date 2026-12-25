@@ -1,6 +1,7 @@
 /* Malayalam translations for the EN/ML toggle (custom dictionary, no Google Translate).
    Key = normalized English text (or @attr|value for attributes). */
 const I18N_ML = {
+ "A home for faith, hope & community": "വിശ്വാസത്തിന്റെയും പ്രത്യാശയുടെയും കൂട്ടായ്മയുടെയും ഭവനം",
  "February 10 & 11 — Parish Feast": "ഫെബ്രുവരി 10, 11 — ഇടവക തിരുനാൾ",
  "Parish news, celebrations, announcements and upcoming events": "ഇടവക വാർത്തകൾ, ആഘോഷങ്ങൾ, അറിയിപ്പുകൾ, വരാനിരിക്കുന്ന പരിപാടികൾ",
  "Parish Organisations": "ഇടവക സംഘടനകൾ",

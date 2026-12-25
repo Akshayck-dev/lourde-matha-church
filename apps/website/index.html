@@ -27,7 +27,7 @@
         }
     </style>
     
-    <link rel="stylesheet" href="./assets/css/parish-theme.css?v=1.0">
+    <link rel="stylesheet" href="./assets/css/parish-theme.css?v=2.0">
 </head>
 
 <body class="page-home">
@@ -48,7 +48,8 @@
                         </picture>
                         <div class="hero-overlay">
                             <div class="container hero-content" data-aos="fade-up">
-                                <h1>Lourde Matha Church, Thalayanadu</h1>
+                                <p class="hero-kicker">Lourde Matha Church, Thalayanadu</p>
+                                <h1>A home for faith, hope &amp; community</h1>
                                 <p>A parish family under the patronage of Our Lady of Lourdes — serving Thalayanadu since 1935.</p>
                                 <div class="hero-buttons">
                                     <a href="#mass-timings" class="btn btn-outline">Mass Timings</a>
@@ -116,25 +117,6 @@
             </div>
         </section>
 
-        <!-- Parish Notifications Ticker (edit items below to update) -->
-        <div class="notice-ticker" aria-label="Parish notifications">
-            <a href="news#notices" class="notice-ticker-label"><i class="fas fa-bell" aria-hidden="true"></i><span>Notifications</span></a>
-            <div class="notice-ticker-track">
-                <div class="notice-ticker-scroll">
-                    <a href="news#notices">Sunday Bulletin — download this week's parish bulletin</a>
-                    <details class="notice-more">
-                        <summary>More notices</summary>
-                        <ul>
-                            <li><a href="news">Feast of Our Lady of Lourdes celebrated every February</a></li>
-                            <li><a href="services#schedule">Holy Mass: Sunday 7:00 &amp; 9:30 AM · Mon–Fri 6:30 AM · Saturday 6:45 AM</a></li>
-                        </ul>
-                    </details>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-divider"></div>
-
         <!-- Holy Mass Timings -->
         <section class="section bg-light" id="mass-timings">
             <div class="container">
@@ -172,6 +154,25 @@
                 </div>
             </div>
         </section>
+
+        <!-- Parish Notifications Ticker (edit items below to update) -->
+        <div class="notice-ticker" aria-label="Parish notifications">
+            <a href="news#notices" class="notice-ticker-label"><i class="fas fa-bell" aria-hidden="true"></i><span>Notifications</span></a>
+            <div class="notice-ticker-track">
+                <div class="notice-ticker-scroll">
+                    <a href="news#notices">Sunday Bulletin — download this week's parish bulletin</a>
+                    <details class="notice-more">
+                        <summary>More notices</summary>
+                        <ul>
+                            <li><a href="news">Feast of Our Lady of Lourdes celebrated every February</a></li>
+                            <li><a href="services#schedule">Holy Mass: Sunday 7:00 &amp; 9:30 AM · Mon–Fri 6:30 AM · Saturday 6:45 AM</a></li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
 
         <!-- About Preview -->
         <section class="about-section fade-in" id="about">
@@ -288,7 +289,68 @@
 
 
 
-        <!-- Leadership Section -->
+        <!-- News & Events (redesigned 2026-11-03) -->
+    <section class="section news-events-redesign" id="news-events">
+        <div class="container">
+            <div class="ne-header" data-aos="fade-up">
+                <div>
+                    <span class="ne-eyebrow"><span class="ne-line"></span>Stay Updated<span class="ne-line"></span></span>
+                    <h2 class="ne-title">News &amp; Events</h2>
+                    <p class="ne-sub">Parish news, celebrations, announcements and upcoming events</p>
+                </div>
+                <a href="news" class="btn ne-viewall">View All News <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <div class="ne-carousel-wrap" data-aos="fade-up">
+                <div id="newsCarousel" class="parish-news-grid">
+                    <div class="parish-news-items">
+                        <div class="parish-news-item">
+                            <div class="ne-card">
+                                <div class="ne-img-wrap">
+                                    <img src="./assets/images/gallery-real-14-sm.jpg" alt="Our Lady of Lourdes" loading="lazy">
+                                </div>
+                                <div class="ne-body">
+                                    <span class="ne-badge">Feast</span>
+                                    <h3 class="ne-card-title">Feast of Our Lady of Lourdes</h3>
+                                    <p class="ne-desc">Our annual parish feast in honour of our patroness is celebrated every February with solemn Mass, procession and parish gatherings. All are welcome.</p>
+                                    <a href="news" class="btn ne-cta">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="parish-news-item">
+                            <div class="ne-card">
+                                <div class="ne-img-wrap">
+                                    <img src="./assets/images/gallery-real-02-sm.jpg" alt="Church sanctuary" loading="lazy">
+                                </div>
+                                <div class="ne-body">
+                                    <span class="ne-badge">Liturgy</span>
+                                    <h3 class="ne-card-title">Holy Week &amp; Easter Services</h3>
+                                    <p class="ne-desc">Join us for the sacred Triduum and Easter celebrations. Detailed service timings are announced in the Sunday bulletin and on the parish notice board.</p>
+                                    <a href="news" class="btn ne-cta">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="parish-news-item">
+                            <div class="ne-card">
+                                <div class="ne-img-wrap">
+                                    <img src="./assets/images/gallery-real-12-sm.jpg" alt="Parish community" loading="lazy">
+                                </div>
+                                <div class="ne-body">
+                                    <span class="ne-badge"><span aria-hidden="true">&#9654;</span> Media</span>
+                                    <h3 class="ne-card-title">Perunnal Celebrations on YouTube</h3>
+                                    <p class="ne-desc">Relive our recent Perunnal celebrations &mdash; watch the live stream and highlights on our YouTube channel, now in the parish gallery.</p>
+                                    <a href="gallery#videos" class="btn ne-cta"><span aria-hidden="true">&#9654;</span> Watch Videos</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
         <!-- Parish Administration -->
         <section class="section bg-white" id="parish-administration">
             <div class="container">
@@ -350,67 +412,6 @@
                 </div>
             </div>
         </section>
-
-    <!-- News & Events (redesigned 2026-11-03) -->
-    <section class="section news-events-redesign" id="news-events">
-        <div class="container">
-            <div class="ne-header" data-aos="fade-up">
-                <div>
-                    <span class="ne-eyebrow"><span class="ne-line"></span>Stay Updated<span class="ne-line"></span></span>
-                    <h2 class="ne-title">News &amp; Events</h2>
-                    <p class="ne-sub">Parish news, celebrations, announcements and upcoming events</p>
-                </div>
-                <a href="news" class="btn ne-viewall">View All News <span aria-hidden="true">&rarr;</span></a>
-            </div>
-
-            <div class="ne-carousel-wrap" data-aos="fade-up">
-                <div id="newsCarousel" class="parish-news-grid">
-                    <div class="parish-news-items">
-                        <div class="parish-news-item">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-14-sm.jpg" alt="Our Lady of Lourdes" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge">Feast</span>
-                                    <h3 class="ne-card-title">Feast of Our Lady of Lourdes</h3>
-                                    <p class="ne-desc">Our annual parish feast in honour of our patroness is celebrated every February with solemn Mass, procession and parish gatherings. All are welcome.</p>
-                                    <a href="news" class="btn ne-cta">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="parish-news-item">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-02-sm.jpg" alt="Church sanctuary" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge">Liturgy</span>
-                                    <h3 class="ne-card-title">Holy Week &amp; Easter Services</h3>
-                                    <p class="ne-desc">Join us for the sacred Triduum and Easter celebrations. Detailed service timings are announced in the Sunday bulletin and on the parish notice board.</p>
-                                    <a href="news" class="btn ne-cta">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="parish-news-item">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-12-sm.jpg" alt="Parish community" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge"><span aria-hidden="true">&#9654;</span> Media</span>
-                                    <h3 class="ne-card-title">Perunnal Celebrations on YouTube</h3>
-                                    <p class="ne-desc">Relive our recent Perunnal celebrations &mdash; watch the live stream and highlights on our YouTube channel, now in the parish gallery.</p>
-                                    <a href="gallery#videos" class="btn ne-cta"><span aria-hidden="true">&#9654;</span> Watch Videos</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                </div>
-            
-        </div>
-    </section>
 
     <!-- Gallery Preview -->
     <section class="section gallery-preview">
