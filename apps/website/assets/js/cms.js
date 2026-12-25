@@ -169,28 +169,28 @@
         if (!items.length) return;
 
         var frag = document.createDocumentFragment();
-        var more = el('details', 'notice-more');
-        more.appendChild(el('summary', null, 'More notices'));
-        var list = el('ul');
-        items.forEach(function (n, index) {
-            var text = (n.title || '').trim();
-            var message = (n.message || '').trim();
-            if (message && message !== text) text = text ? text + ' — ' + message : message;
-            var link = el('a', null, truncate(text, 160));
-            link.href = safeUrl(n.redirectUrl, 'news#notices');
-            if (!index) frag.appendChild(link);
-            else {
-                var li = el('li');
-                li.appendChild(link);
-                list.appendChild(li);
-            }
-        });
-        if (items.length > 1) {
-            more.appendChild(list);
-            frag.appendChild(more);
+        // The CSS loop translates -50%, so the set must repeat an even number
+        // of times (and be wide enough): 3 items -> x2 (as hardcoded today).
+        var repeats = 2 * Math.max(1, Math.ceil(3 / items.length));
+        for (var r = 0; r < repeats; r++) {
+            items.forEach(function (n) {
+                var text = (n.title || '').trim();
+                var message = (n.message || '').trim();
+                if (message && message !== text) text = text ? text + ' — ' + message : message;
+                var link = el('a', null, truncate(text, 160));
+                link.href = safeUrl(n.redirectUrl, 'news#notices');
+                var sep = el('span', 'nt-sep', '✦');
+                sep.setAttribute('aria-hidden', 'true');
+                frag.appendChild(link);
+                frag.appendChild(sep);
+            });
         }
         track.textContent = '';
         track.appendChild(frag);
+        // Restart the scroll animation so the loop begins cleanly.
+        track.style.animation = 'none';
+        void track.offsetWidth;
+        track.style.animation = '';
     }
 
     function sortedNews(news) {
@@ -235,11 +235,11 @@
         };
     }
 
-    // Homepage News & Events grid. Keep newsCarousel ID for compatibility.
+    // Homepage "News & Events" Bootstrap carousel.
     function renderHomeCarousel(news, events, mediaById) {
         var carousel = document.getElementById('newsCarousel');
         if (!carousel) return;
-        var inner = carousel.querySelector('.parish-news-items');
+        var inner = carousel.querySelector('.carousel-inner');
         if (!inner) return;
 
         var featuredFirst = sortedNews(news).sort(function (a, b) {
@@ -254,7 +254,7 @@
 
         var frag = document.createDocumentFragment();
         items.forEach(function (item, index) {
-            var slide = el('div', 'parish-news-item');
+            var slide = el('div', 'carousel-item' + (index === 0 ? ' active' : ''));
             var card = el('div', 'ne-card');
             var imgWrap = el('div', 'ne-img-wrap');
             if (item.img) {
@@ -263,12 +263,12 @@
                 img.loading = 'lazy';
                 img.onerror = function () {
                     img.remove();
-                    imgWrap.style.background = '#eaf1f7';
+                    imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
                 };
                 img.src = item.img;
                 imgWrap.appendChild(img);
             } else {
-                imgWrap.style.background = '#eaf1f7';
+                imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
             }
             var body = el('div', 'ne-body');
             body.appendChild(el('span', 'ne-badge', item.badge));
@@ -286,10 +286,24 @@
         inner.textContent = '';
         inner.appendChild(frag);
 
-        // The homepage displays every returned item as a responsive grid.
+        var dots = document.querySelector('.ne-dots');
+        if (dots) {
+            dots.textContent = '';
+            items.forEach(function (_, index) {
+                var dot = el('button', index === 0 ? 'active' : '');
+                dot.type = 'button';
+                dot.setAttribute('data-bs-target', '#newsCarousel');
+                dot.setAttribute('data-bs-slide-to', String(index));
+                dot.setAttribute('aria-label', 'News ' + (index + 1));
+                if (index === 0) dot.setAttribute('aria-current', 'true');
+                dots.appendChild(dot);
+            });
+        }
+
         if (window.bootstrap && bootstrap.Carousel) {
             var existing = bootstrap.Carousel.getInstance(carousel);
             if (existing) existing.dispose();
+            new bootstrap.Carousel(carousel, { interval: 6000, ride: 'carousel' });
         }
     }
 
@@ -390,7 +404,11 @@
                 speed: 700,
                 loop: members.length >= 5,
                 centerInsufficientSlides: true,
-                autoplay: false,
+                autoplay: members.length > 1 ? {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                } : false,
                 slidesPerView: 2,
                 spaceBetween: 12,
                 pagination: { el: '.admin-pagination', clickable: true },
@@ -449,7 +467,6 @@
                 var picture = el('picture');
                 var img = el('img');
                 img.alt = item.title || 'Lourde Matha Church, Thalayanadu';
-                img.loading = wrapper.children.length ? 'lazy' : 'eager';
                 img.onerror = function () { picture.remove(); }; // navy slide background remains
                 img.src = imgUrl;
                 picture.appendChild(img);
@@ -476,12 +493,10 @@
             new Swiper('.hero-slider', {
                 speed: 800,
                 loop: items.length > 1,
-                autoplay: false,
+                autoplay: items.length > 1 ? { delay: 5000, disableOnInteraction: false } : false,
                 effect: 'fade',
                 fadeEffect: { crossFade: true },
-                keyboard: { enabled: true, onlyInViewport: true },
-                a11y: { enabled: true },
-                pagination: { el: '.hero-slider .swiper-pagination', clickable: true }
+                pagination: { el: '.swiper-pagination', clickable: true }
             });
         }
     }
