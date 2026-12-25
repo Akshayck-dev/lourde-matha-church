@@ -7847,3 +7847,31 @@ html[lang="ml"] body { font-family: 'Noto Sans Malayalam', 'Nirmala UI', sans-se
 .admin-slider .admin-pagination { position: static !important; margin-top: 14px; text-align: center; }
 .page-home .admin-pagination .swiper-pagination-bullet { background: rgba(30,111,168,.35); opacity: 1; width: 8px; height: 8px; margin: 0 4px; }
 .page-home .admin-pagination .swiper-pagination-bullet-active { background: #1e6fa8; width: 26px; border-radius: 999px; }
+
+/* ============================================================
+   SUBPAGE HEROES LIKE HOMEPAGE — 2026-12-25
+   Reuses homepage .hero-slide/.hero-overlay/.hero-content/
+   .hero-buttons; slightly shorter than homepage hero.
+   ============================================================ */
+.subpage-hero { height: 78vh; height: 78svh; min-height: 520px; max-height: 820px; background: #0b2236; }
+.subpage-hero .hero-slide { height: 100%; }
+.subpage-hero .hero-overlay { background: linear-gradient(180deg, rgba(8,25,40,.58) 0%, rgba(8,25,40,.32) 45%, rgba(8,25,40,.68) 100%); }
+.subpage-hero .hero-content h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); text-shadow: 0 2px 20px rgba(0,0,0,.45); margin-bottom: 18px; }
+.subpage-hero .hero-content p { font-size: 1.1rem; color: rgba(255,255,255,.93); text-shadow: 0 1px 8px rgba(0,0,0,.4); max-width: 680px; margin: 0 auto 28px; }
+.subpage-hero .hero-buttons { gap: 14px; }
+.subpage-hero .hero-buttons .btn { padding: 12px 34px; border-radius: 999px; font-weight: 600; font-size: 1rem; }
+.subpage-hero .hero-buttons .btn:first-child { background: #fff !important; color: #1e6fa8 !important; border-color: #fff !important; }
+.subpage-hero .hero-buttons .btn:first-child:hover { background: transparent !important; color: #fff !important; }
+.subpage-hero-breadcrumb { background: transparent; padding: 0; margin: 0 0 18px; }
+.subpage-hero-breadcrumb .breadcrumb-item a { color: #ffd166; text-decoration: none; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.subpage-hero-breadcrumb .breadcrumb-item.active { color: rgba(255,255,255,.85); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.subpage-hero-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.6); }
+/* Services: hero sits inside .programs-hero-integrated wrapper */
+.page-services .programs-hero-integrated { padding-top: 0 !important; }
+.page-services .programs-hero-integrated > .subpage-hero { margin: 0; }
+@media (max-width: 768px) {
+  .subpage-hero { height: 62vh; height: 62svh; min-height: 440px; }
+  .subpage-hero .hero-content h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .subpage-hero .hero-content p { font-size: 1rem; margin-bottom: 22px; }
+  .subpage-hero .hero-buttons .btn { padding: 11px 26px; }
+}

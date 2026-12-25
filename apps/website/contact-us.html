@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/bootstrap.css?v=22.0">
-    <link rel="stylesheet" href="./assets/css/main.css?v=100.0">
+    <link rel="stylesheet" href="./assets/css/main.css?v=101.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     
@@ -152,16 +152,28 @@
 <body>
     <div class="wrapper">
         <header data-include="header"></header>
-        <section class="subpage-banner">
-            <div class="container" data-aos="fade-up">
-                <h1>Visit &amp; Contact</h1>
-                <p class="text-white-50">We would love to welcome you to our parish</p>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Contact</li>
-                    </ol>
-                </nav>
+        <section class="p-0 position-relative overflow-hidden subpage-hero">
+            <div class="hero-slide">
+                <picture>
+                    <source media="(min-width: 992px)" srcset="./assets/images/hero-desktop-church.jpg">
+                    <img src="./assets/images/hero-mobile-church.jpg" alt="Lourde Matha Church, Thalayanadu" loading="eager" fetchpriority="high" width="1080" height="1440">
+                </picture>
+                <div class="hero-overlay">
+                    <div class="container hero-content" data-aos="fade-up">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center subpage-hero-breadcrumb">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                            </ol>
+                        </nav>
+                        <h1>Visit &amp; Contact</h1>
+                        <p>We would love to welcome you to our parish</p>
+                        <div class="hero-buttons">
+                                    <a href="services#schedule" class="btn btn-outline">Mass Timings</a>
+                                    <a href="about" class="btn btn-outline">Our Story</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
