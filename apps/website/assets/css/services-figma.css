@@ -1,0 +1,116 @@
+/* Services page only; shares homepage color, type, header and footer tokens. */
+.services-figma #home-main { background:#fff; }
+.services-figma #home-main [id] { scroll-margin-top:125px; }
+.services-figma header .desktop-nav .nav-item.active-parent > .sub-toggle { color:var(--home-blue) !important;text-decoration:underline;text-decoration-color:#bd9d56;text-underline-offset:9px; }
+.services-figma .svc-hero { position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,33vw,480px);overflow:hidden;border-radius:13px;background:var(--home-navy); }
+.services-figma .svc-hero-image { position:absolute;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:center 44%;z-index:-2; }
+.services-figma .svc-hero::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102f40 0%,rgba(18,56,74,.96) 19%,rgba(18,56,74,.78) 39%,rgba(18,56,74,.42) 59%,rgba(18,56,74,.04) 100%); }
+.services-figma .svc-hero-copy { padding:clamp(32px,4.6vw,69px);width:65%; }
+.services-figma .svc-breadcrumb { display:flex;gap:9px;align-items:center;color:#e2edf1;font-size:.78rem;margin-bottom:23px;flex-wrap:wrap; }
+.services-figma .svc-breadcrumb a { color:#fff;text-decoration:none; }
+.services-figma .svc-breadcrumb a:hover { text-decoration:underline; }
+.services-figma #home-main .svc-hero h1 { color:#fff;font-size:clamp(2.7rem,5.2vw,4.7rem);line-height:1.08;margin-bottom:19px; }
+.services-figma .svc-hero h1 em { color:var(--home-gold);font-weight:400; }
+.services-figma .svc-hero-copy > p { color:#e3edf1;max-width:49ch;margin:0 0 22px; }
+.services-figma .svc-btn-gold { color:var(--home-navy);background:var(--home-gold);border-color:var(--home-gold); }
+.services-figma .svc-btn-gold:hover { color:var(--home-navy);background:#f1dfb2; }
+.services-figma .svc-section-nav { display:flex;justify-content:center;gap:clamp(24px,3.5vw,55px);border-bottom:1px solid var(--home-border);padding:0; }
+.services-figma .svc-section-nav a { color:var(--home-navy);font-size:.83rem;font-weight:650;text-decoration:none;white-space:nowrap;padding:18px 0;border-bottom:2px solid transparent; }
+.services-figma .svc-section-nav a:hover,.services-figma .svc-section-nav a:focus-visible { border-bottom-color:#b99b54;color:var(--home-blue); }
+.services-figma .svc-section-heading { margin-bottom:30px; }
+.services-figma .svc-section-heading > p { max-width:38ch;font-size:.92rem;line-height:1.65 !important;margin:0 0 4px;color:var(--home-copy); }
+.services-figma .home-kicker,.services-figma .svc-label { color:#8a7649; }
+.services-figma .svc-label { display:flex;align-items:center;gap:8px;font:700 .69rem/1.5 var(--home-sans);letter-spacing:.13em;text-transform:uppercase;margin:0 0 13px; }
+.services-figma .svc-label::before { content:"";height:1px;width:22px;background:#bfac78;flex:none; }
+.services-figma #home-main h3 { font:400 clamp(1.25rem,2.1vw,1.85rem)/1.24 var(--home-serif);letter-spacing:-.025em;color:var(--home-ink);margin:0 0 13px; }
+.services-figma .svc-pillar-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.7vw,23px); }
+.services-figma .svc-pillar { display:flex;flex-direction:column;align-items:flex-start;border:1px solid #dfe5e5;box-shadow:0 3px 14px #12384a09;border-radius:12px;background:#fff;padding:clamp(21px,2.6vw,37px); }
+.services-figma .svc-pillar-icon { display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#eff0e9;color:#a29160;margin-bottom:24px;font-size:1.55rem; }
+.services-figma .svc-pillar > p:not(.svc-label) { font-size:.93rem;margin:0 0 22px; }
+.services-figma .svc-pillar > a { display:flex;align-items:center;gap:10px;width:100%;margin-top:auto;padding-top:16px;border-top:1px solid #e1e6e6;color:var(--home-blue);text-decoration:none;font-size:.84rem;font-weight:700; }
+.services-figma .svc-pillar > a:hover { text-decoration:underline;text-underline-offset:4px; }
+.services-figma .svc-pillar-featured { background:var(--home-navy);border-color:var(--home-navy);color:#dfebef; }
+.services-figma #home-main .svc-pillar-featured h3 { color:#fff; }
+.services-figma .svc-pillar-featured .svc-pillar-icon { background:#30566b;color:var(--home-gold); }
+.services-figma .svc-pillar-featured .svc-label,.services-figma .svc-pillar-featured > a { color:var(--home-gold); }
+.services-figma .svc-pillar-featured > a { border-color:#ffffff28; }
+.services-figma .svc-organisations { background:#f7f5ef; }
+.services-figma .svc-org-grid { display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px; }
+.services-figma .svc-org-card { grid-column:span 3;display:flex;flex-direction:column;gap:15px;background:#fff;border:1px solid #e4e5df;border-radius:8px;padding:clamp(18px,2vw,28px); }
+.services-figma .svc-org-card:nth-child(n+5) { grid-column:span 4;flex-direction:row;align-items:flex-start; }
+.services-figma .svc-org-logo { display:grid;place-items:center;flex:none;width:62px;height:62px;border:1px solid #eaece7;border-radius:6px;background:white;color:#a29264;font-size:1.65rem; }
+.services-figma .svc-org-logo img { width:100%;height:100%;object-fit:contain;padding:5px; }
+.services-figma .svc-org-copy { min-width:0; }
+.services-figma .svc-org-copy .svc-label { font-size:.62rem;letter-spacing:.10em;margin-bottom:10px; }
+.services-figma #home-main .svc-org-copy h3 { font-size:clamp(1.15rem,1.7vw,1.55rem);margin-bottom:11px;overflow-wrap:anywhere; }
+.services-figma .svc-org-copy > p:last-child { font-size:.85rem;line-height:1.65 !important;margin:0; }
+.services-figma .svc-schedule-panel { display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:clamp(23px,3.2vw,47px);padding:clamp(15px,2vw,28px);border-radius:12px;background:var(--home-navy);color:#deebf0; }
+.services-figma .svc-schedule-photo { min-height:clamp(360px,34vw,480px);position:relative;isolation:isolate;overflow:hidden;border-radius:6px;display:flex;align-items:flex-end;background:#12384a; }
+.services-figma .svc-schedule-photo img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:-2; }
+.services-figma .svc-schedule-photo::before { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,56,74,.08) 18%,rgba(18,56,74,.25) 44%,rgba(18,56,74,.95) 100%);z-index:-1; }
+.services-figma .svc-photo-caption { padding:clamp(20px,2.6vw,35px); }
+.services-figma .svc-schedule-panel .svc-label { color:var(--home-gold); }
+.services-figma #home-main .svc-photo-caption h3 { color:#fff;font-size:clamp(1.85rem,3.25vw,3rem);line-height:1.12;margin-bottom:15px; }
+.services-figma .svc-photo-caption p:last-child { font-size:.9rem;margin:0; }
+.services-figma .svc-schedule-details { display:flex;justify-content:center;flex-direction:column;min-width:0;padding:12px clamp(6px,2vw,30px) 12px 0; }
+.services-figma .svc-time-columns { display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px); }
+.services-figma #home-main .svc-time-columns h3 { color:white;font-size:clamp(1.18rem,1.85vw,1.6rem);margin-bottom:14px; }
+.services-figma .svc-time-list { margin:0; }
+.services-figma .svc-time-list > div { display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 0;border-top:1px solid #ffffff26; }
+.services-figma .svc-time-list dt { color:#deebf0;font-weight:400;font-size:.84rem; }
+.services-figma .svc-time-list dd { color:#fff;white-space:nowrap;margin:0;font:600 .96rem var(--home-serif); }
+.services-figma .svc-special-days { display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px);border-top:1px solid #ffffff30;margin-top:20px;padding-top:20px; }
+.services-figma .svc-special-days strong { display:block;color:var(--home-gold);font:400 1.05rem var(--home-serif);margin:0 0 8px; }
+.services-figma .svc-special-days p { font-size:.85rem;line-height:1.7;margin:0; }
+.services-figma .svc-time-note { text-align:center;margin:15px 0 0;font-size:.78rem;color:#65747a; }
+.services-figma .svc-schedule { padding-bottom:clamp(32px,4vw,56px); }
+.services-figma .svc-notices { padding-bottom:clamp(35px,5vw,66px); }
+.services-figma .svc-notice-panel { display:flex;justify-content:space-between;align-items:center;gap:26px;background:#e7f2f7;border:1px solid #dce8ed;border-radius:9px;padding:clamp(24px,3.3vw,46px); }
+.services-figma #home-main .svc-notice-panel h2 { font-size:clamp(1.7rem,2.8vw,2.6rem);margin-bottom:13px; }
+.services-figma .svc-notice-panel > div:first-child > p:last-child { font-size:.91rem;max-width:70ch;margin:0; }
+.services-figma .svc-notice-actions { display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:11px;flex:none; }
+.services-figma .svc-btn-primary { background:var(--home-blue);color:white;border-color:var(--home-blue); }
+.services-figma .svc-btn-primary:hover { background:var(--home-navy);color:white; }
+.services-figma .svc-notice-actions .home-btn-outline { background:transparent; }
+.services-figma .svc-notice-actions .home-btn-outline:hover { background:#fff; }
+html[lang="ml"] .services-figma .svc-label { letter-spacing:0;text-transform:none; }
+@media (max-width:1050px) {
+ .services-figma .svc-org-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .services-figma .svc-org-card,.services-figma .svc-org-card:nth-child(n+5) { grid-column:auto;flex-direction:row;align-items:flex-start; }
+ .services-figma .svc-schedule-panel { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px; }
+ .services-figma .svc-time-columns,.services-figma .svc-special-days { gap:13px; }
+ .services-figma .svc-notice-panel { flex-wrap:wrap; }
+ .services-figma .svc-notice-actions { justify-content:flex-start; }
+}
+@media (max-width:850px) {
+ .services-figma .svc-hero-copy { width:75%; }
+ .services-figma .svc-pillar { padding:21px; }
+ .services-figma .svc-schedule-panel { grid-template-columns:1fr; }
+ .services-figma .svc-schedule-photo { min-height:330px; }
+ .services-figma .svc-schedule-details { padding:14px; }
+}
+@media (max-width:650px) {
+ .services-figma #home-main [id] { scroll-margin-top:95px; }
+ .services-figma .svc-hero { display:block;min-height:0;border-radius:10px;padding-top:180px; }
+ .services-figma .svc-hero-image { inset:0 0 auto;width:100%;height:180px;object-position:center 45%; }
+ .services-figma .svc-hero::before { display:none; }
+ .services-figma .svc-hero-copy { width:100%;padding:22px 20px 29px; }
+ .services-figma #home-main .svc-hero h1 { font-size:clamp(2.35rem,9vw,3.2rem);margin-bottom:15px; }
+ .services-figma .svc-breadcrumb { margin-bottom:16px; }
+ .services-figma .svc-section-nav { justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:thin; }
+ .services-figma .svc-section-nav a { padding:15px 0; }
+ .services-figma .svc-section-heading { display:block;margin-bottom:22px; }
+ .services-figma .svc-section-heading > p { margin:11px 0 0;max-width:none; }
+ .services-figma .svc-pillar-grid,.services-figma .svc-org-grid { grid-template-columns:1fr;gap:12px; }
+ .services-figma .svc-pillar-icon { margin-bottom:18px;width:49px;height:49px; }
+ .services-figma .svc-org-card,.services-figma .svc-org-card:nth-child(n+5) { padding:18px;gap:14px; }
+ .services-figma .svc-org-logo { width:53px;height:53px; }
+ .services-figma .svc-schedule-panel { gap:12px;padding:12px; }
+ .services-figma .svc-schedule-photo { min-height:285px; }
+ .services-figma .svc-schedule-details { padding:14px 8px; }
+ .services-figma .svc-time-columns { grid-template-columns:1fr;gap:23px; }
+ .services-figma .svc-special-days { grid-template-columns:1fr;gap:16px; }
+ .services-figma .svc-notice-panel { padding:22px 20px;gap:19px; }
+ .services-figma .svc-notice-actions { flex:1 1 100%; }
+ .services-figma .svc-notice-actions .home-btn { flex:1 1 auto;padding:12px 14px; }
+}
