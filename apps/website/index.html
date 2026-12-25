@@ -26,302 +26,224 @@
             -webkit-backdrop-filter: blur(10px);
         }
     </style>
-    <link rel="stylesheet" href="./assets/css/home-figma.css?v=1.0">
+    <style>
+        /* Force Uniform Feature Box Heights on Desktop */
+        @media (min-width: 768px) {
+            .about-features-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, 1fr) !important;
+                grid-auto-rows: 1fr !important;
+                align-items: stretch !important;
+            }
+
+            .about-feature-item {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                background: #fff !important;
+                padding: 25px 15px !important;
+                /* Further Reduced Padding */
+                border-radius: 15px !important;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+                border: 1px solid rgba(0, 0, 0, 0.03) !important;
+                height: 100% !important;
+                min-height: 280px !important;
+                /* Further Reduced for more compact look */
+            }
+
+            .about-feature-item h6 {
+                margin-top: 5px !important;
+                /* Minimal top margin */
+                margin-bottom: 12px !important;
+                font-weight: 700 !important;
+                color: var(--primary-navy) !important;
+            }
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/figma.css?v=1.0">
 </head>
+<body class="page-home">
+<header data-include="header"></header>
 
-<body class="page-home home-figma">
-<div class="wrapper">
-    <header data-include="header" data-home-fragment="home-header"></header>
-    <main id="home-main">
-        <section class="home-hero home-container" aria-label="Welcome to Lourde Matha Church">
-            <div class="swiper hero-slider">
-                <div class="swiper-wrapper">
-                    <!-- Slide 1 -->
-                    <div class="swiper-slide hero-slide" data-home-featured="true">
-                        <picture>
-                            <source media="(min-width: 992px)" srcset="./assets/images/hero-desktop-church.jpg">
-                            <img src="./assets/images/hero-mobile-church.jpg" alt="Lourde Matha Church, Thalayanadu" loading="eager"
-                                fetchpriority="high" width="1080" height="1440">
-                        </picture>
-                        <div class="hero-overlay">
-                            <div class="container hero-content" data-aos="fade-up">
-                                <p class="home-kicker">Lourde Matha Church, Thalayanadu</p>
-                                <h1>Where faith finds a <em>home.</em></h1>
-                                <p>A sanctuary of prayer, hope and fellowship under the loving patronage of Our Lady of Lourdes.</p>
-                                <div class="hero-buttons">
-                                    <a href="#" class="btn btn-outline" data-bs-toggle="modal"
-                                        data-bs-target="#visitModal">Holy Mass timings</a>
-                                    <a href="about" class="btn btn-outline">Discover our parish</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 2 -->
-                    <div class="swiper-slide hero-slide">
-                        <picture>
-                            <source media="(min-width: 992px)" srcset="./assets/images/hero-slide2-facade.jpg">
-                            <img src="./assets/images/hero-slide2-mobile.jpg" alt="Front view of Lourde Matha Church, Thalayanadu" loading="lazy"
-                                width="1080" height="1440">
-                        </picture>
-                        <div class="hero-overlay">
-                            <div class="container hero-content" data-aos="fade-up">
-                                <h1>A House of Prayer, Open Every Day</h1>
-                                <p>Daily Holy Mass and a sanctuary of peace — open 6 AM to 8 PM.</p>
-                                <div class="hero-buttons">
-                                    <a href="services#schedule" class="btn btn-outline">Worship Schedule</a>
-                                    <a href="contact-us" class="btn btn-outline">Find Us</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 3 -->
-                    <div class="swiper-slide hero-slide">
-                        <picture>
-                            <source media="(min-width: 992px)" srcset="./assets/images/hero-slide3-interior.jpg">
-                            <img src="./assets/images/hero-slide3-mobile.jpg" alt="Sanctuary of Lourde Matha Church, Thalayanadu" loading="lazy"
-                                width="1080" height="1440">
-                        </picture>
-                        <div class="hero-overlay">
-                            <div class="container hero-content" data-aos="fade-up">
-                                <h1>Under Her Mantle of Grace</h1>
-                                <p>Generations have lit a candle here and found comfort in our Mother's intercession.</p>
-                                <div class="hero-buttons">
-                                    <a href="services" class="btn btn-outline">Parish Life</a>
-                                    <a href="gallery" class="btn btn-outline">Gallery</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 4 -->
-                    <div class="swiper-slide hero-slide">
-                        <picture>
-                            <source media="(min-width: 992px)" srcset="./assets/images/hero-slide4-our-lady.jpg">
-                            <img src="./assets/images/hero-slide4-mobile.jpg" alt="Our Lady of Lourdes, Lourde Matha Church Thalayanadu" loading="lazy"
-                                width="1080" height="1440">
-                        </picture>
-                        <div class="hero-overlay">
-                            <div class="container hero-content" data-aos="fade-up">
-                                <h1>Our Lady of Lourdes, Pray for Us</h1>
-                                <p>Our patroness watches over Thalayanadu — her feast is celebrated with devotion every February.</p>
-                                <div class="hero-buttons">
-                                    <a href="about" class="btn btn-outline">Our Story</a>
-                                    <a href="services#schedule" class="btn btn-outline">Worship Schedule</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination"></div>
+<section class="fx-hero"><div class="fx-wrap">
+  <div class="swiper hero-slider">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <div class="fx-hero-panel" style="border-radius:0">
+          <img class="fx-hero-img" src="./assets/images/hero-slide2-facade.jpg" alt="Lourde Matha Church, Thalayanadu" fetchpriority="high">
+          <div class="fx-hero-copy">
+            <div class="fx-eyebrow light">Lourde Matha Church, Thalayanadu</div>
+            <h1>Where faith<br>finds a <em>home.</em></h1>
+            <p>A sanctuary of prayer, hope and fellowship under the loving patronage of Our Lady of Lourdes.</p>
+            <div class="fx-hero-actions">
+              <a class="fx-btn tan" href="services#schedule">Holy Mass timings</a>
+              <a class="fx-btn ghost" href="about">Discover our parish</a>
             </div>
-            <div class="home-heritage"><strong>Since 1935</strong><span>90+ years of faith</span></div>
-        </section>
-
-        <section class="home-schedule home-container" id="mass-timings" aria-labelledby="mass-heading">
-            <div class="home-schedule-inner">
-                <div class="home-schedule-intro">
-                    <h2 id="mass-heading">Holy Mass timings</h2><p>Join us in daily prayer.</p>
-                    <a class="home-text-link" href="services#schedule">Full worship schedule</a>
-                </div>
-                <div class="home-time"><h3>Sunday</h3><p>7:00 &amp; 9:30 AM</p><span>Holy Mass</span></div>
-                <div class="home-time"><h3>Monday – Friday</h3><p>6:30 AM</p><span>Holy Mass</span></div>
-                <div class="home-time"><h3>Saturday</h3><p>6:45 AM</p><span>Holy Mass</span></div>
-            </div>
-        </section>
-
-        <div class="home-notices home-container">
-            <div class="notice-ticker" aria-label="Parish notifications">
-                <a class="notice-ticker-label" href="news#notices">Parish notices</a>
-                <div class="notice-ticker-track"><div class="notice-ticker-scroll">
-                    <a href="news#notices">Sunday Bulletin — download this week's parish bulletin</a><span class="nt-sep" aria-hidden="true">·</span>
-                    <a href="news">Feast of Our Lady of Lourdes celebrated every February</a>
-                </div></div>
-                <a class="home-text-link home-notice-all" href="news#notices">View notices</a>
-            </div>
+          </div>
+          <div class="fx-hero-badge"><div class="big">Since 1935</div><div class="small">90+ years of faith</div></div>
         </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
 
-        <section class="home-story home-section" id="about">
-            <div class="home-container home-story-grid">
-                <figure class="home-story-photo">
-                    <a href="https://youtube.com/shorts/sIT-s5DbYxo?si=nyMWwvL8xQ5uNkDPED" target="_blank" rel="noopener" aria-label="Watch the Lourde Matha Church parish short on YouTube">
-                        <img src="./assets/images/gallery-real-02.jpg" alt="The sanctuary of Lourde Matha Church, Thalayanadu" loading="lazy" width="800" height="600">
-                        <figcaption>The sanctuary of Lourde Matha Church <i class="fas fa-play" aria-hidden="true"></i></figcaption>
-                    </a>
-                </figure>
-                <div class="home-story-copy">
-                    <p class="home-kicker">Welcome to our parish</p>
-                    <h2>Nine decades of faith in Thalayanadu.</h2>
-                    <p>Established on 26 October 1935, Lourde Matha Church stands on the Kolapra–Thalayanadu Road in the heart of Idukki district. For over ninety years, this parish has been the spiritual home of the Catholic families of Thalayanadu — a place where faith is handed down from generation to generation, and where all are welcome to pray.</p>
-                    <div class="home-story-stats"><div><strong>90+ years</strong><span>Of faith and fellowship</span></div><div><strong>Open daily</strong><span>6:00 AM – 8:00 PM</span></div></div>
-                    <a href="about#legacy-section" class="home-btn home-btn-outline">Explore our history</a>
-                </div>
-            </div>
-        </section>
+  <div class="fx-mass-card">
+    <div>
+      <h3>Holy Mass timings</h3>
+      <div class="sub">Join us in daily prayer.</div>
+      <a class="full-link" href="services#schedule">Full worship schedule</a>
+    </div>
+    <div class="fx-mass-slot"><div class="day">Sunday</div><div class="time">7:00 &amp; 9:30 AM</div><div class="what">Holy Mass</div></div>
+    <div class="fx-mass-slot"><div class="day">Monday – Friday</div><div class="time">6:30 AM</div><div class="what">Holy Mass</div></div>
+    <div class="fx-mass-slot"><div class="day">Saturday</div><div class="time">6:45 AM</div><div class="what">Holy Mass</div></div>
+  </div>
 
-        <section class="home-vicar home-section" id="vicar-message">
-            <div class="home-container home-vicar-grid">
-                <figure class="home-vicar-photo">
-                    <img src="./assets/images/vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel, Vicar of Lourde Matha Church, Thalayanadu" loading="lazy" width="260" height="260">
-                    <figcaption><strong>V. Rev. Fr Alex Thannikunnel</strong><span>Parish Vicar</span></figcaption>
-                </figure>
-                <div class="home-vicar-copy">
-                    <p class="home-kicker">Message from our vicar</p>
-                    <h2>Welcome, dear brothers<br class="home-wide-break"> and sisters in Christ.</h2>
-                    <blockquote><p>Whether you are a parishioner or a visitor passing through, you are welcome here — to pray, to find peace, and to grow in faith together as one parish family.</p></blockquote>
-                    <p>May Our Lady of Lourdes intercede for you and your loved ones, and may the Lord bless you abundantly.</p>
-                </div>
-            </div>
-        </section>
+  <div class="fx-notices" role="marquee" aria-label="Parish notifications">
+    <span class="tag">Parish notices</span>
+    <div class="notice-ticker-track"><div class="notice-ticker-scroll">
+      <a href="news#notices">Sunday bulletin — download this week's parish bulletin.</a><span class="nt-sep" aria-hidden="true">✦</span>
+      <a href="news">Feast of Our Lady of Lourdes celebrated every February</a><span class="nt-sep" aria-hidden="true">✦</span>
+      <a href="services#schedule">Holy Mass: Sunday 7:00 &amp; 9:30 AM · Mon–Fri 6:30 AM · Saturday 6:45 AM</a><span class="nt-sep" aria-hidden="true">✦</span>
+      <a href="news#notices">Sunday bulletin — download this week's parish bulletin.</a><span class="nt-sep" aria-hidden="true">✦</span>
+      <a href="news">Feast of Our Lady of Lourdes celebrated every February</a><span class="nt-sep" aria-hidden="true">✦</span>
+      <a href="services#schedule">Holy Mass: Sunday 7:00 &amp; 9:30 AM · Mon–Fri 6:30 AM · Saturday 6:45 AM</a><span class="nt-sep" aria-hidden="true">✦</span>
+    </div></div>
+    <a class="view" href="news#notices">View notices</a>
+  </div>
+</div></section>
 
-        <section class="home-news home-section" id="news-events">
-            <div class="home-container">
-                <div class="home-section-heading">
-                    <div><p class="home-kicker">Parish life</p><h2>News &amp; events</h2><p>Celebrations, parish announcements and upcoming events.</p></div>
-                    <a class="home-btn home-btn-outline" href="news">View all news</a>
-                </div>
-                <div class="home-news-grid">
-                    <div class="home-featured-news">
-<div id="newsCarousel" class="carousel slide" data-bs-interval="false">
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-14-sm.jpg" alt="Our Lady of Lourdes" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge">Annual feast · February</span>
-                                    <h3 class="ne-card-title">Feast of Our Lady of Lourdes</h3>
-                                    <p class="ne-desc">Our annual parish feast in honour of our patroness is celebrated every February with solemn Mass, procession and parish gatherings. All are welcome.</p>
-                                    <a href="news" class="btn ne-cta">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-02-sm.jpg" alt="Church sanctuary" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge">Liturgy</span>
-                                    <h3 class="ne-card-title">Holy Week &amp; Easter Services</h3>
-                                    <p class="ne-desc">Join us for the sacred Triduum and Easter celebrations. Detailed service timings are announced in the Sunday bulletin and on the parish notice board.</p>
-                                    <a href="news" class="btn ne-cta">Read More</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="ne-card">
-                                <div class="ne-img-wrap">
-                                    <img src="./assets/images/gallery-real-12-sm.jpg" alt="Parish community" loading="lazy">
-                                </div>
-                                <div class="ne-body">
-                                    <span class="ne-badge"><span aria-hidden="true">&#9654;</span> Media</span>
-                                    <h3 class="ne-card-title">Perunnal Celebrations on YouTube</h3>
-                                    <p class="ne-desc">Relive our recent Perunnal celebrations &mdash; watch the live stream and highlights on our YouTube channel, now in the parish gallery.</p>
-                                    <a href="gallery#videos" class="btn ne-cta"><span aria-hidden="true">&#9654;</span> Watch Videos</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                        <div class="home-news-controls">
-                            <button type="button" class="home-arrow" data-bs-target="#newsCarousel" data-bs-slide="prev" aria-label="Previous news"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-<div class="carousel-indicators ne-dots">
-                <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="News 1"></button>
-                <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="1" aria-label="News 2"></button>
-                <button type="button" data-bs-target="#newsCarousel" data-bs-slide-to="2" aria-label="News 3"></button>
-            </div>
-                            <button type="button" class="home-arrow" data-bs-target="#newsCarousel" data-bs-slide="next" aria-label="Next news"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                    <div class="home-news-links">
-                        <a class="home-quick-card" href="news#notices"><img src="./assets/images/gallery-real-01-sm.jpg" alt="" loading="lazy"><div><span>Parish notices</span><h3>Sunday parish bulletin</h3><p>Read this week's announcements</p></div></a>
-                        <a class="home-quick-card" href="services#schedule"><img src="./assets/images/gallery-real-02-sm.jpg" alt="" loading="lazy"><div><span>Worship</span><h3>Daily Holy Mass</h3><p>View the full worship schedule</p></div></a>
-                        <a class="home-quick-card" href="gallery"><img src="./assets/images/gallery-real-14-sm.jpg" alt="" loading="lazy"><div><span>Parish gallery</span><h3>Moments of devotion</h3><p>Explore the parish photo collection</p></div></a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="fx-section"><div class="fx-wrap">
+  <div class="fx-split">
+    <div class="fx-photo">
+      <img src="./assets/images/gallery-real-02.jpg" alt="The sanctuary of Lourde Matha Church" loading="lazy">
+      <div class="cap">The sanctuary of Lourde Matha Church</div>
+    </div>
+    <div>
+      <div class="fx-eyebrow">Welcome to our parish</div>
+      <h2 class="fx-h2">Nine decades of faith<br>in Thalayanadu.</h2>
+      <p class="fx-lead">Established on 26 October 1935, Lourde Matha Church stands on the Kolapra–Thalayanadu Road in the heart of Idukki district. For over ninety years, our Catholic parish has been a spiritual home for families — a place where faith is passed from generation to generation, and where all are welcome to pray.</p>
+      <div class="fx-stats">
+        <div class="fx-stat"><div class="v">90+ years</div><div class="k">Of faith and fellowship</div></div>
+        <div class="fx-stat"><div class="v">Open daily</div><div class="k">6:00 AM – 8:00 PM</div></div>
+      </div>
+      <a class="fx-btn outline" href="about">Explore our history</a>
+    </div>
+  </div>
+</div></section>
 
-        <section class="home-admin home-section" id="parish-administration">
-            <div class="home-container home-admin-layout">
-                <div><p class="home-kicker">Serving our community</p><h2>Parish administration</h2><p>Lourde Matha Church is guided by our Vicar and the parish council, under the Thodupuzha Forane in the Syro-Malabar Eparchy of Kothamangalam.</p><a href="administration" class="home-text-link">Meet the parish administration</a></div>
-                <div class="admin-slider home-admin-grid" data-aos="fade-up">
-                        <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-        <div class="vicar-card admin-card">
-                                    <img src="./assets/images/vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel, Vicar of Lourde Matha Church, Thalayanadu" class="vicar-card-img" loading="lazy">
-                                    <div class="vicar-card-body">
-                                        <span class="vicar-card-role">Vicar</span>
-                                        <h5 class="vicar-card-name">V. Rev. Fr Alex Thannikunnel</h5>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="swiper-slide">
-        <div class="vicar-card admin-card">
-                                    <span class="vicar-card-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="37" fill="rgba(255,255,255,0.14)"/><circle cx="40" cy="29" r="11" fill="rgba(255,255,255,0.88)"/><path d="M17 63c2.5-13.5 11.5-21.5 23-21.5s20.5 8 23 21.5c-7.5 3.5-15 5-23 5s-15.5-1.5-23-5z" fill="rgba(255,255,255,0.88)"/></svg></span>
-                                    <div class="vicar-card-body">
-                                        <span class="vicar-card-role">Assistant Vicar</span>
-                                        <h5 class="vicar-card-name">Assistant Parish Priest</h5>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="swiper-slide">
-        <div class="vicar-card admin-card">
-                                    <span class="vicar-card-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="37" fill="rgba(255,255,255,0.14)"/><circle cx="40" cy="29" r="11" fill="rgba(255,255,255,0.88)"/><path d="M17 63c2.5-13.5 11.5-21.5 23-21.5s20.5 8 23 21.5c-7.5 3.5-15 5-23 5s-15.5-1.5-23-5z" fill="rgba(255,255,255,0.88)"/></svg></span>
-                                    <div class="vicar-card-body">
-                                        <span class="vicar-card-role">Office Secretary</span>
-                                        <h5 class="vicar-card-name">Parish Office</h5>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="swiper-slide">
-        <div class="vicar-card admin-card">
-                                    <span class="vicar-card-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="37" fill="rgba(255,255,255,0.14)"/><circle cx="40" cy="29" r="11" fill="rgba(255,255,255,0.88)"/><path d="M17 63c2.5-13.5 11.5-21.5 23-21.5s20.5 8 23 21.5c-7.5 3.5-15 5-23 5s-15.5-1.5-23-5z" fill="rgba(255,255,255,0.88)"/></svg></span>
-                                    <div class="vicar-card-body">
-                                        <span class="vicar-card-role">Kappiyar</span>
-                                        <h5 class="vicar-card-name">Sacristan</h5>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="swiper-slide">
-        <div class="vicar-card admin-card">
-                                    <span class="vicar-card-avatar" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="37" fill="rgba(255,255,255,0.14)"/><circle cx="40" cy="29" r="11" fill="rgba(255,255,255,0.88)"/><path d="M17 63c2.5-13.5 11.5-21.5 23-21.5s20.5 8 23 21.5c-7.5 3.5-15 5-23 5s-15.5-1.5-23-5z" fill="rgba(255,255,255,0.88)"/></svg></span>
-                                    <div class="vicar-card-body">
-                                        <span class="vicar-card-role">Kaikkarans</span>
-                                        <h5 class="vicar-card-name">Parish Trustees</h5>
-                                    </div>
-                                </div>
-                        </div>
-                        </div>
-                        
-                    </div>
-                    
-            </div>
-        </section>
+<section class="fx-section sky"><div class="fx-wrap">
+  <div class="fx-vicar">
+    <div class="portrait">
+      <img src="./assets/images/vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel, Vicar of Lourde Matha Church, Thalayanadu" loading="lazy">
+      <div class="pname">V. Rev. Fr Alex Thannikunnel</div>
+      <div class="prole">Parish Vicar</div>
+    </div>
+    <blockquote>
+      <div class="fx-eyebrow">Message from our Vicar</div>
+      <h2 class="fx-h2">Welcome, dear brothers<br>and sisters in Christ.</h2>
+      <span class="quote-mark">&ldquo;</span>
+      <p class="qtext">Whether you are a parishioner or a visitor passing through, you are welcome here — to pray, to find peace, and to grow in faith together as one parish family.</p>
+      <p class="qsub">May Our Lady of Lourdes intercede for you and your loved ones, and may the Lord bless you abundantly.</p>
+    </blockquote>
+  </div>
+</div></section>
 
-        <section class="home-gallery home-section">
-            <div class="home-container">
-                <div class="home-section-heading"><div><p class="home-kicker">Moments in faith</p><h2>Parish gallery</h2></div><a class="home-btn home-btn-outline" href="gallery">View full gallery</a></div>
-                <div class="home-gallery-grid">
-                    <a href="./assets/images/gallery-real-01.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-01-sm.jpg" alt="The church and the Risen Christ grotto" loading="lazy"><span>The church &amp; grotto</span></a>
-                    <a href="./assets/images/gallery-real-02.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-02-sm.jpg" alt="The sanctuary" loading="lazy"><span>The sanctuary</span></a>
-                    <a href="./assets/images/gallery-real-14.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-14-sm.jpg" alt="Our Lady of Lourdes" loading="lazy"><span>Our Lady of Lourdes</span></a>
-                </div>
-            </div>
-        </section>
+<section class="fx-section" id="news-events"><div class="fx-wrap">
+  <div class="fx-head-row">
+    <div>
+      <div class="fx-eyebrow">Parish life</div>
+      <h2 class="fx-h2" style="margin-bottom:6px">News &amp; events</h2>
+      <p class="fx-lead">Celebrations, parish announcements and upcoming events.</p>
+    </div>
+    <a class="fx-btn outline" href="news">View all news</a>
+  </div>
+  <div id="newsCarousel">
+    <div class="carousel-inner">
+      <div class="fx-news-grid">
+        <article class="fx-feat-card">
+          <img src="./assets/images/gallery-real-14.jpg" alt="Our Lady of Lourdes" loading="lazy">
+          <div class="fx-feat-body">
+            <div class="fx-eyebrow" style="margin-bottom:0">Annual feast · February</div>
+            <h3>Feast of Our Lady of Lourdes</h3>
+            <p>Our annual parish feast honours our patroness with solemn Mass, procession and parish gatherings. All are welcome.</p>
+            <a class="fx-readmore" href="news">Read more</a>
+          </div>
+        </article>
+        <div class="fx-notice-rows">
+          <a class="fx-notice-row" href="news#notices">
+            <img src="./assets/images/gallery-real-11-sm.jpg" alt="" loading="lazy">
+            <span><span class="k">Parish notices</span><br><span class="t">Sunday parish bulletin</span><br><span class="d">Read this week's announcements</span></span>
+          </a>
+          <a class="fx-notice-row" href="services#schedule">
+            <img src="./assets/images/gallery-real-16-sm.jpg" alt="" loading="lazy">
+            <span><span class="k">Worship</span><br><span class="t">Daily Holy Mass</span><br><span class="d">View the full worship schedule</span></span>
+          </a>
+          <a class="fx-notice-row" href="gallery">
+            <img src="./assets/images/gallery-real-01-sm.jpg" alt="" loading="lazy">
+            <span><span class="k">Parish gallery</span><br><span class="t">Moments of devotion</span><br><span class="d">Explore the parish photo collection</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-        <section class="home-visit home-container">
-            <div class="home-visit-inner">
-                <div class="home-visit-image" aria-hidden="true"></div>
-                <div class="home-visit-copy"><p class="home-kicker">You are always welcome</p><h2>Come, visit &amp;<br> pray with us.</h2><p>Join us for Holy Mass, light a candle for someone you love, or spend a quiet moment in prayer. Our doors are open every day.</p><div class="home-visit-buttons"><a class="home-btn home-btn-white" href="https://www.google.com/maps/search/?api=1&amp;query=Lourde+Matha+Church+Thalayanadu" target="_blank" rel="noopener">Get directions</a><a class="home-btn home-btn-light" href="tel:+914862258257">Call the parish</a></div></div>
-            </div>
-        </section>
-    </main>
-    <footer data-include="footer" data-home-fragment="home-footer"></footer>
-</div>
-    <!-- Scripts Internal & Libraries -->
-    <script src="./assets/js/jquery.js" defer></script>
+<section class="fx-section sky" id="parish-administration"><div class="fx-wrap">
+  <div class="fx-admin-layout">
+    <div>
+      <div class="fx-eyebrow">Serving our community</div>
+      <h2 class="fx-h2">Parish administration</h2>
+      <p class="fx-lead">Guided by our Vicar and parish council, under the Thodupuzha Forane in the Syro-Malabar Eparchy of Kothamangalam.</p>
+      <p style="margin-top:20px"><a class="fx-readmore" href="administration">Meet the parish administration</a></p>
+    </div>
+    <div class="swiper admin-slider">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide fx-member-card wide"><div class="role">Vicar</div><div class="name">V. Rev. Fr Alex Thannikunnel</div></div>
+        <div class="swiper-slide fx-member-card"><div class="role">Assistant Vicar</div><div class="name">Assistant Parish Priest</div></div>
+        <div class="swiper-slide fx-member-card"><div class="role">Kaikkarans</div><div class="name">Parish Trustees</div></div>
+        <div class="swiper-slide fx-member-card"><div class="role">Office Secretary</div><div class="name">Parish Office</div></div>
+        <div class="swiper-slide fx-member-card"><div class="role">Kappiyar</div><div class="name">Sacristan</div></div>
+      </div>
+      <div class="swiper-pagination admin-pagination"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="fx-section"><div class="fx-wrap">
+  <div class="fx-head-row">
+    <div>
+      <div class="fx-eyebrow">Moments in faith</div>
+      <h2 class="fx-h2" style="margin-bottom:0">Parish gallery</h2>
+    </div>
+    <a class="fx-btn outline" href="gallery">View full gallery</a>
+  </div>
+  <div class="fx-heritage">
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-01.jpg" alt="The church &amp; grotto" loading="lazy" style="aspect-ratio:4/3"><div class="cap">The church &amp; grotto</div></a>
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-02.jpg" alt="The sanctuary" loading="lazy" style="aspect-ratio:4/3"><div class="cap">The sanctuary</div></a>
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-14.jpg" alt="Our Lady of Lourdes" loading="lazy" style="aspect-ratio:4/3"><div class="cap">Our Lady of Lourdes</div></a>
+  </div>
+</div></section>
+
+<section class="fx-section" style="padding-top:20px"><div class="fx-wrap">
+  <div class="fx-cta">
+    <img class="bg" src="./assets/images/hero-slide2-facade.jpg" alt="Lourde Matha Church, Thalayanadu" loading="lazy">
+    <div class="inner">
+      <div class="fx-eyebrow light">You are always welcome</div>
+      <h2>Come, visit &amp;<br>pray with us.</h2>
+      <p>Join us for Holy Mass, light a candle for someone you love, or spend a quiet moment in prayer. Our doors are open every day.</p>
+      <div class="fx-hero-actions" style="margin-top:26px">
+        <a class="fx-btn tan" href="https://www.google.com/maps/search/?api=1&amp;query=Lourde+Matha+Church+Thalayanadu" target="_blank" rel="noopener">Get directions</a>
+        <a class="fx-btn ghost" href="tel:+914862258257">Call the parish</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer data-include="footer"></footer>
+<script src="./assets/js/jquery.js" defer></script>
     <script src="./assets/js/bootstrap.bundle.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
@@ -329,14 +251,149 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
     <script src="./assets/js/courses-data.js" defer></script>
-    <script src="./assets/js/app.js?v=50.0" defer></script>
-    <script src="./assets/js/cms.js?v=1.4" defer></script>
+    <script src="./assets/js/app.js?v=48.0" defer></script>
+    <script src="./assets/js/cms.js?v=1.2" defer></script>
 
+    <script>
+        // AOS and Swiper are now managed by app.js to ensure proper loading sequence
 
+        // Course Reveal Animation - Robust Implementation
+        const revealCards = () => {
+            const cards = document.querySelectorAll('.program-card-premium');
+            const triggerBottom = window.innerHeight + 100; // Trigger earlier
+
+            cards.forEach(card => {
+                const box = card.getBoundingClientRect();
+                if (box.top < triggerBottom) {
+                    card.classList.add('show');
+                }
+            });
+        };
+
+        // 1. Listen to window scroll fallback
+        window.addEventListener('scroll', revealCards);
+        // 3. Initial check and fallback
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(revealCards, 100);
+            setTimeout(revealCards, 1000); // 1s fallback
+        });
+        // 4. Fire immediately in case DOMContentLoaded already passed
+        revealCards();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script>
+        (function () {
+            // Lenis smooth-scroll only on desktop (fine pointer). On touch
+            // devices native scrolling is used — Lenis touch smoothing
+            // causes visible flickering on iOS Safari.
+            var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            if (!finePointer || typeof Lenis === 'undefined') return;
+            window.lenis = new Lenis({
+                duration: 1.2,
+                smooth: true,
+                smoothTouch: false
+            });
+
+            function raf(time) {
+                window.lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+        })();
+    </script>
     <div data-include="modals"></div>
 
 
-    <script src="./assets/js/i18n-ml.js?v=1.8" defer></script>
+    <!-- Mobile Testimonial Detail Modal -->
+    <div id="testimonialDetailModal" class="testimonial-modal-v2">
+        <div class="testim-modal-overlay"></div>
+        <div class="testim-modal-content">
+            <button class="testim-modal-close">&times;</button>
+            <div class="testim-modal-body">
+                <div class="testim-modal-header">
+                    <img id="testim-modal-img" src="" alt="Student Profile">
+                    <h5 id="testim-modal-name"></h5>
+                    <p id="testim-modal-info"></p>
+                </div>
+                <div id="testim-modal-text" class="testim-modal-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Testimonial Automation Logic ---
+        document.addEventListener("DOMContentLoaded", () => {
+            // Wait slightly for dynamic content or animations
+            setTimeout(() => {
+                // SCOPE strictly to Testimonials to avoid picking up Faculty/Course cards
+                const testimonialContainer = document.querySelector('#mobileTestimonialSlider');
+                if (!testimonialContainer) return;
+
+                testimonialContainer.querySelectorAll('.program-card-premium').forEach(card => {
+                    if (card.querySelector('.read-more-btn')) return;
+
+                    // Target specifically by class to avoid "undefined" errors
+                    const textElement = card.querySelector('.testim-text-body');
+                    if (!textElement) return;
+
+                    textElement.classList.add('testim-text');
+
+                    const btn = document.createElement('button');
+                    btn.innerText = "Read More";
+                    btn.className = "testim-read-more-btn";
+
+                    textElement.after(btn);
+                    card.classList.add('testimonial-card');
+                });
+            }, 600);
+        });
+
+        // Click handler for Read More and Modal Close
+        document.addEventListener("click", function (e) {
+            // Open Modal
+            if (e.target.classList.contains("testim-read-more-btn")) {
+                const card = e.target.closest(".testimonial-card");
+                if (!card) return;
+
+                // Extract data using explicit classes
+                const name = card.querySelector(".testim-name")?.innerText || "Student";
+                const info = card.querySelector(".testim-info")?.innerText || "";
+                const text = card.querySelector(".testim-text-body")?.innerText || "";
+                const img = card.querySelector("img")?.getAttribute("src");
+
+                // Update Modal Content
+                document.getElementById("testim-modal-name").innerText = name;
+                document.getElementById("testim-modal-info").innerText = info;
+                document.getElementById("testim-modal-text").innerText = text;
+
+                const modalImg = document.getElementById("testim-modal-img");
+                if (modalImg) {
+                    if (img && img !== "undefined" && img !== "") {
+                        modalImg.src = img;
+                        modalImg.style.display = 'block';
+                    } else {
+                        modalImg.src = "";
+                        modalImg.style.display = 'none';
+                    }
+                    // Error fallback for missing images
+                    modalImg.onerror = () => { modalImg.style.display = 'none'; };
+                }
+
+                document.getElementById("testimonialDetailModal").classList.add("active");
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Close Modal Logic
+            if (e.target.classList.contains("testim-modal-close") || e.target.classList.contains("testim-modal-overlay")) {
+                const modal = document.getElementById("testimonialDetailModal");
+                if (modal) modal.classList.remove("active");
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
+
+
+    <script src="./assets/js/i18n-ml.js?v=1.7" defer></script>
 </body>
 
 </html>

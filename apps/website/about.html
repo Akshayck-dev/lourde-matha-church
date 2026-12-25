@@ -1,169 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | Lourde Matha Church, Thalayanadu</title>
     <link rel="icon" type="image/png" href="./favicon.png?v=2">
-    <meta name="description" content="Discover the history, faith, patroness and worship schedule of Lourde Matha Church, Thalayanadu.">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/bootstrap.css?v=7.0">
     <link rel="stylesheet" href="./assets/css/main.css?v=100.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-    <style>
-        /* Fancybox Premium Blur Effect */
-        .fancybox__backdrop {
-            background: rgba(0, 0, 0, 0.7) !important;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-    </style>
-    <link rel="stylesheet" href="./assets/css/home-figma.css?v=1.0">
-    <link rel="stylesheet" href="./assets/css/about-figma.css?v=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/figma.css?v=1.0">
 </head>
+<body class="page-about">
+<header data-include="header"></header>
 
-<body class="page-about home-figma about-figma">
-<div class="wrapper church-bg">
-    <header data-include="header" data-home-fragment="home-header"></header>
-    <main id="home-main">
-        <section class="about-hero home-container" aria-labelledby="about-title">
-            <img class="about-hero-image" src="./assets/images/gallery-real-02.jpg" alt="" fetchpriority="high">
-            <div class="about-hero-content">
-                <nav class="about-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About Us</span></nav>
-                <h1 id="about-title">Our parish.<br>Our <em>living faith.</em></h1>
-                <p>Discover the heritage, devotion and community of Lourde Matha Church, Thalayanadu, since 1935.</p>
-            </div>
-        </section>
-        <nav class="about-section-nav home-container" aria-label="About page sections">
-            <a href="#our-parish">Our parish</a>
-            <a href="#patroness">Our patroness</a>
-            <a href="#vicar-message">Vicar’s message</a>
-            <a href="#legacy-section">Our heritage</a>
-            <a href="#worship-schedule">Worship schedule</a>
-        </nav>
-        <section class="home-section about-intro" id="our-parish">
-            <div class="home-container">
-                <div class="about-intro-grid">
-                    <figure class="about-church-photo">
-                        <img src="./assets/images/gallery-real-01.jpg" alt="Lourde Matha Church, Thalayanadu" loading="lazy" width="800" height="600">
-                        <figcaption><strong>Since 1935</strong><span>A parish of faith in Thalayanadu</span></figcaption>
-                    </figure>
-                    <div class="about-intro-copy">
-                        <p class="home-kicker">Our parish</p>
-                        <h2>A legacy of faith, a community of grace.</h2>
-                        <p>Lourde Matha Church is a Catholic parish at Thalayanadu, Idukki — serving the faithful under the patronage of Our Lady of Lourdes since 26 October 1935.</p>
-                        <p>Rooted in the Catholic faith and guided by the teachings of the Church, our parish gathers daily for Holy Mass and prayer, celebrates the sacraments of Christian life, and reaches out in charity to all.</p>
-                        <div class="about-facts">
-                            <div><i class="fa-solid fa-church" aria-hidden="true"></i><span><strong>90+ years</strong><small>Of faith and fellowship</small></span></div>
-                            <div><i class="fa-solid fa-cross" aria-hidden="true"></i><span><strong>26 October 1935</strong><small>Parish established</small></span></div>
-                            <div><i class="fa-regular fa-clock" aria-hidden="true"></i><span><strong>Open daily</strong><small>6:00 AM – 8:00 PM</small></span></div>
-                            <div><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Idukki</strong><small>Kerala, India</small></span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-values">
-                    <article><i class="fa-solid fa-cross" aria-hidden="true"></i><div><h3>Catholic Parish</h3><p>Rooted in the faith and traditions of the Catholic Church since 1935.</p></div></article>
-                    <article><i class="fa-solid fa-church" aria-hidden="true"></i><div><h3>Daily Holy Mass</h3><p>Daily Holy Mass and prayer, with Sunday celebrations for the whole parish.</p></div></article>
-                    <article><i class="fa-solid fa-hands-praying" aria-hidden="true"></i><div><h3>Marian Devotion</h3><p>Under the mantle of Our Lady of Lourdes — novena on the 11th of every month.</p></div></article>
-                </div>
-            </div>
-        </section>
-        <section class="about-patroness home-container" id="patroness">
-            <div class="about-patroness-panel">
-                <div class="about-patroness-image"><img src="./assets/images/gallery-real-14.jpg" alt="Our Lady of Lourdes" loading="lazy"></div>
-                <div class="about-patroness-copy">
-                    <p class="home-kicker">Our patroness</p>
-                    <h2>Our Lady of Lourdes</h2>
-                    <p>Our parish stands under the loving patronage of Our Lady of Lourdes.</p>
-                    <p>Since 1935, the faithful of Thalayanadu have gathered before their Mother — in joy and in sorrow, in gratitude and in need. Her grotto in our parish remains a place of quiet prayer, where generations have lit a candle and found comfort in her intercession.</p>
-                    <div class="about-devotion-dates">
-                        <div><strong>11 February</strong><span>Feast of Our Lady of Lourdes</span></div>
-                        <div><strong>11th of every month</strong><span>Novena at 5:30 PM</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="home-vicar home-section" id="vicar-message">
-            <div class="home-container home-vicar-grid">
-                <figure class="home-vicar-photo">
-                    <img src="./assets/images/vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel, Vicar of Lourde Matha Church, Thalayanadu" loading="lazy" width="260" height="260">
-                    <figcaption><strong>V. Rev. Fr Alex Thannikunnel</strong><span>Parish Vicar</span></figcaption>
-                </figure>
-                <div class="home-vicar-copy">
-                    <p class="home-kicker">Message from our vicar</p>
-                    <h2>Welcome, dear brothers<br class="home-wide-break"> and sisters in Christ.</h2>
-                    <blockquote><p>Whether you are a parishioner or a visitor passing through, you are welcome here — to pray, to find peace, and to grow in faith together as one parish family.</p></blockquote>
-                    <p>May Our Lady of Lourdes intercede for you and your loved ones, and may the Lord bless you abundantly.</p>
-                </div>
-            </div>
-        </section>
-        <section class="home-section about-heritage" id="legacy-section">
-            <div class="home-container">
-                <div class="about-heritage-heading">
-                    <div><p class="home-kicker">Our heritage</p><h2>Through generations<br> of faith.</h2></div>
-                    <p>From a humble beginning in 1935, the parish has grown into a vibrant spiritual home for Catholic families. Through times of joy and trial, we remain united in prayer, worship and devotion.</p>
-                </div>
-                <div class="about-timeline">
-                    <article><img src="./assets/images/gallery-real-05-sm.jpg" alt="The parish church" loading="lazy"><span>26 October 1935</span><h3>The Parish is Born</h3><p>Lourde Matha Church is established at Thalayanadu, becoming the spiritual home of the Catholic families of the region.</p></article>
-                    <article><img src="./assets/images/gallery-real-02-sm.jpg" alt="The sanctuary" loading="lazy"><span>Decades of grace</span><h3>Growing in Faith</h3><p>Generation after generation is baptised, confirmed and married here — the sacraments marking every milestone of parish family life.</p></article>
-                    <article><img src="./assets/images/gallery-real-01-sm.jpg" alt="The church facade" loading="lazy"><span>Today · 90+ years on</span><h3>A Living Parish</h3><p>Daily Holy Mass, catechism, prayer groups and charitable outreach — a parish alive in worship and service, open every day from 6 AM to 8 PM.</p></article>
-                </div>
-            </div>
-        </section>
-        <section class="home-section about-worship" id="worship-schedule">
-            <div class="home-container" id="mass-timings">
-                <div class="about-worship-heading"><p class="home-kicker">Join us in prayer</p><h2>Worship schedule</h2><p>The church is open daily from 6:00 AM to 8:00 PM</p></div>
-                <div class="about-worship-grid">
-                    <article><span>Sunday</span><h3>7:00 &amp; 9:30 AM</h3><p>Holy Mass</p></article>
-                    <article><span>Weekdays</span><h3>6:30 AM</h3><p>Monday – Friday: Holy Mass</p><p>Saturday: 6:45 AM</p></article>
-                    <article><span>Special Days</span><h3>First Friday</h3><p>Mass &amp; Adoration</p><p>February 10 &amp; 11 — Parish Feast</p></article>
-                </div>
-                <p class="about-worship-note">Timings may vary — please confirm with the parish office.</p>
-            </div>
-        </section>
-        <section class="home-gallery home-section">
-            <div class="home-container">
-                <div class="home-section-heading"><div><p class="home-kicker">Moments in faith</p><h2>Parish life in pictures</h2></div><a class="home-btn home-btn-outline" href="gallery">View full gallery</a></div>
-                <div class="home-gallery-grid">
-                    <a href="./assets/images/gallery-real-02.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-02-sm.jpg" alt="The sanctuary" loading="lazy"><span>The sanctuary</span></a>
-                    <a href="./assets/images/gallery-real-14.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-14-sm.jpg" alt="Our Lady of Lourdes" loading="lazy"><span>Our Lady of Lourdes</span></a>
-                    <a href="./assets/images/gallery-real-01.jpg" data-fancybox="gallery"><img src="./assets/images/gallery-real-01-sm.jpg" alt="The church and the Risen Christ grotto" loading="lazy"><span>The church &amp; grotto</span></a>
-                </div>
-            </div>
-        </section>
-        <section class="home-visit home-container">
-            <div class="home-visit-inner">
-                <div class="home-visit-image" aria-hidden="true"></div>
-                <div class="home-visit-copy"><p class="home-kicker">You are always welcome</p><h2>Come, visit &amp; pray with us.</h2><p>Our doors are open every day. Join us for Holy Mass and be part of our parish family.</p><div class="home-visit-buttons"><a class="home-btn about-btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Lourde+Matha+Church+Thalayanadu" target="_blank" rel="noopener">Get directions</a><a class="home-btn home-btn-light" href="tel:+914862258257">Call the parish</a></div></div>
-            </div>
-        </section>
-    </main>
-    <footer data-include="footer" data-home-fragment="home-footer"></footer>
-</div>
-    <!-- Scripts Internal & Libraries -->
-    <script src="./assets/js/jquery.js" defer></script>
+<section class="fx-hero"><div class="fx-wrap">
+  <div class="fx-hero-panel">
+    <img class="fx-hero-img" src="./assets/images/gallery-real-02.jpg" alt="Lourde Matha Church, Thalayanadu">
+    <div class="fx-hero-copy">
+      <div class="fx-crumbs"><a href="/">Home</a> &nbsp;/&nbsp; About Us</div>
+      <h1>Our parish.<br>Our <em>living faith.</em></h1>
+      <p>Discover the heritage, devotion and community of Lourde Matha Church, Thalayanadu, since 1935.</p>
+      
+    </div>
+  </div>
+</div></section>
+<div class="fx-wrap"><nav class="fx-subnav"><a href="#our-parish">Our parish</a><a href="#patroness">Our patroness</a><a href="#vicar">Vicar's message</a><a href="#heritage">Our heritage</a><a href="#worship-schedule">Worship schedule</a></nav></div>
+<section class="fx-section" id="our-parish"><div class="fx-wrap">
+  <div class="fx-split">
+    <div class="fx-photo">
+      <img src="./assets/images/hero-slide2-facade.jpg" alt="Lourde Matha Church, Thalayanadu" loading="lazy">
+      <div class="since"><div class="big">Since 1935</div><div class="small">A parish of faith in Thalayanadu</div></div>
+    </div>
+    <div>
+      <div class="fx-eyebrow">Our parish</div>
+      <h2 class="fx-h2">A legacy of faith, a community of grace.</h2>
+      <p class="fx-lead">Lourde Matha Church is a Catholic parish in Thalayanadu, Idukki, serving the faithful under the patronage of Our Lady of Lourdes since 26 October 1935.</p>
+      <p class="fx-lead" style="margin-top:14px">Rooted in the Catholic faith and guided by the teachings of the Church, our parish gathers daily for Holy Mass and prayer, celebrates the sacraments of Christian life, and reaches out in charity to all who come to its doors.</p>
+      <div class="fx-stat-cards">
+        <div class="fx-stat-card"><div class="v">90+ years</div><div class="k">Of faith and fellowship</div></div>
+        <div class="fx-stat-card"><div class="v">26 October 1935</div><div class="k">Parish established</div></div>
+        <div class="fx-stat-card"><div class="v">Open daily</div><div class="k">6:00 AM – 8:00 PM</div></div>
+        <div class="fx-stat-card"><div class="v">Idukki</div><div class="k">Kerala, India</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fx-features" style="margin-top:64px">
+    <div class="fx-feature"><div class="ic">⛪</div><h3>Catholic parish</h3><p>Rooted in the faith and traditions of the Catholic Church since 1935.</p></div>
+    <div class="fx-feature"><div class="ic">✝</div><h3>Daily Holy Mass</h3><p>Holy Mass every morning, with two Sunday celebrations for the whole parish.</p></div>
+    <div class="fx-feature"><div class="ic">♥</div><h3>Marian devotion</h3><p>Under the loving patronage of Our Lady of Lourdes.</p></div>
+  </div>
+</div></section>
+
+<section class="fx-section" style="padding-top:10px" id="patroness"><div class="fx-wrap">
+  <div class="fx-navy-panel">
+    <img class="bg" src="./assets/images/gallery-real-14.jpg" alt="Our Lady of Lourdes" loading="lazy">
+    <div class="inner">
+      <div class="fx-eyebrow light">Our patroness</div>
+      <h2>Our Lady of Lourdes</h2>
+      <p>Our parish stands under the loving patronage of Our Lady of Lourdes.</p>
+      <p>Since 1935, the faithful of Thalayanadu have gathered before their Mother — in joy and in sorrow, in gratitude and in need. Her grotto in our parish remains a place of quiet prayer, where generations have lit a candle and found comfort in her intercession.</p>
+      <div class="fx-panel-stats">
+        <div><div class="v">11 February</div><div class="k">Feast of Our Lady of Lourdes</div></div>
+        <div><div class="v">11th of every month</div><div class="k">Novena at 5:30 PM</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<div id="vicar"></div>
+
+<section class="fx-section sky"><div class="fx-wrap">
+  <div class="fx-vicar">
+    <div class="portrait">
+      <img src="./assets/images/vicar-fr-alex-diocese.jpg" alt="V. Rev. Fr Alex Thannikunnel, Vicar of Lourde Matha Church, Thalayanadu" loading="lazy">
+      <div class="pname">V. Rev. Fr Alex Thannikunnel</div>
+      <div class="prole">Parish Vicar</div>
+    </div>
+    <blockquote>
+      <div class="fx-eyebrow">Message from our Vicar</div>
+      <h2 class="fx-h2">Welcome, dear brothers<br>and sisters in Christ.</h2>
+      <span class="quote-mark">&ldquo;</span>
+      <p class="qtext">Whether you are a parishioner or a visitor passing through, you are welcome here — to pray, to find peace, and to grow in faith together as one parish family.</p>
+      <p class="qsub">May Our Lady of Lourdes intercede for you and your loved ones, and may the Lord bless you abundantly.</p>
+    </blockquote>
+  </div>
+</div></section>
+
+<section class="fx-section" id="heritage"><div class="fx-wrap">
+  <div class="fx-head-row">
+    <div>
+      <div class="fx-eyebrow">Our heritage</div>
+      <h2 class="fx-h2" style="margin-bottom:0">Through generations<br>of faith.</h2>
+    </div>
+    <p class="fx-side">From its humble beginning in 1935, the parish has grown into a vibrant spiritual home for Catholic families. Through times of joy and trial, we remain united in prayer, worship and devotion.</p>
+  </div>
+  <div class="fx-heritage">
+    <div><div class="photo"><img src="./assets/images/gallery-real-01.jpg" alt="The church and grotto" loading="lazy"></div>
+      <div class="when">26 October 1935</div><h3>The parish is born</h3>
+      <p>Lourde Matha Church is established in Thalayanadu, becoming a spiritual home for the Catholic families of the region.</p></div>
+    <div><div class="photo"><img src="./assets/images/gallery-real-02.jpg" alt="The sanctuary" loading="lazy"></div>
+      <div class="when">Decades of grace</div><h3>Growing in faith</h3>
+      <p>Generation after generation is baptised, confirmed and married here; their sacraments marking milestones of parish life.</p></div>
+    <div><div class="photo"><img src="./assets/images/gallery-real-05.jpg" alt="The church from the steps" loading="lazy"></div>
+      <div class="when">Today · 90+ years on</div><h3>A living parish</h3>
+      <p>Daily Holy Mass, catechism, prayer groups and charitable outreach continue to enrich our parish community.</p></div>
+  </div>
+</div></section>
+
+<section class="fx-section cream" id="worship-schedule"><div class="fx-wrap">
+  <div style="text-align:center;max-width:640px;margin:0 auto 40px">
+    <div class="fx-eyebrow" style="justify-content:center">Join us in prayer</div>
+    <h2 class="fx-h2">Worship schedule</h2>
+    <p class="fx-lead" style="margin:0 auto">The church is open daily from 6:00 AM to 8:00 PM.</p>
+  </div>
+  <div class="fx-schedule">
+    <div class="fx-sched-card dark"><div class="day">Sunday</div><div class="time">7:00 &amp; 9:30 AM</div><p>Holy Mass</p></div>
+    <div class="fx-sched-card"><div class="day">Weekdays</div><div class="time">6:30 AM</div><p>Monday – Friday · Holy Mass<br>Saturday · 6:45 AM</p></div>
+    <div class="fx-sched-card"><div class="day">Special days</div><div class="time">First Friday</div><p>Holy Mass &amp; Adoration<br>February · Parish feast</p></div>
+  </div>
+  <p class="fx-sched-note">Timings may vary — please confirm with the parish office.</p>
+</div></section>
+
+<section class="fx-section"><div class="fx-wrap">
+  <div class="fx-head-row">
+    <div>
+      <div class="fx-eyebrow">Moments in faith</div>
+      <h2 class="fx-h2" style="margin-bottom:0">Parish life in pictures</h2>
+    </div>
+    <a class="fx-btn outline" href="gallery">View full gallery</a>
+  </div>
+  <div class="fx-heritage">
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-02.jpg" alt="The sanctuary" loading="lazy" style="aspect-ratio:4/3"><div class="cap">The sanctuary</div></a>
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-14.jpg" alt="Our Lady of Lourdes" loading="lazy" style="aspect-ratio:4/3"><div class="cap">Our Lady of Lourdes</div></a>
+    <a class="fx-photo" href="gallery"><img src="./assets/images/gallery-real-01.jpg" alt="The church &amp; grotto" loading="lazy" style="aspect-ratio:4/3"><div class="cap">The church &amp; grotto</div></a>
+  </div>
+</div></section>
+
+<section class="fx-section" style="padding-top:20px"><div class="fx-wrap">
+  <div class="fx-cta">
+    <img class="bg" src="./assets/images/hero-slide2-facade.jpg" alt="Lourde Matha Church, Thalayanadu" loading="lazy">
+    <div class="inner">
+      <div class="fx-eyebrow light">You are always welcome</div>
+      <h2>Come, visit &amp;<br>pray with us.</h2>
+      <p>Join us for Holy Mass, light a candle for someone you love, or spend a quiet moment in prayer. Our doors are open every day.</p>
+      <div class="fx-hero-actions" style="margin-top:26px">
+        <a class="fx-btn tan" href="https://www.google.com/maps/search/?api=1&amp;query=Lourde+Matha+Church+Thalayanadu" target="_blank" rel="noopener">Get directions</a>
+        <a class="fx-btn ghost" href="tel:+914862258257">Call the parish</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer data-include="footer"></footer>
+<script src="./assets/js/jquery.js" defer></script>
     <script src="./assets/js/bootstrap.bundle.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
     <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
-    <script src="./assets/js/courses-data.js" defer></script>
-    <script src="./assets/js/app.js?v=50.0" defer></script>
-    <script src="./assets/js/cms.js?v=1.4" defer></script>
-
-
+    <script src="./assets/js/app.js?v=48.0" defer></script>
+    <script src="./assets/js/cms.js?v=1.2" defer></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
     <div data-include="modals"></div>
 
 
-    <script src="./assets/js/i18n-ml.js?v=1.9" defer></script>
-</body>
+    <!-- Slider Script -->
+    <script>
+        const sliderStates = {};
 
+        function setupSlider(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const cards = container.querySelectorAll('.leadership-card, .formation-card, .legacy-card, .faculty-card');
+            const total = cards.length;
+            const dotsContainer = document.getElementById('dots-' + containerId);
+            
+            sliderStates[containerId] = { index: 0, total: total };
+
+            // Create dots
+            if (dotsContainer) {
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+                    dot.onclick = () => goToSlide(containerId, i);
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function updateUI() {
+                const state = sliderStates[containerId];
+                container.scrollTo({
+                    left: state.index * container.clientWidth,
+                    behavior: 'smooth'
+                });
+                
+                // Update dots
+                if (dotsContainer) {
+                    const dots = dotsContainer.querySelectorAll('.slider-dot');
+                    dots.forEach((d, i) => d.classList.toggle('active', i === state.index));
+                }
+            }
+
+            function autoSlide() {
+                const state = sliderStates[containerId];
+                state.index = (state.index + 1) % state.total;
+                updateUI();
+            }
+
+            let interval = setInterval(autoSlide, 3500);
+
+            // Handle manual scrolling to sync index
+            container.addEventListener('scroll', () => {
+                const newIndex = Math.round(container.scrollLeft / container.clientWidth);
+                if (newIndex !== sliderStates[containerId].index) {
+                    sliderStates[containerId].index = newIndex;
+                }
+            });
+
+            // Interaction management
+            const stop = () => clearInterval(interval);
+            const start = () => { stop(); interval = setInterval(autoSlide, 3500); };
+
+            container.addEventListener('touchstart', stop);
+            container.addEventListener('touchend', start);
+            container.addEventListener('mouseenter', stop);
+            container.addEventListener('mouseleave', start);
+
+            sliderStates[containerId].updateUI = updateUI;
+            sliderStates[containerId].start = start;
+
+            // Initial reset to first card
+            container.scrollLeft = 0;
+            updateUI();
+        }
+
+        function manualSlide(id, dir) {
+            const state = sliderStates[id];
+            if (!state) return;
+            state.index = (state.index + dir + state.total) % state.total;
+            state.updateUI();
+            state.start(); // Restart timer
+        }
+
+        function goToSlide(id, idx) {
+            const state = sliderStates[id];
+            if (!state) return;
+            state.index = idx;
+            state.updateUI();
+            state.start();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupSlider('leadership-slider');
+            setupSlider('legacy-slider');
+            setupSlider('formation-slider');
+        });
+
+        window.addEventListener('resize', () => {
+            Object.keys(sliderStates).forEach(id => {
+                const container = document.getElementById(id);
+                if (container) {
+                    container.scrollTo({
+                        left: sliderStates[id].index * container.clientWidth,
+                        behavior: 'auto'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script src="./assets/js/i18n-ml.js?v=1.7" defer></script>
+</body>
 </html>

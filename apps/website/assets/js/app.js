@@ -93,7 +93,7 @@ $(function() {
     if (includes.length > 0) {
         includes.each(function() {
             const $this = $(this);
-            const file = ($this.attr('data-home-fragment') || $this.data('include')) + '.html';
+            const file = $this.data('include') + '.html';
             
             // Simplified load with error handling and cache-busting
             fetch(file + '?v=28.0')
@@ -271,21 +271,21 @@ $(function() {
             new Swiper('.hero-slider', {
                 speed: 800,
                 loop: heroCount > 1,
-                autoplay: heroCount > 1 && !document.body.classList.contains('home-figma') ? {
+                autoplay: heroCount > 1 ? {
                     delay: 5000,
                     disableOnInteraction: false
                 } : false,
                 effect: 'fade',
                 fadeEffect: { crossFade: true },
                 pagination: {
-                    el: '.hero-slider .swiper-pagination',
+                    el: '.swiper-pagination',
                     clickable: true
                 }
             });
         }
 
         // 4b. Parish Administration auto slider (replaces marquee, 2026-11-12)
-        if ($('.admin-slider:not(.home-admin-grid)').length > 0 && typeof Swiper !== 'undefined') {
+        if ($('.admin-slider').length > 0 && typeof Swiper !== 'undefined') {
             new Swiper('.admin-slider', {
                 speed: 700,
                 loop: true,
