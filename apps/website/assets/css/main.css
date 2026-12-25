@@ -7875,3 +7875,107 @@ html[lang="ml"] body { font-family: 'Noto Sans Malayalam', 'Nirmala UI', sans-se
   .subpage-hero .hero-content p { font-size: 1rem; margin-bottom: 22px; }
   .subpage-hero .hero-buttons .btn { padding: 11px 26px; }
 }
+
+/* ============================================================
+   SHADCN/UI-STYLE BUTTONS — 2026-12-25
+   Static CSS replica of shadcn/ui button (no React/Tailwind).
+   Base: inline-flex, gap .5rem, rounded-md, text-sm font-medium,
+   h-9 px-4 py-2; sm h-8 px-3 text-xs; lg h-10 px-8.
+   ============================================================ */
+:root{
+  --ui-primary:#1e6fa8; --ui-primary-hover:rgba(30,111,168,.9);
+  --ui-primary-fg:#fff; --ui-secondary:#eef4f9; --ui-secondary-fg:#1e3a5c;
+  --ui-accent:#e8f1f8; --ui-accent-fg:#1e3a5c; --ui-border:#d7e3ee;
+  --ui-background:#fff; --ui-ring:rgba(30,111,168,.4);
+}
+.btn,.btn-custom,.btn-primary-custom,.apply-btn,.apply-course-btn,
+.btn-submit-premium,.btn-read-premium,.btn-apply-premium,.btn-premium-outline,
+.btn-read-more,.btn-apply-now-premium,.btn-login,.btn-about{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  white-space:nowrap;border-radius:.375rem !important;
+  font-size:.875rem;font-weight:500;letter-spacing:0;text-transform:none;
+  height:2.25rem;padding:.5rem 1rem;line-height:1.25rem;
+  border:1px solid transparent;cursor:pointer;text-decoration:none !important;
+  background:var(--ui-primary);color:var(--ui-primary-fg) !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.06);transform:none;overflow:visible;
+  transition:color .15s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover,.btn-custom:hover,.btn-primary-custom:hover,.apply-btn:hover,
+.apply-course-btn:hover,.btn-submit-premium:hover,.btn-read-premium:hover,
+.btn-apply-premium:hover,.btn-read-more:hover,.btn-apply-now-premium:hover,
+.btn-login:hover,.btn-about:hover{
+  background:var(--ui-primary-hover);transform:none;
+  box-shadow:0 1px 2px rgba(16,24,40,.06);color:var(--ui-primary-fg) !important;
+}
+.btn:active,.btn-custom:active{transform:none}
+.btn:focus-visible,.btn-custom:focus-visible,.btn-primary-custom:focus-visible,
+button:focus-visible,a.whatsapp-btn:focus-visible{
+  outline:none;box-shadow:0 0 0 2px var(--ui-background),0 0 0 4px var(--ui-ring);
+}
+.btn:disabled,.btn.disabled,.btn-custom:disabled{opacity:.5;pointer-events:none}
+.btn svg,.btn-custom svg,.btn i{width:1rem;height:1rem;font-size:1rem;flex-shrink:0}
+/* variants */
+.btn-primary,.btn-navy{background:var(--ui-primary) !important;color:var(--ui-primary-fg) !important;border-color:transparent}
+.btn-primary:hover,.btn-navy:hover{background:var(--ui-primary-hover) !important}
+.btn-secondary,.btn-light{background:var(--ui-secondary) !important;color:var(--ui-secondary-fg) !important;border-color:transparent}
+.btn-secondary:hover,.btn-light:hover{background:var(--ui-accent) !important;color:var(--ui-accent-fg) !important}
+.btn-outline-primary,.btn-outline-navy,.btn-premium-outline{
+  background:var(--ui-background) !important;color:var(--ui-secondary-fg) !important;
+  border:1px solid var(--ui-border) !important;box-shadow:0 1px 2px rgba(16,24,40,.05);
+}
+.btn-outline-primary:hover,.btn-outline-navy:hover,.btn-premium-outline:hover{
+  background:var(--ui-accent) !important;color:var(--ui-accent-fg) !important;
+}
+.btn-dark{background:#1e3a5c !important;color:#fff !important}
+.btn-dark:hover{background:rgba(30,58,92,.9) !important}
+.btn-link{background:transparent !important;color:var(--ui-primary) !important;box-shadow:none;border-color:transparent}
+.btn-link:hover{text-decoration:underline !important;text-underline-offset:4px;background:transparent !important;color:var(--ui-primary) !important}
+.btn-ghost{background:transparent !important;color:var(--ui-secondary-fg) !important;box-shadow:none}
+.btn-ghost:hover{background:var(--ui-accent) !important;color:var(--ui-accent-fg) !important}
+/* sizes */
+.btn-sm{height:2rem !important;padding:.375rem .75rem !important;font-size:.75rem !important;border-radius:.375rem !important}
+.btn-lg{height:2.5rem !important;padding:.625rem 2rem !important;font-size:.875rem !important;border-radius:.375rem !important}
+.btn-icon{height:2.25rem;width:2.25rem;padding:0 !important}
+/* hero buttons: lg size, solid default + translucent outline (readable on photo) */
+.hero-buttons{gap:.75rem}
+.hero-buttons .btn,.hero-buttons .btn-custom,.subpage-hero .hero-buttons .btn{
+  height:2.5rem;padding:.625rem 2rem;font-size:.875rem;font-weight:500;
+  border-radius:.375rem !important;width:auto;min-width:0;
+}
+.hero-buttons .btn:first-child,.subpage-hero .hero-buttons .btn:first-child{
+  background:var(--ui-primary) !important;color:#fff !important;border:1px solid transparent !important;
+}
+.hero-buttons .btn:first-child:hover,.subpage-hero .hero-buttons .btn:first-child:hover{
+  background:var(--ui-primary-hover) !important;color:#fff !important;
+}
+.hero-buttons .btn-outline,.subpage-hero .hero-buttons .btn-outline{
+  background:rgba(255,255,255,.08) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.55) !important;backdrop-filter:blur(4px);
+}
+.hero-buttons .btn-outline:hover,.subpage-hero .hero-buttons .btn-outline:hover{
+  background:rgba(255,255,255,.92) !important;color:#1e3a5c !important;border-color:rgba(255,255,255,.92) !important;
+}
+/* full-width / utility paddings keep working */
+.btn.w-100{width:100%}
+.btn.py-3{height:auto;padding-top:.75rem;padding-bottom:.75rem}
+/* floating WhatsApp/call: keep recognisable, align radius */
+.whatsapp-btn,.apply-now-btn.whatsapp-btn{
+  border-radius:.375rem !important;font-size:.875rem;font-weight:500;
+  box-shadow:0 4px 14px rgba(16,24,40,.18);
+}
+.scroll-to-top{border-radius:.375rem !important}
+/* lang toggle + close: shadcn ghost/icon feel */
+.lang-btn{border-radius:.375rem !important;font-weight:500;transition:background-color .15s ease,color .15s ease}
+.btn-close{border-radius:.375rem}
+@media (max-width:768px){
+  .btn-custom{width:auto;max-width:100%;margin:0}
+  .hero-buttons{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.625rem}
+  .hero-buttons .btn,.hero-buttons .btn-custom{width:auto;padding:.625rem 1.25rem}
+}
+/* homepage hero specificity fix */
+.page-home .hero-buttons .btn{height:2.5rem;padding:.625rem 2rem;font-size:.875rem;font-weight:500;border-radius:.375rem !important}
+.page-home .hero-buttons .btn:first-child{background:var(--ui-primary) !important;color:#fff !important;border:1px solid transparent !important}
+.page-home .hero-buttons .btn:first-child:hover{background:var(--ui-primary-hover) !important;color:#fff !important}
+.page-home .hero-buttons .btn-outline{background:rgba(255,255,255,.08) !important;color:#fff !important;border:1px solid rgba(255,255,255,.55) !important}
+.page-home .hero-buttons .btn-outline:hover{background:rgba(255,255,255,.92) !important;color:#1e3a5c !important}
+@media (max-width:768px){.page-home .hero-buttons .btn{padding:.625rem 1.25rem}}
