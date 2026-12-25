@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/bootstrap.css?v=2.0">
-    <link rel="stylesheet" href="./assets/css/main.css?v=100.0">
+    <link rel="stylesheet" href="./assets/css/main.css?v=101.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
@@ -40,16 +40,28 @@
         <header data-include="header"></header>
 
         <!-- Banner -->
-        <section class="subpage-banner">
-            <div class="container" data-aos="fade-up">
-                <h1>Parish Gallery</h1>
-                <p class="text-white-50">Glimpses of faith, feast and fellowship at Lourde Matha Church</p>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Gallery</li>
-                    </ol>
-                </nav>
+        <section class="p-0 position-relative overflow-hidden subpage-hero">
+            <div class="hero-slide">
+                <picture>
+                    <source media="(min-width: 992px)" srcset="./assets/images/hero-slide2-facade.jpg">
+                    <img src="./assets/images/hero-slide2-mobile.jpg" alt="Front view of Lourde Matha Church, Thalayanadu" loading="eager" fetchpriority="high" width="1080" height="1440">
+                </picture>
+                <div class="hero-overlay">
+                    <div class="container hero-content" data-aos="fade-up">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center subpage-hero-breadcrumb">
+                                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                            </ol>
+                        </nav>
+                        <h1>Parish Gallery</h1>
+                        <p>Glimpses of faith, feast and fellowship at Lourde Matha Church</p>
+                        <div class="hero-buttons">
+                                    <a href="about" class="btn btn-outline">Our Story</a>
+                                    <a href="services" class="btn btn-outline">Parish Life</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
