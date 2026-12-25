@@ -235,76 +235,61 @@
         };
     }
 
-    // Homepage "News & Events" Bootstrap carousel.
+    // Homepage "News & Events": featured card + notice rows (Figma layout).
     function renderHomeCarousel(news, events, mediaById) {
         var carousel = document.getElementById('newsCarousel');
         if (!carousel) return;
         var inner = carousel.querySelector('.carousel-inner');
         if (!inner) return;
-
         var featuredFirst = sortedNews(news).sort(function (a, b) {
             if (!!b.isFeatured !== !!a.isFeatured) return b.isFeatured ? 1 : -1;
             return 0;
         });
-        var items = upcomingEvents(events).slice(0, 3).map(function (e) { return eventItem(e, mediaById); })
-            .concat(featuredFirst.slice(0, 3).map(function (n) { return newsItem(n, mediaById); }))
+        var items = featuredFirst.slice(0, 4).map(function (n) { return newsItem(n, mediaById); })
+            .concat(upcomingEvents(events).slice(0, 3).map(function (e) { return eventItem(e, mediaById); }))
             .filter(function (item) { return item.title; })
-            .slice(0, 6);
+            .slice(0, 4);
         if (!items.length) return;
-
-        var frag = document.createDocumentFragment();
-        items.forEach(function (item, index) {
-            var slide = el('div', 'carousel-item' + (index === 0 ? ' active' : ''));
-            var card = el('div', 'ne-card');
-            var imgWrap = el('div', 'ne-img-wrap');
+        var grid = el('div', 'fx-news-grid');
+        var first = items[0];
+        var feat = el('article', 'fx-feat-card');
+        if (first.img) {
+            var fimg = el('img'); fimg.alt = first.alt; fimg.loading = 'lazy';
+            fimg.onerror = function () { fimg.remove(); };
+            fimg.src = first.img; feat.appendChild(fimg);
+        }
+        var fbody = el('div', 'fx-feat-body');
+        var eyebrow = el('div', 'fx-eyebrow', first.badge + (first.dateLine ? ' · ' + first.dateLine : ''));
+        eyebrow.style.marginBottom = '0';
+        fbody.appendChild(eyebrow);
+        fbody.appendChild(el('h3', null, first.title));
+        if (first.desc) fbody.appendChild(el('p', null, truncate(first.desc, 220)));
+        var read = el('a', 'fx-readmore', 'Read more'); read.href = 'news';
+        fbody.appendChild(read);
+        feat.appendChild(fbody);
+        grid.appendChild(feat);
+        var rows = el('div', 'fx-notice-rows');
+        items.slice(1).forEach(function (item) {
+            var row = el('a', 'fx-notice-row'); row.href = 'news';
             if (item.img) {
-                var img = el('img');
-                img.alt = item.alt;
-                img.loading = 'lazy';
-                img.onerror = function () {
-                    img.remove();
-                    imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
-                };
-                img.src = item.img;
-                imgWrap.appendChild(img);
-            } else {
-                imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
+                var rimg = el('img'); rimg.alt = ''; rimg.loading = 'lazy';
+                rimg.onerror = function () { rimg.remove(); };
+                rimg.src = item.img; row.appendChild(rimg);
             }
-            var body = el('div', 'ne-body');
-            body.appendChild(el('span', 'ne-badge', item.badge));
-            body.appendChild(el('h3', 'ne-card-title', item.title));
-            if (item.dateLine) body.appendChild(el('span', 'd-block text-muted small mb-2', item.dateLine));
-            body.appendChild(el('p', 'ne-desc', truncate(item.desc, 220)));
-            var cta = el('a', 'btn ne-cta', 'Read More');
-            cta.href = 'news';
-            body.appendChild(cta);
-            card.appendChild(imgWrap);
-            card.appendChild(body);
-            slide.appendChild(card);
-            frag.appendChild(slide);
+            var span = el('span');
+            span.appendChild(el('span', 'k', item.badge + (item.dateLine ? ' · ' + item.dateLine : '')));
+            span.appendChild(el('br'));
+            span.appendChild(el('span', 't', item.title));
+            if (item.desc) {
+                span.appendChild(el('br'));
+                span.appendChild(el('span', 'd', truncate(item.desc, 90)));
+            }
+            row.appendChild(span);
+            rows.appendChild(row);
         });
+        grid.appendChild(rows);
         inner.textContent = '';
-        inner.appendChild(frag);
-
-        var dots = document.querySelector('.ne-dots');
-        if (dots) {
-            dots.textContent = '';
-            items.forEach(function (_, index) {
-                var dot = el('button', index === 0 ? 'active' : '');
-                dot.type = 'button';
-                dot.setAttribute('data-bs-target', '#newsCarousel');
-                dot.setAttribute('data-bs-slide-to', String(index));
-                dot.setAttribute('aria-label', 'News ' + (index + 1));
-                if (index === 0) dot.setAttribute('aria-current', 'true');
-                dots.appendChild(dot);
-            });
-        }
-
-        if (window.bootstrap && bootstrap.Carousel) {
-            var existing = bootstrap.Carousel.getInstance(carousel);
-            if (existing) existing.dispose();
-            new bootstrap.Carousel(carousel, { interval: 6000, ride: 'carousel' });
-        }
+        inner.appendChild(grid);
     }
 
     // News page grid (news cards, then upcoming event cards).
@@ -381,7 +366,7 @@
             .sort(byOrder);
     }
 
-    // Homepage Parish Administration auto slider.
+    // Homepage Parish Administration cards (Figma layout; CMS names fill in).
     function renderAdminSlider(admin, mediaById) {
         var slider = document.querySelector('.admin-slider');
         if (!slider) return;
@@ -389,39 +374,18 @@
         if (!wrapper) return;
         var members = sortedMembers(admin);
         if (!members.length) return;
-
-        if (slider.swiper && slider.swiper.destroy) {
-            try { slider.swiper.destroy(true, true); } catch (e) { /* ignore */ }
-        }
         wrapper.textContent = '';
-        members.forEach(function (member) {
-            var slide = el('div', 'swiper-slide');
-            slide.appendChild(adminCard(member, mediaById, 'admin-card', false));
-            wrapper.appendChild(slide);
+        members.slice(0, 5).forEach(function (member, i) {
+            var card = el('div', 'swiper-slide fx-member-card' + (i === 0 ? ' wide' : ''));
+            var role = member.displayTitle || member.designation || '';
+            if (role) card.appendChild(el('div', 'role', role));
+            card.appendChild(el('div', 'name', member.memberName || role));
+            wrapper.appendChild(card);
         });
-        if (typeof Swiper !== 'undefined') {
-            new Swiper('.admin-slider', {
-                speed: 700,
-                loop: members.length >= 5,
-                centerInsufficientSlides: true,
-                autoplay: members.length > 1 ? {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true
-                } : false,
-                slidesPerView: 2,
-                spaceBetween: 12,
-                pagination: { el: '.admin-pagination', clickable: true },
-                breakpoints: {
-                    768: { slidesPerView: 3, spaceBetween: 18 },
-                    992: { slidesPerView: 4, spaceBetween: 18 }
-                }
-            });
-        }
     }
 
-    // Administration page Parish Administration grid (hierarchy / former
-    // bishops / former vicars sections are never touched).
+    // Administration page Parish Administration (Figma layout: featured
+    // vicar card + member rows; hierarchy/bishops/vicars never touched).
     function renderAdminGrid(admin, mediaById) {
         var section = document.getElementById('parish-admin');
         if (!section) return;
@@ -429,20 +393,47 @@
         if (!row) return;
         var members = sortedMembers(admin);
         if (!members.length) return;
-
         row.textContent = '';
-        members.forEach(function (member) {
-            var col = el('div', 'col-6 col-md-4 col-lg-3');
-            col.appendChild(adminCard(member, mediaById, '', true));
+        members.forEach(function (member, i) {
+            var role = member.displayTitle || member.designation || '';
+            var photo = imageUrl(member, 'photo', 'photoId', mediaById);
+            var col = el('div');
+            if (i === 0) {
+                var feat = el('div', 'fx-admin-feature');
+                if (photo) {
+                    var fimg = el('img'); fimg.alt = member.memberName || 'Parish Vicar';
+                    fimg.loading = 'lazy'; fimg.onerror = function () { fimg.remove(); };
+                    fimg.src = photo; feat.appendChild(fimg);
+                }
+                var fbody = el('div', 'body');
+                if (role) fbody.appendChild(el('div', 'role', role));
+                fbody.appendChild(el('div', 'name', member.memberName || role));
+                if (member.description) fbody.appendChild(el('div', 'ml', truncate(member.description, 90)));
+                feat.appendChild(fbody);
+                col.appendChild(feat);
+            } else {
+                var prow = el('div', 'fx-person-row');
+                if (photo) {
+                    var pimg = el('img'); pimg.alt = member.memberName || ''; pimg.loading = 'lazy';
+                    pimg.onerror = function () { pimg.remove(); };
+                    pimg.src = photo; prow.appendChild(pimg);
+                } else {
+                    var av = el('span', 'avatar');
+                    av.innerHTML = '<i class="fas fa-user"></i>';
+                    prow.appendChild(av);
+                }
+                var txt = el('div');
+                if (role) txt.appendChild(el('div', 'role', role));
+                txt.appendChild(el('div', 'name', member.memberName || role));
+                prow.appendChild(txt);
+                col.appendChild(prow);
+            }
             row.appendChild(col);
         });
-        // The "names will be updated here" note is stale once CMS data shows.
-        var note = section.querySelector('p.text-center.text-muted.small.mt-4');
-        if (note) note.style.display = 'none';
     }
 
-    // Homepage hero sliders. Only replaced when the API returns active
-    // sliders; the hardcoded 4 slides otherwise stay exactly as they are.
+    // Homepage hero sliders rendered as Figma hero panels. Only replaced
+    // when the API returns active sliders; the mockup hero otherwise stays.
     function renderHero(sliders, mediaById) {
         var slider = document.querySelector('.hero-slider');
         if (!slider) return;
@@ -455,47 +446,55 @@
             .sort(byOrder)
             .slice(0, 6);
         if (!items.length) return;
-
         if (slider.swiper && slider.swiper.destroy) {
             try { slider.swiper.destroy(true, true); } catch (e) { /* ignore */ }
         }
         wrapper.textContent = '';
         items.forEach(function (item) {
-            var slide = el('div', 'swiper-slide hero-slide');
+            var slide = el('div', 'swiper-slide');
+            var panel = el('div', 'fx-hero-panel');
+            panel.style.borderRadius = '0';
             var imgUrl = imageUrl(item, 'image', 'imageId', mediaById);
             if (imgUrl) {
-                var picture = el('picture');
-                var img = el('img');
+                var img = el('img', 'fx-hero-img');
                 img.alt = item.title || 'Lourde Matha Church, Thalayanadu';
-                img.onerror = function () { picture.remove(); }; // navy slide background remains
+                img.onerror = function () { img.remove(); };
                 img.src = imgUrl;
-                picture.appendChild(img);
-                slide.appendChild(picture);
+                panel.appendChild(img);
             }
-            var overlay = el('div', 'hero-overlay');
-            var content = el('div', 'container hero-content');
-            content.appendChild(el('h1', null, item.title || item.subTitle));
+            var copy = el('div', 'fx-hero-copy');
+            copy.appendChild(el('div', 'fx-eyebrow light', 'Lourde Matha Church, Thalayanadu'));
+            copy.appendChild(el('h1', null, item.title || item.subTitle));
             var sub = item.title ? (item.subTitle || item.description) : item.description;
-            if (sub) content.appendChild(el('p', null, truncate(sub, 180)));
+            if (sub) copy.appendChild(el('p', null, truncate(sub, 180)));
+            var actions = el('div', 'fx-hero-actions');
             var buttonUrl = safeUrl(item.buttonUrl, '');
             if (item.buttonText && buttonUrl) {
-                var buttons = el('div', 'hero-buttons');
-                var btn = el('a', 'btn btn-outline', item.buttonText);
+                var btn = el('a', 'fx-btn tan', item.buttonText);
                 btn.href = buttonUrl;
-                buttons.appendChild(btn);
-                content.appendChild(buttons);
+                actions.appendChild(btn);
+            } else {
+                var mass = el('a', 'fx-btn tan', 'Holy Mass timings');
+                mass.href = 'services#schedule';
+                actions.appendChild(mass);
+                var disc = el('a', 'fx-btn ghost', 'Discover our parish');
+                disc.href = 'about';
+                actions.appendChild(disc);
             }
-            overlay.appendChild(content);
-            slide.appendChild(overlay);
+            copy.appendChild(actions);
+            panel.appendChild(copy);
+            var badge = el('div', 'fx-hero-badge');
+            badge.appendChild(el('div', 'big', 'Since 1935'));
+            badge.appendChild(el('div', 'small', '90+ years of faith'));
+            panel.appendChild(badge);
+            slide.appendChild(panel);
             wrapper.appendChild(slide);
         });
-        if (typeof Swiper !== 'undefined') {
+        if (typeof Swiper !== 'undefined' && items.length > 1) {
             new Swiper('.hero-slider', {
-                speed: 800,
-                loop: items.length > 1,
-                autoplay: items.length > 1 ? { delay: 5000, disableOnInteraction: false } : false,
-                effect: 'fade',
-                fadeEffect: { crossFade: true },
+                speed: 800, loop: true,
+                autoplay: { delay: 5000, disableOnInteraction: false },
+                effect: 'fade', fadeEffect: { crossFade: true },
                 pagination: { el: '.swiper-pagination', clickable: true }
             });
         }
@@ -534,15 +533,15 @@
         var fallbackHtml = row.innerHTML;
         var frag = document.createDocumentFragment();
         items.forEach(function (item, index) {
-            var col = el('div', 'col-lg-4 col-md-6 col-12');
-            col.setAttribute('data-aos', 'zoom-in');
+            var col = el('div', index === 0 ? 'fx-wide' : (index < 3 ? 'fx-half' : ''));
+            col.setAttribute('data-category', 'all');
             col.setAttribute('data-aos-delay', String((index % 3) * 100));
-            var tile = el('div', 'gallery-item shadow-sm h-100');
+            var tile = el('div', 'gallery-item');
             var link = el('a');
             link.href = item.url;
             link.setAttribute('data-fancybox', 'gallery');
             link.setAttribute('data-title', item.caption);
-            var img = el('img', 'img-fluid w-100 h-100 object-fit-cover');
+            var img = el('img');
             img.alt = item.caption;
             img.loading = 'lazy';
             img.width = 600;
