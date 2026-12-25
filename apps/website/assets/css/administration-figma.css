@@ -1,0 +1,143 @@
+/* Administration only. Shared tokens and site chrome come from home-figma.css. */
+.administration-figma #home-main { background:#fff; }
+.administration-figma #home-main [id] { scroll-margin-top:125px; }
+.administration-figma header .desktop-nav .nav-item.active-parent > .sub-toggle { color:var(--home-blue) !important;text-decoration:underline;text-decoration-color:#bd9d56;text-underline-offset:9px; }
+.administration-figma .admin-hero { position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(305px,28vw,420px);overflow:hidden;border-radius:12px;background:var(--home-navy); }
+.administration-figma .admin-hero-image { position:absolute;inset:0 0 0 auto;width:75%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2; }
+.administration-figma .admin-hero::before { content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#12384a 0%,#12384a 19%,rgba(18,56,74,.95) 33%,rgba(18,56,74,.70) 51%,rgba(18,56,74,.12) 96%); }
+.administration-figma .admin-hero-copy { padding:clamp(30px,4.6vw,66px);width:min(58%,700px); }
+.administration-figma .admin-breadcrumb { display:flex;gap:9px;align-items:center;color:#e2edf1;font-size:.79rem;margin-bottom:21px; }
+.administration-figma .admin-breadcrumb a { color:#fff;text-decoration:none; }
+.administration-figma .admin-breadcrumb a:hover { text-decoration:underline; }
+.administration-figma .admin-breadcrumb [aria-current] { color:#e9cf91; }
+.administration-figma #home-main .admin-hero h1 { color:#fff;font-size:clamp(2.8rem,5.1vw,4.8rem);line-height:1.06;margin-bottom:20px; }
+.administration-figma .admin-hero h1 em { color:var(--home-gold);font-weight:400; }
+.administration-figma .admin-hero-copy > p { color:#e3edf1;max-width:43ch;line-height:1.7;margin:0;font-size:.97rem; }
+.administration-figma .admin-section-nav { display:flex;justify-content:center;gap:clamp(22px,3.4vw,54px);border-bottom:1px solid var(--home-border);padding:0; }
+.administration-figma .admin-section-nav a { color:var(--home-navy);text-decoration:none;white-space:nowrap;font-size:.82rem;font-weight:650;padding:17px 0;border-bottom:2px solid transparent; }
+.administration-figma .admin-section-nav a:hover,.administration-figma .admin-section-nav a:focus-visible { border-bottom-color:#b99b54;color:var(--home-blue); }
+.administration-figma .admin-mission { padding-bottom:clamp(24px,3vw,42px); }
+.administration-figma .admin-mission-grid { display:grid;grid-template-columns:1.07fr .93fr;gap:clamp(35px,6vw,92px);align-items:center; }
+.administration-figma .admin-mission h2 { margin-bottom:17px !important; }
+.administration-figma .admin-mission-grid > div > p:last-child { max-width:58ch;margin:0; }
+.administration-figma .admin-scripture { background:#f7f5ef;border:1px solid #eeeae1;border-left:3px solid #bfa66f;border-radius:7px;margin:0;padding:clamp(25px,3.2vw,46px); }
+.administration-figma .admin-scripture::before { content:"“";display:block;height:30px;color:#b49a60;font:400 3rem/1 var(--home-serif); }
+.administration-figma .admin-scripture p { font:italic 400 clamp(1.15rem,1.65vw,1.5rem)/1.6 var(--home-serif);color:#3d5154;margin:0 0 19px; }
+.administration-figma .admin-scripture cite { color:#8e7644;font-size:.74rem;font-style:normal;font-weight:700;letter-spacing:.13em;text-transform:uppercase; }
+.administration-figma .admin-section-heading { margin-bottom:29px; }
+.administration-figma .admin-section-heading > p { max-width:36ch;font-size:.88rem;line-height:1.55 !important;margin:0 0 5px;color:var(--home-copy); }
+.administration-figma .admin-hierarchy { padding-top:clamp(28px,3.5vw,50px); }
+.administration-figma .admin-hierarchy-grid,.administration-figma .admin-bishop-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px); }
+.administration-figma .admin-leader-item { min-width:0; }
+.administration-figma #home-main .vicar-card { position:relative;display:flex;flex-direction:column;width:100%;height:100%;aspect-ratio:auto;overflow:hidden;border-radius:8px;background:#fff;border:1px solid #e3e9e9;box-shadow:0 3px 12px #12384a0c;transition:box-shadow .2s; }
+.administration-figma #home-main .vicar-card:hover { transform:none;box-shadow:0 5px 15px #12384a15; }
+.administration-figma #home-main .vicar-card-img { position:static;display:block;width:100%;height:auto;object-fit:cover;object-position:center 23%; }
+.administration-figma #home-main .vicar-card-body { position:static;flex:1;min-width:0;padding:clamp(13px,1.5vw,23px);background:transparent; }
+.administration-figma #home-main .vicar-card-role { color:#8d754a;font:700 .72rem/1.4 var(--home-sans);letter-spacing:.13em;text-transform:uppercase;display:block;margin:0 0 7px; }
+.administration-figma #home-main .vicar-card-name { font:400 clamp(1.1rem,1.7vw,1.5rem)/1.25 var(--home-serif);color:var(--home-ink);margin:0 0 7px;overflow-wrap:anywhere; }
+.administration-figma #home-main .vicar-card-dates { font:.79rem/1.45 var(--home-sans);color:#52636a;margin:0;overflow-wrap:anywhere; }
+.administration-figma .admin-hierarchy-grid .vicar-card-img { aspect-ratio:1.03;border-bottom:2px solid #d4bd86; }
+.administration-figma .admin-council { background:#e7f2f7; }
+.administration-figma .admin-council-grid.row { display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));grid-auto-rows:minmax(120px,auto);gap:14px;margin:0;align-items:stretch; }
+.administration-figma .admin-council-grid.row > * { width:auto;max-width:none;padding:0;margin:0;min-width:0; }
+.administration-figma .admin-council-grid.row > :first-child { grid-row:span 2; }
+.administration-figma #home-main .admin-council-grid .vicar-card { display:grid;grid-template-columns:clamp(52px,6.5vw,89px) minmax(0,1fr);grid-template-areas:"photo info";align-items:center;padding:14px;gap:13px;box-shadow:none; }
+.administration-figma #home-main .admin-council-grid .vicar-card-img,.administration-figma #home-main .admin-council-grid .vicar-card-avatar { grid-area:photo;position:static;inset:auto;align-self:center;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:5px;background:#edf1ee; }
+.administration-figma #home-main .admin-council-grid .vicar-card-avatar svg { width:57%;height:57%;max-height:none; }
+.administration-figma .admin-council-grid .vicar-card-avatar svg circle:first-child { fill:transparent; }
+.administration-figma .admin-council-grid .vicar-card-avatar svg circle:not(:first-child),.administration-figma .admin-council-grid .vicar-card-avatar svg path { fill:#a6b9b9; }
+.administration-figma #home-main .admin-council-grid .vicar-card-body { grid-area:info;padding:0; }
+.administration-figma #home-main .admin-council-grid .vicar-card-name { font:650 .94rem/1.55 var(--home-sans);margin:0; }
+.administration-figma #home-main .admin-council-grid .vicar-card-role { font-size:.66rem;letter-spacing:.1em;margin-bottom:5px; }
+.administration-figma #home-main .admin-council-grid .vicar-card-dates { font-size:.75rem;margin:6px 0 0; }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card { grid-template-columns:.86fr 1.14fr;align-items:stretch;gap:0;padding:0;background:var(--home-navy);border-color:var(--home-navy); }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-img,.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-avatar { align-self:stretch;height:100%;aspect-ratio:auto;min-height:235px;border-radius:0; }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-body { align-self:center;padding:clamp(14px,2vw,28px); }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-role { color:var(--home-gold); }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-name { color:#fff;font:400 clamp(1.35rem,2vw,1.85rem)/1.25 var(--home-serif);margin:7px 0; }
+.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-dates { color:#e1edf1; }
+.administration-figma .admin-bishop-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.administration-figma #home-main .admin-bishop-grid .vicar-card { display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:stretch;min-height:clamp(150px,15vw,218px); }
+.administration-figma #home-main .admin-bishop-grid .vicar-card-img { height:100%;min-height:0;border-right:2px solid #d4bd86;object-position:center 20%; }
+.administration-figma #home-main .admin-bishop-grid .vicar-card-body { align-self:center; }
+.administration-figma #home-main .admin-bishop-grid .vicar-card-name { font-size:clamp(1.04rem,1.45vw,1.35rem); }
+.administration-figma .admin-archive { background:#f7f5ef; }
+.administration-figma .admin-search { display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e0e6e5;border-radius:5px;min-width:260px;padding:0 14px;color:#536e76; }
+.administration-figma .admin-search:focus-within { outline:2px solid #b99b54;outline-offset:2px; }
+.administration-figma .admin-search input { width:100%;height:45px;background:transparent;border:0;outline:none;font:400 .85rem var(--home-sans);color:var(--home-ink); }
+.administration-figma .admin-archive-grid { margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#e6e7e2;border:1px solid #e6e7e2;border-radius:7px;overflow:hidden; }
+.administration-figma .admin-archive-item { min-width:0;background:#fff;display:flex; }
+.administration-figma .admin-archive-item[hidden] { display:none; }
+.administration-figma .admin-archive-record { width:100%;display:flex;align-items:center;text-align:left;gap:13px;border:0;background:white;padding:13px 15px;color:var(--home-ink);cursor:pointer;min-height:76px;transition:background .2s; }
+.administration-figma .admin-archive-record:hover,.administration-figma .admin-archive-record:focus-visible { background:#eaf3f7; }
+.administration-figma .admin-archive-record:focus-visible { outline-offset:-3px; }
+.administration-figma .admin-archive-avatar,.administration-figma .admin-archive-photo { width:47px;height:47px;flex:none;background:#f2f2eb;border-radius:5px;overflow:hidden;display:grid;place-items:center; }
+.administration-figma .admin-archive-avatar { background:#f0f0ea;color:#ab9b70;font-size:1rem; }
+.administration-figma .admin-archive-photo img { width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block; }
+.administration-figma .admin-archive-details { min-width:0;display:flex;flex-direction:column;gap:5px; }
+.administration-figma .admin-archive-name { font:650 .83rem/1.6 "Noto Sans Malayalam",sans-serif;color:var(--home-ink);overflow-wrap:anywhere; }
+.administration-figma .admin-archive-date { font:400 .73rem/1.35 var(--home-sans);color:#617177; }
+.administration-figma .admin-archive-note,.administration-figma .admin-search-status { font-size:.8rem;margin:18px 0 0;color:#617177; }
+.administration-figma .admin-search-status { margin:0 0 12px; }
+.administration-figma .admin-contact { padding:clamp(32px,4vw,58px) 0; }
+.administration-figma .admin-contact-panel { display:grid;grid-template-columns:1.05fr 1fr 1.15fr auto;align-items:center;gap:clamp(20px,3vw,42px);padding:clamp(26px,3.5vw,47px);border-radius:9px;background:var(--home-navy);color:#dceaf0; }
+.administration-figma .admin-contact-panel .home-kicker { color:var(--home-gold);margin-bottom:9px; }
+.administration-figma #home-main .admin-contact-panel h2 { color:white;font-size:clamp(1.8rem,2.8vw,2.5rem); }
+.administration-figma .admin-contact-panel h3 { font:700 .72rem/1.3 var(--home-sans);letter-spacing:.13em;text-transform:uppercase;color:var(--home-gold);margin:0 0 11px; }
+.administration-figma .admin-contact-panel p:not(.home-kicker) { font-size:.83rem;line-height:1.65 !important;margin:0; }
+.administration-figma .admin-contact-panel a:not(.home-btn) { text-decoration:none;color:inherit; }
+.administration-figma .admin-contact-panel a:not(.home-btn):hover { text-decoration:underline; }
+.administration-figma .admin-gold-btn { color:var(--home-navy);background:var(--home-gold);border-color:var(--home-gold);white-space:nowrap; }
+.administration-figma .admin-gold-btn:hover { background:#f1dfb2;color:var(--home-navy); }
+.administration-figma .admin-record-modal { position:relative;padding:25px;text-align:center;border:0;border-radius:12px; }
+.administration-figma .admin-record-modal .btn-close { position:absolute;right:13px;top:13px;z-index:2; }
+.administration-figma .admin-record-modal-photo { width:130px;height:130px;margin:0 auto 20px;border-radius:8px;overflow:hidden;background:#edf2ef;display:grid;place-items:center;color:#a28d5d;font-size:2rem; }
+.administration-figma .admin-record-modal-photo img { width:100%;height:100%;object-fit:cover;object-position:center 20%; }
+.administration-figma .admin-record-modal h2 { font:650 1.05rem/1.7 "Noto Sans Malayalam",sans-serif;color:var(--home-ink);margin:0 0 8px; }
+.administration-figma .admin-record-modal p { font-size:.85rem;color:var(--home-copy);margin:0; }
+html[lang="ml"] .administration-figma .vicar-card-role,html[lang="ml"] .administration-figma .admin-contact-panel h3 { letter-spacing:0;text-transform:none; }
+@media (max-width:1050px) {
+ .administration-figma .admin-council-grid.row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .administration-figma .admin-council-grid.row > :first-child { grid-column:1/-1;grid-row:auto; }
+ .administration-figma #home-main .admin-council-grid > :first-child .vicar-card { grid-template-columns:minmax(125px,32%) minmax(0,1fr); }
+ .administration-figma #home-main .admin-council-grid > :first-child .vicar-card-img,.administration-figma #home-main .admin-council-grid > :first-child .vicar-card-avatar { height:clamp(185px,27vw,250px);min-height:0; }
+ .administration-figma .admin-contact-panel { grid-template-columns:1fr 1fr; }
+ .administration-figma .admin-contact-panel .home-btn { justify-self:start; }
+}
+@media (max-width:750px) {
+ .administration-figma .admin-hero-copy { width:70%; }
+ .administration-figma .admin-hierarchy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .administration-figma .admin-bishop-grid { grid-template-columns:1fr; }
+ .administration-figma #home-main .admin-bishop-grid .vicar-card { grid-template-columns:120px minmax(0,1fr);min-height:145px; }
+ .administration-figma .admin-archive-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .administration-figma .admin-archive-record { padding:10px;gap:8px; }
+ .administration-figma .admin-archive-avatar,.administration-figma .admin-archive-photo { width:38px;height:38px; }
+}
+@media (max-width:650px) {
+ .administration-figma #home-main [id] { scroll-margin-top:95px; }
+ .administration-figma .admin-hero { display:block;min-height:0;border-radius:10px;padding-top:180px; }
+ .administration-figma .admin-hero-image { inset:0 0 auto;width:100%;height:180px;object-position:center 43%; }
+ .administration-figma .admin-hero::before { display:none; }
+ .administration-figma .admin-hero-copy { width:100%;padding:22px 20px 28px; }
+ .administration-figma #home-main .admin-hero h1 { font-size:clamp(2.6rem,10vw,3.3rem);margin-bottom:13px; }
+ .administration-figma .admin-breadcrumb { margin-bottom:15px; }
+ .administration-figma .admin-section-nav { justify-content:flex-start;overflow-x:auto;gap:22px;scrollbar-width:thin; }
+ .administration-figma .admin-section-nav a { padding:15px 0; }
+ .administration-figma .admin-mission-grid { grid-template-columns:1fr;gap:25px; }
+ .administration-figma .admin-section-heading { display:block;margin-bottom:20px; }
+ .administration-figma .admin-section-heading > p { margin:10px 0 0;max-width:none; }
+ .administration-figma #home-main .vicar-card-name { font-size:1.12rem; }
+ .administration-figma #home-main .vicar-card-dates { font-size:.76rem; }
+ .administration-figma .admin-council-grid.row { grid-template-columns:1fr;grid-auto-rows:auto;gap:10px; }
+ .administration-figma .admin-council-grid.row > :first-child { grid-column:auto; }
+ .administration-figma #home-main .admin-council-grid > :first-child .vicar-card { grid-template-columns:40% minmax(0,1fr); }
+ .administration-figma #home-main .admin-council-grid .vicar-card { min-height:100px; }
+ .administration-figma .admin-search { margin-top:17px;min-width:0;width:100%; }
+ .administration-figma .admin-archive-grid { grid-template-columns:1fr; }
+ .administration-figma .admin-archive-record { padding:12px 14px;gap:13px;min-height:64px; }
+ .administration-figma .admin-archive-avatar,.administration-figma .admin-archive-photo { width:43px;height:43px; }
+ .administration-figma .admin-contact-panel { grid-template-columns:1fr;gap:20px; }
+}
+@media (max-width:350px) {
+ .administration-figma .admin-hierarchy-grid { grid-template-columns:1fr; }
+}
