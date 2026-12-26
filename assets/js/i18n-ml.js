@@ -1,6 +1,9 @@
 /* Malayalam translations for the EN/ML toggle (custom dictionary, no Google Translate).
    Key = normalized English text (or @attr|value for attributes). */
 const I18N_ML = {
+ "Copy UPI ID": "UPI ID പകർത്തുക",
+ "Copied!": "പകർത്തി!",
+ "Scan with any UPI app": "ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക",
  "Lourde Matha Church was founded on 26 October 1935 in Thalayanadu, Idukki, Kerala. For over nine decades, the Holy Eucharist has been at the heart of parish life under the patronage of Our Lady of Lourdes.": "ലൂർദ്ദ് മാതാ ചർച്ച് 1935 ഒക്ടോബർ 26-ന് ഇടുക്കിയിലെ തലയനാട്ടിൽ സ്ഥാപിതമായി. ഒമ്പതു ദശാബ്ദങ്ങൾക്കു മുകളിൽ, ലൂർദ്ദ് മാതാവിന്റെ മധ്യസ്ഥതയിൽ വിശുദ്ധ കുർബാന ഇടവക ജീവിതത്തിന്റെ ഹൃദയമാണ്.",
  "The Parish Is Born": "ഇടവകയുടെ പിറവി",
  "Catholic families find a spiritual home on the Kolapra–Thalayanadu Road.": "കൊളപ്ര–തലയനാട് റോഡിൽ കത്തോലിക്കാ കുടുംബങ്ങൾക്ക് ആത്മീയ ഭവനം ലഭിക്കുന്നു.",

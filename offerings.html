@@ -10,11 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/bootstrap.css?v=2.0">
     <link rel="stylesheet" href="./assets/css/main.css?v=103.0">
-    <link rel="stylesheet" href="./assets/css/premium.css?v=1.4">
+    <link rel="stylesheet" href="./assets/css/premium.css?v=1.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <style>
-        .offering-row { border-bottom: 1px solid #eef2f7; padding: 14px 0; }
+        .offering-row { border-bottom: 1px solid #efe7d6; padding: 14px 0; }
         .offering-row:last-child { border-bottom: none; }
     </style>
 </head>
@@ -94,16 +94,22 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-8" data-aos="fade-up">
-                        <div class="alert alert-info" data-aos="fade-up">
-                            <div class="d-flex align-items-center gap-3 flex-wrap">
-                                <img src="./assets/images/offering-qr.png" alt="UPI QR code for offerings — Lourde Matha Church, Thalayanad" class="offering-qr" loading="lazy">
-                                <div class="flex-grow-1" style="min-width: 220px;">
+                        <div class="qr-card" data-aos="fade-up">
+                            <div class="qr-card-main">
+                                <figure class="qr-figure">
+                                    <img src="./assets/images/offering-qr.png" alt="UPI QR code for offerings — Lourde Matha Church, Thalayanad" class="offering-qr" loading="lazy">
+                                    <figcaption>Scan with any UPI app</figcaption>
+                                </figure>
+                                <div class="qr-card-text">
                                     <h6 class="fw-bold"><i class="fas fa-circle-info me-2"></i>ശ്രദ്ധിക്കുക</h6>
                                     <p class="small mb-2">പണം അയച്ചശേഷം ഇമെയിൽ വഴിയോ വാട്ട്സ്ആപ്പ് വഴിയോ പേരും വിലാസവും നിയോഗവും അറിയിക്കുക.</p>
                                     <p class="small mb-0">After sending, please inform your name, address and intention via phone/WhatsApp: <a href="tel:+914862258257" class="fw-bold">+91 4862 258 257</a></p>
                                 </div>
                             </div>
-                            <p class="small text-muted mt-2 mb-0">UPI ID: <strong>lourdesmathachurchtlyd@sbi</strong></p>
+                            <div class="upi-row">
+                                <span class="upi-id">UPI ID: <strong id="upiIdText">lourdesmathachurchtlyd@sbi</strong></span>
+                                <button type="button" class="copy-upi-btn" id="copyUpiBtn" data-upi="lourdesmathachurchtlyd@sbi"><i class="fas fa-copy me-2" aria-hidden="true"></i><span>Copy UPI ID</span></button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -119,10 +125,36 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
     <script src="./assets/js/app.js?v=48.0" defer></script>
-    <script src="./assets/js/cms.js?v=1.2" defer></script>
+    <script src="./assets/js/cms.js?v=1.3" defer></script>
     <div data-include="modals"></div>
 
     <script src="./assets/js/premium.js?v=1.0" defer></script>
-    <script src="./assets/js/i18n-ml.js?v=1.7" defer></script>
+    <script src="./assets/js/i18n-ml.js?v=1.8" defer></script>
+    <script>
+    (function () {
+        var btn = document.getElementById('copyUpiBtn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var label = btn.querySelector('span');
+            var original = label.textContent;
+            function done() {
+                label.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(function () { label.textContent = original; btn.classList.remove('copied'); }, 2000);
+            }
+            function fallback() {
+                var ta = document.createElement('textarea');
+                ta.value = btn.getAttribute('data-upi');
+                ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(btn.getAttribute('data-upi')).then(done, fallback);
+            } else { fallback(); }
+        });
+    })();
+    </script>
 </body>
 </html>
