@@ -135,6 +135,7 @@ const I18N_ML = {
  "Holy Eucharist": "വിശുദ്ധ കുർബാന",
  "Holy Eucharist & Adoration": "വിശുദ്ധ കുർബാനയും ആരാധനയും",
  "Holy Mass (Qurbana)": "വിശുദ്ധ കുർബാന",
+ "Open daily from 6:00 AM to 8:00 PM": "എല്ലാ ദിവസവും 6:00 AM മുതൽ 8:00 PM വരെ തുറന്നിരിക്കും",
  "Holy Mass Timings": "വിശുദ്ധ കുർബാന സമയങ്ങൾ",
  "Holy Mass at 6:30 AM Monday to Friday and 6:45 AM on Saturday. First Friday Mass & Adoration; Lourdes Novena on the 11th of every month at 5:30 PM; parish feast every February.": "തിങ്കൾ മുതൽ വെള്ളി വരെ 6:30 AM-നും ശനിയാഴ്ച 6:45 AM-നും വിശുദ്ധ കുർബാന. ഒന്നാം വെള്ളിയാഴ്ച കുർബാനയും ആരാധനയും; എല്ലാ മാസവും 11-ാം തീയതി 5:30 PM-ന് ലൂർദ്ദ് നൊവേന; ഇടവക പെരുന്നാൾ എല്ലാ ഫെബ്രുവരിയിലും.",
  "Holy Mass at 7:00 AM and 9:30 AM, with evening prayer and novena to Our Lady of Lourdes at 4:30 PM.": "7:00 AM-നും 9:30 AM-നും വിശുദ്ധ കുർബാന, 4:30 PM-ന് വൈകുന്നേര പ്രാർത്ഥനയും ലൂർദ്ദ് മാതാവിനോടുള്ള നൊവേനയും.",

@@ -323,3 +323,44 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .v12-whatsapp-btn:hover{background:var(--burgundy-deep)!important}
 .v12-submit-btn{background:var(--burgundy)!important;border-radius:999px!important;font-family:var(--font-body);font-weight:700;min-height:50px}
 .v12-submit-btn:hover{background:var(--burgundy-deep)!important}
+
+/* ---------- Holy Mass Timings (Figma mockup) ---------- */
+.mass-figma{position:relative;overflow:hidden;background:linear-gradient(180deg,#fdf8ec 0%,#faf2df 100%);padding:clamp(72px,8vw,110px) 0}
+.mass-figma-art{position:absolute;left:-10px;bottom:0;width:min(760px,58%);height:auto;color:var(--gold);opacity:.38;pointer-events:none}
+.mass-figma-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6.6fr);gap:clamp(2.5rem,5vw,5rem);align-items:center;max-width:1280px}
+.mass-figma-intro{text-align:center;padding-bottom:clamp(70px,9vw,130px)}
+.mass-figma-cross{display:flex;align-items:center;justify-content:center;gap:1.1rem;color:var(--gold);margin-bottom:1.4rem}
+.mass-figma-cross span{display:block;width:64px;height:1px;background:var(--gold-soft)}
+.mass-figma-cross svg{width:26px;height:26px}
+.mass-figma-intro h2{font-family:var(--font-display);font-size:clamp(2.7rem,4vw,3.9rem);white-space:nowrap;font-weight:600;line-height:1.05;color:#7a1226;margin:0 0 1.6rem}
+.mass-figma-open{display:flex;align-items:center;justify-content:center;gap:.7rem;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink);margin:0 0 2.2rem}
+.mass-figma-open svg{width:26px;height:26px;flex:none;color:var(--ink)}
+.mass-figma-btn{display:inline-flex;align-items:center;gap:.9rem;background:#7a1226;color:#fff;font-weight:600;font-size:1.05rem;padding:1.05rem 2.3rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px rgba(122,18,38,.25);transition:background .25s var(--ease),transform .25s var(--ease)}
+.mass-figma-btn:hover{background:var(--burgundy-deep);color:#fff;transform:translateY(-2px)}
+.mass-figma-btn:focus-visible{outline:3px solid rgba(176,141,79,.6);outline-offset:3px}
+.mass-figma-card{background:#fff;border:1px solid #dcc08d;border-radius:26px;box-shadow:0 24px 60px rgba(74,20,32,.10);padding:.6rem clamp(1.4rem,3.4vw,3.2rem)}
+.mass-figma-row{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2rem);padding:clamp(1.4rem,2.6vw,2.1rem) 0;border-bottom:1px solid var(--line)}
+.mass-figma-row:last-child{border-bottom:0}
+.mass-figma-icon{flex:none;width:78px;height:78px;border-radius:50%;background:#fbf1de;display:flex;align-items:center;justify-content:center;color:#9a7a3d}
+.mass-figma-icon svg{width:36px;height:36px}
+.mass-figma-day{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:600;color:var(--ink)}
+.mass-figma-time{margin-left:auto;text-align:right;font-size:clamp(1.25rem,2vw,1.65rem);font-weight:800;color:#7a1226;white-space:nowrap}
+.mass-figma-time--small{font-size:1rem;font-weight:700;line-height:1.55;white-space:normal}
+.mass-figma-note{grid-column:2;text-align:center;color:var(--muted);font-size:.9rem;margin:0}
+@media(max-width:991.98px){
+  .mass-figma-grid{grid-template-columns:1fr;gap:2.5rem}
+  .mass-figma-intro{padding-bottom:0}
+  .mass-figma-art{width:110%;opacity:.22}
+  .mass-figma-note{grid-column:1}
+}
+@media(max-width:575.98px){
+  .mass-figma{padding:56px 0 72px}
+  .mass-figma-card{border-radius:20px;padding:.4rem 1.2rem}
+  .mass-figma-icon{width:50px;height:50px}
+  .mass-figma-icon svg{width:27px;height:27px}
+  .mass-figma-row{gap:.9rem;padding:1.25rem 0;flex-wrap:wrap}
+  .mass-figma-day{font-size:1.15rem}
+  .mass-figma-time{font-size:1.05rem}
+  .mass-figma-time--small{font-size:.92rem}
+  .mass-figma-btn{padding:.95rem 1.7rem;font-size:1rem}
+}
