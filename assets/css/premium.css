@@ -364,3 +364,46 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .mass-figma-time--small{font-size:.92rem}
   .mass-figma-btn{padding:.95rem 1.7rem;font-size:1rem}
 }
+
+/* ---------- Worship Schedule (About, Figma mockup) ---------- */
+.worship-figma{position:relative;overflow:hidden;background:linear-gradient(180deg,#fdf8ec 0%,#faf2df 100%);padding:clamp(72px,8vw,110px) 0}
+.worship-art{position:absolute;bottom:0;width:min(560px,34%);height:auto;color:var(--gold);opacity:.34;pointer-events:none}
+.worship-art--left{left:-30px}
+.worship-art--right{right:-30px;transform:scaleX(-1)}
+.worship-wrap{position:relative;z-index:1;max-width:1280px}
+.worship-head{text-align:center;margin-bottom:clamp(2.2rem,4vw,3.4rem)}
+.worship-head h2{font-family:var(--font-display);font-size:clamp(2.7rem,4.6vw,4.2rem);font-weight:600;line-height:1.05;color:#7a1226;margin:0 0 1.3rem}
+.worship-open{display:flex;align-items:center;justify-content:center;gap:.7rem;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--muted);margin:0}
+.worship-open svg{width:26px;height:26px;flex:none}
+.worship-card{background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(74,20,32,.12);overflow:hidden;max-width:1180px;margin:0 auto}
+.worship-cols{display:grid;grid-template-columns:repeat(3,1fr);padding:clamp(2rem,3.6vw,3.2rem) clamp(1.4rem,3vw,3rem)}
+.worship-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem;padding:0 clamp(.8rem,2vw,2rem)}
+.worship-col+.worship-col{border-left:1px solid var(--line)}
+.worship-icon{color:#9a7a3d;display:flex}
+.worship-icon svg{width:52px;height:52px}
+.worship-day{font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:600;color:var(--ink)}
+.worship-time{font-family:var(--font-display);font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:700;color:#7a1226;line-height:1.1;white-space:nowrap}
+.worship-special{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem 1.6rem;background:linear-gradient(90deg,#6d0f22,#7a1226 55%,#6d0f22);color:#fff;padding:1.35rem clamp(1.4rem,3vw,3rem)}
+.worship-special-title{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--font-display);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:600;color:#e8c98a;white-space:nowrap}
+.worship-special-title svg{width:34px;height:34px;flex:none}
+.worship-special-divider{width:1px;height:38px;background:rgba(232,201,138,.55)}
+.worship-special-items{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.6rem 1.4rem;font-size:clamp(1rem,1.4vw,1.2rem)}
+.worship-diamond{color:#e8c98a;font-size:.7rem}
+.worship-note{display:flex;align-items:center;justify-content:center;gap:.6rem;text-align:center;color:var(--muted);font-size:1rem;margin:1.8rem 0 0}
+.worship-note svg{width:22px;height:22px;flex:none;color:#9a7a3d}
+@media(max-width:991.98px){.worship-art{width:52%;opacity:.2}}
+@media(max-width:767.98px){
+  .worship-figma{padding:56px 0 64px}
+  .worship-cols{grid-template-columns:1fr;padding:1.6rem 1.4rem;gap:0}
+  .worship-col{padding:1.3rem 0;gap:.55rem}
+  .worship-col+.worship-col{border-left:0;border-top:1px solid var(--line)}
+  .worship-icon svg{width:42px;height:42px}
+  .worship-time{font-size:1.9rem}
+  .worship-special{flex-direction:column;gap:.7rem;text-align:center;padding:1.4rem 1.2rem}
+  .worship-special-divider{display:none}
+  .worship-special-items{flex-direction:column;gap:.45rem}
+  .worship-diamond{display:none}
+  .worship-card{border-radius:20px}
+  .worship-open{font-size:.98rem;padding:0 .5rem}
+  .worship-open svg{width:22px;height:22px}
+}
