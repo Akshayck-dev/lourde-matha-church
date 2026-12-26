@@ -465,3 +465,103 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 #mobileDrawer .sub-caret{color:var(--gold-soft)}
 .nav-item.open .sub-chevron{transform:rotate(180deg)}
 .sub-chevron{transition:transform .3s}
+
+/* ---------- UI polish 2026-12-26: blue sweep / footer / cards / hero / QR ---------- */
+/* 1. remaining blue leftovers -> burgundy/gold */
+.badge-30{background:linear-gradient(135deg,var(--burgundy-soft),var(--burgundy-deep))!important;color:#f7efe0!important;
+  border:1px solid var(--gold-soft);letter-spacing:.06em;padding:.55rem 1.1rem}
+.stat-box{background:var(--paper)!important;color:var(--burgundy)!important;border:1.5px solid var(--line)!important}
+.stat-box:hover{border-color:var(--gold-soft)!important;background:var(--ivory-2)!important}
+.about-shape{background:var(--gold-pale)!important}
+.about-play-button{background:rgba(107,31,42,.92)!important;color:#f7efe0!important}
+.about-video-link:hover .about-play-button,.about-video-link:focus-visible .about-play-button{background:var(--burgundy-deep)!important}
+.vicar-message-card{border:1px solid var(--line-soft)!important;border-bottom:4px solid var(--gold)!important}
+.vicar-message-card h5{color:var(--burgundy-deep)!important;font-family:var(--font-display);font-size:1.3rem;letter-spacing:.03em}
+.vicar-card-name{color:#f7efe0!important}
+.bg-primary,.badge.bg-primary{background:var(--burgundy)!important;color:#f7efe0!important}
+.text-primary{color:var(--burgundy)!important}
+.border-primary{border-color:var(--gold)!important}
+.alert-info{background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink-2)!important;border-radius:var(--radius-lg)}
+/* 2. footer premium */
+.footer-main{position:relative}
+.footer-main::before{content:"";position:absolute;top:-3px;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-soft) 18%,var(--gold) 50%,var(--gold-soft) 82%,transparent)}
+.footer-main h5{color:#fff;position:relative;padding-bottom:.55rem}
+.footer-main h5::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:2px;background:var(--gold);border-radius:2px}
+.footer-contact-item i{color:var(--gold-soft)!important}
+.footer-mass{list-style:none;padding:0;margin:0 0 .8rem}
+.footer-mass li{display:flex;flex-direction:column;gap:1px;padding:.45rem 0;border-bottom:1px solid rgba(233,220,196,.14)}
+.footer-mass li:last-child{border-bottom:0}
+.footer-mass span{color:rgba(233,220,196,.72);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.footer-mass strong{color:#f7efe0;font-size:.95rem;font-weight:700}
+.footer-mass-open{color:var(--gold-soft)!important}
+.footer-bottom-bar{background:var(--burgundy-deep)!important;color:rgba(233,220,196,.8)!important;
+  border-top:1px solid rgba(176,141,79,.45);padding:16px 0!important}
+.footer-bottom-bar a{color:var(--gold-soft)!important}
+/* 3. news / gallery cards (static + CMS-rendered share these classes) */
+.news-card,.ne-card{border:1px solid #dcc08d!important;background:var(--paper)!important;
+  border-radius:var(--radius-lg)!important;overflow:hidden}
+.news-card:hover,.ne-card:hover{transform:translateY(-5px);border-color:var(--gold-soft)!important;box-shadow:var(--shadow-md)!important}
+.news-card .card-body,.ne-card .card-body{padding:1.4rem 1.5rem 1.6rem}
+.news-card .card-title,.ne-card-title{font-family:var(--font-display);color:var(--burgundy-deep)!important}
+.gallery-item{border:1px solid #dcc08d!important;border-radius:var(--radius-lg)!important;background:var(--paper);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.gallery-item:hover{transform:translateY(-5px);border-color:var(--gold-soft)!important;box-shadow:var(--shadow-md)!important}
+/* 4. hero balance */
+.hero-content{padding-left:20px;padding-right:20px}
+.hero-content h1{font-size:clamp(2.5rem,5.2vw,4.2rem);line-height:1.08;text-wrap:balance;margin-bottom:1.1rem}
+.subpage-hero .hero-content h1{font-size:clamp(2.3rem,4.8vw,3.8rem)}
+.hero-content p{max-width:680px;margin-left:auto;margin-right:auto;margin-bottom:1.9rem;text-wrap:balance}
+.hero-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem;margin-top:.4rem}
+.notice-ticker{position:relative;z-index:2}
+@media(max-width:767.98px){
+  .hero-content h1,.subpage-hero .hero-content h1{font-size:clamp(2rem,8.6vw,2.65rem)!important;line-height:1.12}
+  .hero-content p{font-size:1rem;margin-bottom:1.5rem}
+  .hero-buttons{gap:.65rem}
+  .hero-buttons .btn{padding:.72rem 1.35rem!important;min-height:48px}
+  .footer-main h5::after{left:50%;transform:translateX(-50%)}
+  .footer-mass li{align-items:center}
+}
+/* 5. offerings QR premium card */
+.qr-card{background:var(--paper);border:1px solid #dcc08d;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);padding:clamp(1.5rem,3.5vw,2.4rem)}
+.qr-card-main{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.2rem);flex-wrap:wrap}
+.qr-figure{margin:0;text-align:center;flex:none}
+.qr-figure .offering-qr{width:176px;height:176px;border:1px solid var(--line);border-radius:16px;
+  background:#fff;padding:10px;box-shadow:var(--shadow-sm)}
+.qr-figure figcaption{margin-top:.65rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold)}
+.qr-card-text{flex:1;min-width:230px;color:var(--ink-2)}
+.qr-card-text h6{color:var(--burgundy-deep)}
+.upi-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line-soft)}
+.upi-id{color:var(--muted);font-size:.95rem;word-break:break-all}
+.upi-id strong{color:var(--burgundy-deep)}
+.copy-upi-btn{display:inline-flex;align-items:center;background:var(--burgundy);color:#fff;border:1px solid var(--burgundy);
+  border-radius:999px;padding:.65rem 1.4rem;font-family:var(--font-body);font-weight:700;font-size:.9rem;
+  cursor:pointer;box-shadow:0 8px 22px rgba(107,31,42,.18);transition:all .3s var(--ease)}
+.copy-upi-btn:hover{background:var(--burgundy-deep);transform:translateY(-1px)}
+.copy-upi-btn.copied{background:var(--gold);border-color:var(--gold);color:var(--burgundy-deep)}
+@media(max-width:575.98px){
+  .qr-card-main{flex-direction:column;text-align:center}
+  .qr-card-text{min-width:0}
+  .upi-row{flex-direction:column;text-align:center}
+}
+/* blue sweep cont.: homepage admin panel + News & Events section */
+.page-home #parish-administration .container{background:linear-gradient(135deg,var(--ivory-2),var(--gold-pale))!important;border:1px solid var(--line)!important}
+.news-events-redesign{background:linear-gradient(180deg,var(--ivory-2) 0%,var(--ivory) 90%)!important}
+.ne-title{font-family:var(--font-display)!important;color:var(--burgundy-deep)!important;
+  background:linear-gradient(transparent 68%,rgba(176,141,79,.32) 68%)!important}
+.ne-eyebrow{color:var(--gold)!important}
+.ne-eyebrow .ne-line{background:var(--gold)!important}
+.ne-sub{color:var(--muted)!important}
+.btn.ne-viewall{background:var(--burgundy)!important;color:#fff!important;border:1px solid var(--burgundy)!important}
+.btn.ne-viewall:hover{background:var(--burgundy-deep)!important}
+.ne-arrow{color:var(--burgundy)!important;box-shadow:0 6px 20px rgba(74,20,32,.16)!important}
+.ne-arrow:hover{background:var(--burgundy)!important;color:#fff!important}
+.leadership-card .designation-text{color:var(--gold)!important}
+.former-vicars-board-img{border-color:var(--line)!important}
+.lang-toggle{border-color:var(--line)!important}
+.btn.ne-cta{background:var(--burgundy)!important;color:#fff!important;border:1px solid var(--burgundy)!important;border-radius:999px!important}
+.btn.ne-cta:hover{background:var(--burgundy-deep)!important}
+@media(min-width:992px){.footer-main{text-align:left}.footer-links li{text-align:left}}

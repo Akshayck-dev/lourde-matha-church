@@ -263,12 +263,12 @@
                 img.loading = 'lazy';
                 img.onerror = function () {
                     img.remove();
-                    imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
+                    imgWrap.style.background = 'linear-gradient(160deg, #8a3444 0%, #4a1420 100%)';
                 };
                 img.src = item.img;
                 imgWrap.appendChild(img);
             } else {
-                imgWrap.style.background = 'linear-gradient(160deg, #4aa8dd 0%, #1e6fa8 100%)';
+                imgWrap.style.background = 'linear-gradient(160deg, #8a3444 0%, #4a1420 100%)';
             }
             var body = el('div', 'ne-body');
             body.appendChild(el('span', 'ne-badge', item.badge));
