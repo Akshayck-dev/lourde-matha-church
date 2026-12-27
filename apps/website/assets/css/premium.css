@@ -607,3 +607,56 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .fv-period{padding:11px 8px 12px;border-radius:12px}
   .fv-period-value{font-size:1rem}
 }
+
+/* parish administration: model cards (2026-12-27)
+   Scoped to the two Parish Administration sections only, so the
+   hierarchy / former bishops cards keep their existing design.
+   CMS-rendered cards use the same .vicar-card markup inside these
+   sections, so they pick this up with no cms.js change. */
+#parish-admin,#parish-administration{background:linear-gradient(180deg,var(--ivory-2) 0%,var(--ivory) 55%,var(--ivory-2) 100%)}
+#parish-admin .vicar-card,#parish-administration .vicar-card{
+  height:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;text-align:center;
+  background:var(--paper);border:1px solid var(--line-soft);border-radius:24px;
+  padding:36px 22px 30px;box-shadow:var(--shadow-sm);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+#parish-admin .vicar-card:hover,#parish-administration .vicar-card:hover{
+  transform:translateY(-5px);border-color:#dcc08d;box-shadow:var(--shadow-md)}
+#parish-admin .vicar-card-img,#parish-administration .vicar-card-img,
+#parish-admin .vicar-card-avatar,#parish-administration .vicar-card-avatar{
+  position:relative;inset:auto;flex:none;width:152px;height:152px;border-radius:50%;
+  border:2px solid var(--gold-soft);box-shadow:0 0 0 5px rgba(201,171,114,.16),var(--shadow-sm)}
+#parish-admin .vicar-card-img,#parish-administration .vicar-card-img{object-fit:cover;object-position:top center}
+#parish-admin .vicar-card-avatar,#parish-administration .vicar-card-avatar{
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,#f7ecd4 0%,var(--gold-pale) 70%,#e8d7b4 100%)}
+#parish-admin .vicar-card-avatar svg,#parish-administration .vicar-card-avatar svg{width:100%;height:100%;max-height:none}
+#parish-admin .vicar-card-avatar svg circle:first-child,#parish-administration .vicar-card-avatar svg circle:first-child{fill:transparent}
+#parish-admin .vicar-card-avatar svg circle:nth-child(2),#parish-administration .vicar-card-avatar svg circle:nth-child(2),
+#parish-admin .vicar-card-avatar svg path,#parish-administration .vicar-card-avatar svg path{fill:rgba(176,141,79,.55)}
+#parish-admin .vicar-card-body,#parish-administration .vicar-card-body{
+  position:static;display:flex;flex-direction:column;align-items:center;background:none;padding:0;margin-top:24px}
+#parish-admin .vicar-card-name,#parish-administration .vicar-card-name{
+  order:1;color:var(--ink)!important;font-family:var(--font-display);font-weight:700;
+  font-size:1.32rem;line-height:1.3;margin:0;max-width:100%;overflow-wrap:anywhere}
+#parish-admin .vicar-card-role,#parish-administration .vicar-card-role{
+  order:2;color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.24em;
+  text-transform:uppercase;margin:10px 0 0}
+#parish-admin .vicar-card-dates,#parish-administration .vicar-card-dates{
+  order:3;color:var(--muted);font-size:.86rem;line-height:1.55;margin:10px 0 0}
+#parish-administration .admin-slider .swiper-slide{height:auto}
+@media(max-width:767.98px){
+  #parish-admin .vicar-card,#parish-administration .vicar-card{padding:24px 14px 20px;border-radius:20px}
+  #parish-admin .vicar-card-img,#parish-administration .vicar-card-img,
+  #parish-admin .vicar-card-avatar,#parish-administration .vicar-card-avatar{width:104px;height:104px}
+  #parish-admin .vicar-card-body,#parish-administration .vicar-card-body{margin-top:18px}
+  #parish-admin .vicar-card-name,#parish-administration .vicar-card-name{font-size:1.08rem}
+  #parish-admin .vicar-card-role,#parish-administration .vicar-card-role{font-size:.64rem;letter-spacing:.2em}
+  #parish-admin .vicar-card-dates,#parish-administration .vicar-card-dates{font-size:.78rem}
+}
+/* homepage admin slider fallback if Swiper CDN fails: model grid */
+#parish-administration .admin-slider:not(.swiper-initialized) .swiper-wrapper{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#parish-administration .admin-slider:not(.swiper-initialized) .swiper-slide{height:100%}
+@media(max-width:767.98px){
+  #parish-administration .admin-slider:not(.swiper-initialized) .swiper-wrapper{grid-template-columns:repeat(2,1fr);gap:12px}
+}
