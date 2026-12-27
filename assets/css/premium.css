@@ -302,13 +302,13 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .footer-main{text-align:center}
   .footer-links a:hover{padding-left:0}
 }
-/* ticker + badge leftovers */
-.notice-ticker{background:var(--burgundy-deep)!important}
-.notice-ticker-label{background:var(--burgundy)!important;color:#f7efe0!important}
-.notice-ticker-label:hover{background:var(--burgundy-soft)!important;color:#fff!important}
-.notice-ticker-scroll a{color:#f3e9d7!important}
-.notice-ticker-scroll a:hover{color:var(--gold-soft)!important}
-.nt-sep{color:var(--gold-soft)}
+/* notification ticker — orange label tab + ivory strip (model) */
+.notice-ticker{background:var(--paper)!important;padding:0!important;border-bottom:1px solid var(--line)}
+.notice-ticker-label{background:linear-gradient(180deg,#e67e22,#cf6414)!important;color:#fff!important}
+.notice-ticker-label:hover{background:linear-gradient(180deg,#d96f16,#bd560c)!important;color:#fff!important}
+.notice-ticker-scroll a{color:var(--ink)!important}
+.notice-ticker-scroll a:hover{color:var(--burgundy)!important}
+.nt-sep{color:#cf6414}
 .badge-30{background:var(--burgundy)!important;color:#fff!important}
 /* contact v12 page styles -> premium identity */
 .contact-v12{background:var(--ivory)!important;padding:clamp(56px,8vw,96px) 20px!important}
