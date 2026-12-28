@@ -811,22 +811,29 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
 .notice-card p{color:var(--ink-2);margin:0}
 @media(max-width:768px){.notice-board{padding:48px 0}.notice-card{padding:20px}}
 
-/* ---------- mobile hero full screen + sequential fade (no ghosting) ---------- */
-.hero-slider{background:var(--burgundy-deep)}
+/* ---------- mobile hero full screen + crossfade (no maroon flash) ---------- */
+/* Dark neutral fallback only — never the burgundy brand colour, so any
+   sub-frame gap reads as shadow, not a maroon screen. */
+.hero-slider{background:#171013}
 .page-home .hero-slider .swiper-wrapper,.page-home .hero-slider .hero-slide{height:100%!important}
 .page-home .hero-slider .hero-slide picture{position:absolute;inset:0;height:100%}
 .page-home .hero-slider .hero-slide img{width:100%;height:100%;object-fit:cover}
-/* Only the active slide is visible. Outgoing fades out first, then the
-   incoming slide fades in (delay) — no crossfade double text/image. */
-.hero-slider .hero-slide{opacity:0!important;visibility:hidden;pointer-events:none;
-  transition:opacity .35s ease,visibility 0s linear .35s}
-.hero-slider .hero-slide.swiper-slide-active{opacity:1!important;visibility:visible;pointer-events:auto;
-  transition:opacity .5s ease .35s,visibility 0s}
+/* Crossfade with no empty frame: the incoming (active) slide fades in
+   over .8s on top (z 2), while the outgoing slide's fade-out is delayed
+   by the same .8s, so it stays fully opaque underneath until the
+   incoming slide covers it, then fades out unseen. At every frame at
+   least one slide is opaque — no background flash. Text never doubles:
+   outgoing content fades in .25s, incoming content starts at .5s. */
+.hero-slider .hero-slide{opacity:0!important;visibility:hidden;pointer-events:none;z-index:1!important;
+  transition:opacity .8s ease .8s,visibility 0s linear 1.6s}
+.hero-slider .hero-slide.swiper-slide-active,
+.hero-slider .hero-slide.swiper-slide-duplicate-active{opacity:1!important;visibility:visible;pointer-events:auto;z-index:2!important;
+  transition:opacity .8s ease,visibility 0s}
 .hero-slider:not(.swiper-initialized) .hero-slide:first-child{opacity:1!important;visibility:visible;pointer-events:auto}
 .hero-slider .hero-content{opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
 .hero-slider .swiper-slide-active .hero-content,
 .hero-slider:not(.swiper-initialized) .hero-slide:first-child .hero-content{
-  opacity:1;transform:none;transition:opacity .55s ease .6s,transform .55s ease .6s}
+  opacity:1;transform:none;transition:opacity .55s ease .5s,transform .55s ease .5s}
 @media(max-width:991.98px){
   .hero-slider{height:100vh!important;height:100svh!important;min-height:560px}
   .hero-slider .hero-overlay{padding-bottom:56px}
@@ -946,3 +953,11 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
   .desktop-nav .sub-caret{padding:9px 5px 9px 1px}
   .desktop-nav-inner .lang-btn{min-width:28px;min-height:28px;font-size:.66rem;padding:5px 6px}
 }
+
+/* Subpage heroes full screen like home (mobile + desktop) */
+.subpage-hero{height:100vh;height:100svh;min-height:560px;max-height:none;background:#171013}
+.subpage-hero .hero-slide{height:100%}
+.subpage-hero .hero-slide picture{position:absolute;inset:0;height:100%}
+.subpage-hero .hero-slide img{width:100%;height:100%;object-fit:cover}
+.subpage-hero .hero-overlay{align-items:center;padding-bottom:56px}
+@media(min-width:992px){.subpage-hero{min-height:640px}}
