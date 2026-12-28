@@ -597,7 +597,7 @@
         var fallbackHtml = row.innerHTML;
         var frag = document.createDocumentFragment();
         items.forEach(function (item, index) {
-            var col = el('div', 'col-lg-4 col-md-6 col-12');
+            var col = el('div', 'col-lg-4 col-md-6 col-6');
             col.setAttribute('data-aos', 'zoom-in');
             col.setAttribute('data-aos-delay', String((index % 3) * 100));
             var tile = el('div', 'gallery-item shadow-sm h-100');
