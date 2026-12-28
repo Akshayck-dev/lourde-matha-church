@@ -276,7 +276,7 @@ $(function() {
                     disableOnInteraction: false
                 } : false,
                 effect: 'fade',
-                fadeEffect: { crossFade: true },
+                fadeEffect: { crossFade: false },
                 pagination: {
                     el: '.swiper-pagination',
                     clickable: true

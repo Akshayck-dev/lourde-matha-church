@@ -555,7 +555,7 @@
                 loop: items.length > 1,
                 autoplay: items.length > 1 ? { delay: 5000, disableOnInteraction: false } : false,
                 effect: 'fade',
-                fadeEffect: { crossFade: true },
+                fadeEffect: { crossFade: false },
                 pagination: { el: '.swiper-pagination', clickable: true }
             });
         }
