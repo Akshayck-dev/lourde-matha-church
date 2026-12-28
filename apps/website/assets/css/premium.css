@@ -669,3 +669,27 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 @media(max-width:767.98px){
   #parish-administration .admin-slider:not(.swiper-initialized) .swiper-wrapper{grid-template-columns:repeat(2,1fr);gap:12px}
 }
+
+/* ---------- Our Hierarchy: uniform cards, aligned text lines ---------- */
+#hierarchy .row>[class*=col-]{display:flex}
+#hierarchy .vicar-card{width:100%;height:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden}
+#hierarchy .vicar-card-img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 16%}
+#hierarchy .vicar-card-body{position:absolute;left:0;right:0;bottom:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:172px;padding:56px 16px 16px;
+  background:linear-gradient(to top,rgba(43,10,16,.95) 0%,rgba(43,10,16,.72) 48%,rgba(43,10,16,.18) 78%,transparent 100%)}
+#hierarchy .vicar-card-role{display:block;min-height:1.15em;margin:0 0 5px;
+  color:var(--gold-soft);font-size:.66rem;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;line-height:1.15;white-space:nowrap}
+#hierarchy .vicar-card-name{min-height:2.6em;margin:0 0 4px;color:#fff!important;
+  font-family:var(--font-display);font-size:1.08rem;font-weight:600;line-height:1.3}
+#hierarchy .vicar-card-dates{min-height:2.9em;margin:0;color:rgba(255,255,255,.88);
+  font-size:.8rem;line-height:1.45}
+@media(max-width:767.98px){
+  #hierarchy .vicar-card{border-radius:16px}
+  #hierarchy .vicar-card-body{min-height:158px;padding:48px 12px 13px}
+  #hierarchy .vicar-card-role{font-size:.56rem;letter-spacing:.16em}
+  #hierarchy .vicar-card-name{font-size:.94rem}
+  #hierarchy .vicar-card-dates{font-size:.72rem}
+}
