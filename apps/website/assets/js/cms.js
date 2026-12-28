@@ -374,6 +374,27 @@
         row.appendChild(frag);
     }
 
+    // Parish Administration: CMS names/roles are entered in Malayalam.
+    // Render the English name/role as the canonical text; i18n-ml.js maps
+    // these English strings back to the exact CMS Malayalam, so the EN/ML
+    // toggle switches names without a reload. Unknown members (new CMS
+    // entries) keep their CMS text as entered.
+    var ADMIN_NAME_EN = {
+        'റവ. ഫാ. അലക്സ് താണിക്കുന്നേൽ': 'Rev. Fr. Alex Thannikunnel',
+        'സതീഷ് മാത്യു കൊല്ലപ്പള്ളിയിൽ': 'Satheesh Mathew Kollappalliyil',
+        'സെബാസ്റ്റ്യൻ V D വലിയകുന്നത്ത്': 'Sebastian V D Valiyakunnathu',
+        'സിജു ആനിത്തോട്ടത്തിൽ': 'Siju Anithottathil',
+        'ജോയി സ്കറിയ (ജോയി) തോലാംപാറയിൽ': 'Joy Scaria Tholamparayil',
+        'ജോയി സ്കറിയ തോലാംപാറയിൽ': 'Joy Scaria Tholamparayil'
+    };
+    var ADMIN_ROLE_EN = {
+        'വികാരി': 'Vicar',
+        'കൈക്കാരൻ': 'Kaikkaran',
+        'കൈക്കാരന്മാർ': 'Kaikkaran',
+        'കപ്പിയാർ': 'Kappiyar',
+        'ദേവാലയ ശുശ്രൂഷി': 'Kappiyar'
+    };
+
     function adminCard(member, mediaById, extraClass, showDesc) {
         var card = el('div', 'vicar-card' + (extraClass ? ' ' + extraClass : ''));
         var avatar = el('span', 'vicar-card-avatar');
@@ -384,7 +405,7 @@
         var photo = imageUrl(member, 'photo', 'photoId', mediaById);
         if (photo) {
             var img = el('img', 'vicar-card-img');
-            img.alt = member.memberName || 'Parish administration';
+            img.alt = ADMIN_NAME_EN[(member.memberName || '').trim()] || member.memberName || 'Parish administration';
             img.loading = 'lazy';
             img.onerror = function () { img.remove(); }; // avatar stays visible
             img.onload = function () { avatar.classList.add('d-none'); };
@@ -393,9 +414,12 @@
         }
 
         var body = el('div', 'vicar-card-body');
-        var role = member.displayTitle || member.designation || '';
+        var cmsRole = (member.displayTitle || '').trim();
+        var role = ADMIN_ROLE_EN[cmsRole] || member.designation || cmsRole;
+        if (role === 'Kaikkarans') role = 'Kaikkaran';
         if (role) body.appendChild(el('span', 'vicar-card-role', role));
-        body.appendChild(el('h5', 'vicar-card-name', member.memberName || role));
+        var name = ADMIN_NAME_EN[(member.memberName || '').trim()] || member.memberName || role;
+        body.appendChild(el('h5', 'vicar-card-name', name));
         if (showDesc && member.description) {
             body.appendChild(el('p', 'vicar-card-dates', truncate(member.description, 90)));
         }

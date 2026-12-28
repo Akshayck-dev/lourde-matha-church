@@ -1,6 +1,12 @@
 /* Malayalam translations for the EN/ML toggle (custom dictionary, no Google Translate).
    Key = normalized English text (or @attr|value for attributes). */
 const I18N_ML = {
+ "Rev. Fr. Alex Thannikunnel": "റവ. ഫാ. അലക്സ് താണിക്കുന്നേൽ",
+ "Satheesh Mathew Kollappalliyil": "സതീഷ് മാത്യു കൊല്ലപ്പള്ളിയിൽ",
+ "Sebastian V D Valiyakunnathu": "സെബാസ്റ്റ്യൻ V D വലിയകുന്നത്ത്",
+ "Siju Anithottathil": "സിജു ആനിത്തോട്ടത്തിൽ",
+ "Joy Scaria Tholamparayil": "ജോയി സ്കറിയ (ജോയി) തോലാംപാറയിൽ",
+ "Kaikkaran": "കൈക്കാരൻ",
  "Notice": "അറിയിപ്പ്",
  "All News & Events": "എല്ലാ വാർത്തകളും പരിപാടികളും",
  "LATEST UPDATES": "ഏറ്റവും പുതിയ വിവരങ്ങൾ",
@@ -177,7 +183,7 @@ const I18N_ML = {
  "Idukki, Kerala 685585, India": "ഇടുക്കി, കേരളം 685585, ഇന്ത്യ",
  "Join us for the sacred Triduum and Easter celebrations. Detailed service timings are announced in the Sunday bulletin and on the parish notice board.": "വിശുദ്ധ ത്രിദുവും ഈസ്റ്റർ ആഘോഷങ്ങളും കൂടി ഞങ്ങളോടൊപ്പം ചേരൂ. വിശദമായ ശുശ്രൂഷാ സമയങ്ങൾ ഞായറാഴ്ച ബുള്ളറ്റിനിലും ഇടവക അറിയിപ്പ് ബോർഡിലും അറിയിക്കും.",
  "Kaikkarans": "കൈക്കാരന്മാർ",
- "Kappiyar": "കപ്പിയാർ",
+ "Kappiyar": "ദേവാലയ ശുശ്രൂഷി",
  "Kerala": "കേരളം",
  "Kolapra – Thalayanadu Rd, Idukki, Kerala 685585": "കൊളപ്ര – തലയനാട് റോഡ്, ഇടുക്കി, കേരളം 685585",
  "Kolapra – Thalayanadu Road,": "കൊളപ്ര – തലയനാട് റോഡ്,",
