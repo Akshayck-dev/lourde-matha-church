@@ -857,3 +857,14 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 
 /* Administration anchors */
 #hierarchy,#parish-admin,#former-bishops,#former-vicars{scroll-margin-top:90px}
+
+/* About: OUR PARISH text top-aligned with image (no blank space above).
+   Row was align-items-center and left column (image+stats) is taller,
+   pushing the shorter text column down. */
+.page-about section.about-section{padding:40px 0 48px!important}
+.page-about section.about-section>.container>.row:first-child{align-items:flex-start!important}
+.page-about section.about-section .content-wrapper{padding-top:6px}
+@media(max-width:991.98px){
+  .page-about section.about-section{padding:28px 0 36px!important}
+  .page-about section.about-section .content-wrapper{padding-top:0}
+}
