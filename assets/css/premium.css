@@ -985,3 +985,14 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
 .btn-read-more,.btn-apply-now-premium,.btn-login,.btn-about,
 .contact-strip .btn,.final-cta-banner .btn,.hero-buttons .btn{
   display:inline-flex;align-items:center;justify-content:center;text-align:center}
+
+/* Section divider (2026-12-28): gold line + small cross,
+   replacing the former three-star ornament site-wide. */
+.ornament{position:relative;width:min(190px,52vw);height:20px;
+  margin:12px auto 20px;color:var(--gold);font-size:0;line-height:0}
+.ornament::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  transform:translateY(-50%);
+  background:linear-gradient(90deg,transparent 0,var(--gold-soft) 18%,var(--gold) 41%,transparent 41%,transparent 59%,var(--gold) 59%,var(--gold-soft) 82%,transparent 100%)}
+.ornament::after{content:"\2020";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-54%);font-family:var(--font-display);
+  font-size:1.05rem;font-weight:600;line-height:1;color:var(--gold)}
