@@ -889,3 +889,17 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
 @media(max-width:991.98px){
   .page-about .about-parish-img{height:420px}
 }
+
+/* Desktop spacing rhythm: Administration/Offerings/News/Gallery/Services
+   sections 56px top/bottom (112px between sections), same as Home/About.
+   Figma Mass/Worship (110px) and heroes untouched; mobile unchanged.
+   Offerings QR section keeps its tighter 2.2rem (user asked spaces removed). */
+@media(min-width:992px){
+  .page-administration section.section,
+  .page-offerings section.section,
+  .page-news section.section,
+  .page-gallery section.section,
+  .page-services section.section{padding:56px 0!important}
+  .page-news section.notice-board{padding:56px 0}
+  .page-offerings section.section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!important}
+}
