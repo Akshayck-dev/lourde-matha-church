@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getNews, getEvents, getNotifications, getSliders,
-  getGalleryAlbums, getParishAdministration, getMediaAssets,
+  getGalleryAlbums, getGalleryImages, getParishAdministration, getMediaAssets,
 } from '../api/services';
 import { asList } from '../utils/helpers';
 import Icon from '../components/Icon';
 
-// Live counts per section. Gallery Images has no list endpoint and the
-// API returns 500 for it, so its card always shows "—".
+// Live counts per section. Gallery Images has no global list endpoint,
+// so its count is summed per album after albums load.
 const CARDS = [
   { key: 'news', label: 'News', path: '/news', icon: 'news', tile: 'blue', fetch: getNews },
   { key: 'events', label: 'Events', path: '/events', icon: 'events', tile: 'purple', fetch: getEvents },
@@ -23,7 +23,8 @@ const CARDS = [
 function validDate(value) {
   if (!value) return null;
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date;
+  if (Number.isNaN(date.getTime()) || date.getFullYear() < 2000) return null;
+  return date;
 }
 
 function firstValidDate(...values) {
@@ -184,6 +185,12 @@ export default function Dashboard() {
       setData(nextData);
       setFailed(nextFailed);
       setLoading(false);
+      const albums = nextData.albums || [];
+      Promise.allSettled(albums.map((a) => getGalleryImages(a.albumId))).then((rs) => {
+        if (cancelled) return;
+        const total = rs.reduce((sum, r) => sum + (r.status === 'fulfilled' ? asList(r.value).length : 0), 0);
+        setData((prev) => ({ ...prev, galleryImages: Array(total) }));
+      });
     });
     return () => {
       cancelled = true;
@@ -222,9 +229,7 @@ export default function Dashboard() {
                 <small>Open section ↗</small>
               </span>
               <span className="stat-count">
-                {card.fetch == null
-                  ? '—'
-                  : loading
+                {loading
                     ? '…'
                     : failed.includes(card.key)
                       ? '—'

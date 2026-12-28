@@ -92,7 +92,7 @@ export default function GalleryImagesPage() {
         <div>
           <h1>Gallery Images</h1>
           <p>
-            {albumId && !error
+            {loading ? 'Loading…' : albumId && !error
               ? `${items.length} image${items.length === 1 ? '' : 's'} in this album`
               : 'Manage photos by album.'}
           </p>
