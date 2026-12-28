@@ -272,7 +272,7 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .footer-main .social-links a:hover{background:var(--gold);border-color:var(--gold);color:var(--burgundy-deep);transform:translateY(-2px)}
 .footer-bottom,.footer-main .border-top{border-top:1px solid rgba(233,220,196,.16)!important}
 .floating-buttons{gap:12px!important;bottom:22px!important;right:18px!important}
-.floating-buttons a.whatsapp-btn,.floating-buttons a.apply-now-btn{border-radius:50%!important}
+.floating-buttons a.whatsapp-btn,.floating-buttons a.apply-now-btn{border-radius:50%!important;background:#25d366!important;background-image:none!important}
 .floating-buttons a{box-sizing:border-box!important;width:56px!important;height:56px!important;min-width:56px!important;padding:0!important;border-radius:50%!important;box-shadow:0 12px 30px rgba(43,10,16,.30)!important;border:1px solid rgba(255,253,248,.55)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 .floating-buttons a span{display:none!important}
 .floating-buttons a i{font-size:25px!important;width:auto!important;height:auto!important;color:#fff!important;margin:0!important;line-height:1!important}
