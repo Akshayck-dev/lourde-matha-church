@@ -1,6 +1,9 @@
 /* Malayalam translations for the EN/ML toggle (custom dictionary, no Google Translate).
    Key = normalized English text (or @attr|value for attributes). */
 const I18N_ML = {
+ "Rates for Religious Services": "തിരുക്കർമ്മങ്ങളുടെ നിരക്ക്",
+ "Please Note": "ശ്രദ്ധിക്കുക",
+ "Sunday Bulletin — weekly announcements at the church entrance": "ഞായറാഴ്ച ബുള്ളറ്റിൻ — ആഴ്ചത്തെ അറിയിപ്പുകൾ പള്ളി മുഖപ്പിൽ",
  "Honoring the dedicated priests who have served our parish community.": "ഞങ്ങളുടെ ഇടവക സമൂഹത്തെ സേവിച്ച സമർപ്പിത വൈദികരെ ആദരിക്കുന്നു.",
  "Period of Service": "സേവനകാലം",
  "View More": "കൂടുതൽ കാണുക",

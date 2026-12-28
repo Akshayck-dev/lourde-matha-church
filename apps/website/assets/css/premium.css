@@ -767,3 +767,12 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .footer-main .footer-logo h5::after{display:none}
 .footer-main .footer-mass li{align-items:flex-start;text-align:left}
 .footer-main .footer-mass-open{text-align:left}
+
+/* ---------- site cleanup: blue sweep complete ---------- */
+.page-services .course-card-v3 .icon-box-v3,.icon-box-v3.icon-teal,.icon-box-v3.icon-navy,.icon-box-v3.icon-cyan,.icon-box-v3.icon-emerald,.icon-box-v3.icon-purple,.icon-box-v3.icon-orange,.icon-box-v3.icon-rose,.icon-box-v3.icon-maroon,.page-services .service-mini-icon,.service-mini-icon,.icon-box-premium.blue,.icon-blue{background:linear-gradient(135deg,var(--burgundy-soft),var(--burgundy-deep))!important;box-shadow:0 8px 18px rgba(74,20,32,.22)!important;color:#fff!important}
+.page-services .course-card-v3 .category-tag,.course-card-v3 .category-tag{color:var(--gold)!important}
+.page-services .course-card-v3 .card-title{color:var(--burgundy-deep)!important}
+.page-services .course-card-v3{border-color:var(--line)!important;box-shadow:var(--shadow-sm)!important}
+.page-services .course-card-v3:hover{box-shadow:var(--shadow-md)!important}
+.badge.bg-primary{background:var(--burgundy)!important;color:#fff!important}
+.icon-circle{background:var(--gold-pale)!important;color:var(--burgundy)!important}
