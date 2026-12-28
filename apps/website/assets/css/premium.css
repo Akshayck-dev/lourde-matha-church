@@ -810,6 +810,9 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 
 /* ---------- mobile hero full screen + sequential fade (no ghosting) ---------- */
 .hero-slider{background:var(--burgundy-deep)}
+.page-home .hero-slider .swiper-wrapper,.page-home .hero-slider .hero-slide{height:100%!important}
+.page-home .hero-slider .hero-slide picture{position:absolute;inset:0;height:100%}
+.page-home .hero-slider .hero-slide img{width:100%;height:100%;object-fit:cover}
 /* Only the active slide is visible. Outgoing fades out first, then the
    incoming slide fades in (delay) — no crossfade double text/image. */
 .hero-slider .hero-slide{opacity:0!important;visibility:hidden;pointer-events:none;
@@ -824,6 +827,12 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 @media(max-width:991.98px){
   .hero-slider{height:100vh!important;height:100svh!important;min-height:560px}
   .hero-slider .hero-overlay{padding-bottom:56px}
+}
+/* Desktop hero full screen too: hero itself fills the viewport height,
+   content centred, notifications ticker below the fold. */
+@media(min-width:992px){
+  .page-home .hero-slider{height:100vh!important;height:100svh!important;min-height:640px}
+  .page-home .hero-slider .hero-overlay{align-items:center;padding-bottom:56px}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-slider .hero-slide,.hero-slider .hero-content{transition:none!important}
