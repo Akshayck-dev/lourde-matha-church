@@ -868,3 +868,21 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .page-about section.about-section{padding:28px 0 36px!important}
   .page-about section.about-section .content-wrapper{padding-top:0}
 }
+
+/* About: parish image shorter so its bottom lines up with the right
+   content column; stats sit in one full-width row below both columns
+   (no blank space beside them). */
+.page-about .about-parish-img{display:block;width:100%;max-width:440px;margin-inline:auto;object-fit:cover;object-position:center 24%}
+@media(min-width:992px){
+  .page-about .about-parish-img{height:535px}
+  .page-about section.about-section .about-stats-staggered{grid-template-columns:repeat(4,1fr);margin-top:28px!important}
+}
+@media(min-width:992px) and (max-width:1079.98px){
+  .page-about .about-parish-img{height:562px}
+}
+@media(min-width:1200px){
+  .page-about .about-parish-img{height:545px}
+}
+@media(max-width:991.98px){
+  .page-about .about-parish-img{height:420px}
+}
