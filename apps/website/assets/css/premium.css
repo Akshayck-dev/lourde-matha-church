@@ -996,3 +996,29 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
 .ornament::after{content:"\2020";position:absolute;left:50%;top:50%;
   transform:translate(-50%,-54%);font-family:var(--font-display);
   font-size:1.05rem;font-weight:600;line-height:1;color:var(--gold)}
+
+/* Modals desktop neat centre (2026-12-28): every modal centred
+   vertically + horizontally, tidy width/padding, round close.
+   Mobile unchanged. */
+@media (min-width:992px){
+  .modal .modal-dialog{margin:1.75rem auto}
+  .modal .modal-dialog-centered{display:flex;align-items:center;
+    min-height:calc(100% - 3.5rem)}
+  .modal .modal-dialog:not(.modal-lg):not(.modal-sm):not(.modal-xl){max-width:560px}
+  .modal .modal-dialog.modal-lg{max-width:760px}
+  .modal .modal-dialog.modal-sm{max-width:400px}
+  .modal .modal-content{width:100%;border:0;border-radius:20px;
+    box-shadow:0 24px 64px rgba(43,10,16,.28);overflow:hidden}
+  .modal .modal-body{padding:2.5rem!important;max-height:82vh;overflow-y:auto}
+  .modal .modal-header{padding:1.75rem 2.5rem 0}
+  .modal .btn-close,.modal .btn-close-custom{position:absolute;top:16px;right:16px;
+    width:38px;height:38px;margin:0!important;padding:0;border:0;border-radius:50%;
+    background-color:rgba(107,31,42,.08);background-size:14px;opacity:1;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:1.35rem;line-height:1;color:var(--burgundy-deep);cursor:pointer;z-index:5}
+  .modal .btn-close:hover,.modal .btn-close-custom:hover{background-color:rgba(107,31,42,.16)}
+  .legacy-modal-overlay{align-items:center;justify-content:center;padding:24px}
+  .legacy-modal-content{max-width:460px;padding:36px 32px;border-radius:20px}
+  .testimonial-modal-v2{align-items:center;justify-content:center;padding:24px}
+  .testim-modal-content{max-width:440px;padding:36px 32px;border-radius:20px}
+}
