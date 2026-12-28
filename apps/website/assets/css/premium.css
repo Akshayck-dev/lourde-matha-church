@@ -721,3 +721,12 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   #hierarchy .vicar-card-name,#former-bishops .vicar-card-name{font-size:.9rem}
   #hierarchy .vicar-card-role,#former-bishops .vicar-card-role{font-size:.56rem;letter-spacing:.1em}
 }
+
+/* Former Vicars view more/less */
+#former-vicars.fv-collapsed .row>[class*="col-"]:nth-child(n+9){display:none}
+#former-vicars.fv-expanded .row>[class*="col-"]:nth-child(n+9){animation:fvFadeUp .55s ease both}
+#former-vicars.fv-expanded .row>[class*="col-"]:nth-child(n+9) .fv-card{opacity:1!important;transform:none}
+@keyframes fvFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.fv-toggle-icon{transition:transform .35s ease}
+.fv-toggle[aria-expanded="true"] .fv-toggle-icon{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){#former-vicars.fv-expanded .row>[class*="col-"]:nth-child(n+9){animation:none}.fv-toggle-icon{transition:none}}
