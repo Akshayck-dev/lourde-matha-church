@@ -425,7 +425,10 @@
         }
         var phone = member.phone || member.mobile || member.phoneNumber || member.mobileNumber || member.contactNumber || '+91 4862 258 257';
         var phoneLink = el('a', 'vicar-card-phone');
-        phoneLink.href = 'tel:' + String(phone).replace(/[^+\d]/g, '');
+        var digits = String(phone).replace(/\D/g, '');
+        if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+        if (digits.length === 10) digits = '91' + digits;
+        phoneLink.href = 'tel:+' + digits;
         phoneLink.innerHTML = '<i class="fas fa-phone-alt" aria-hidden="true"></i> ';
         phoneLink.appendChild(document.createTextNode(phone));
         body.appendChild(phoneLink);
