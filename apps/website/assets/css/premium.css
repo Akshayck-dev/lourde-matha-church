@@ -534,17 +534,18 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 }
 /* 5. offerings QR premium card */
 .qr-card{background:var(--paper);border:1px solid #dcc08d;border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-md);padding:clamp(1.5rem,3.5vw,2.4rem)}
-.qr-card-main{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.2rem);flex-wrap:wrap}
+  box-shadow:var(--shadow-md);padding:clamp(1rem,2.2vw,1.4rem)}
+.qr-card-main{display:flex;align-items:center;gap:clamp(1rem,2.2vw,1.5rem);flex-wrap:wrap}
+section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!important}
 .qr-figure{margin:0;text-align:center;flex:none}
-.qr-figure .offering-qr{width:176px;height:176px;border:1px solid var(--line);border-radius:16px;
+.qr-figure .offering-qr{width:152px;height:152px;border:1px solid var(--line);border-radius:16px;
   background:#fff;padding:10px;box-shadow:var(--shadow-sm)}
-.qr-figure figcaption{margin-top:.65rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;
+.qr-figure figcaption{margin-top:.45rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;
   text-transform:uppercase;color:var(--gold)}
 .qr-card-text{flex:1;min-width:230px;color:var(--ink-2)}
 .qr-card-text h6{color:var(--burgundy-deep)}
 .upi-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line-soft)}
+  margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line-soft)}
 .upi-id{color:var(--muted);font-size:.95rem;word-break:break-all}
 .upi-id strong{color:var(--burgundy-deep)}
 .copy-upi-btn{display:inline-flex;align-items:center;background:var(--btn-gold);color:var(--burgundy-deep);border:1px solid var(--btn-gold-border);
@@ -555,7 +556,9 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 @media(max-width:575.98px){
   .qr-card-main{flex-direction:column;text-align:center}
   .qr-card-text{min-width:0}
-  .upi-row{flex-direction:column;text-align:center}
+  .upi-row{flex-direction:column;text-align:center;gap:.6rem}
+  .qr-card{padding:1rem}
+  section:has(.qr-card){padding-top:1.4rem!important;padding-bottom:1.4rem!important}
 }
 /* blue sweep cont.: homepage admin panel + News & Events section */
 .page-home #parish-administration .container{background:linear-gradient(135deg,var(--ivory-2),var(--gold-pale))!important;border:1px solid var(--line)!important}
@@ -602,21 +605,21 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .fv-avatar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .fv-avatar svg{width:62%;height:auto}
 .fv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
-.fv-name{font-family:var(--font-body);font-weight:800;color:var(--ink);
-  font-size:1.12rem;line-height:1.5;margin:24px 0 20px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.fv-name{font-family:'Noto Sans Malayalam','Manrope',sans-serif;font-weight:700;color:var(--ink);
+  font-size:1.05rem;line-height:1.55;margin:24px 0 20px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .fv-period{margin-top:auto;width:100%;background:var(--ivory-2);border:1px solid var(--line-soft);
   border-radius:14px;padding:14px 12px 15px}
 .fv-period-label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;
   text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.fv-period-value{display:block;font-family:var(--font-display);font-size:1.18rem;font-weight:700;
-  color:var(--burgundy);letter-spacing:.02em;line-height:1.3}
+.fv-period-value{display:block;font-family:'Manrope','Noto Sans Malayalam',sans-serif;font-size:.95rem;font-weight:600;
+  color:var(--burgundy-deep);letter-spacing:0;line-height:1.35;font-variant-numeric:tabular-nums}
 @media(max-width:767.98px){
   .fv-card{padding:24px 14px 16px;border-radius:20px}
   .fv-photo{width:104px;height:104px}
   .fv-name{font-size:.9rem;margin:16px 0 14px;line-height:1.45}
   .fv-period{padding:7px 6px 8px;border-radius:10px}
   .fv-period-label{font-size:.58rem;letter-spacing:.16em;margin-bottom:2px}
-  .fv-period-value{font-size:.75rem;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+  .fv-period-value{font-size:.82rem;letter-spacing:0;line-height:1.25;white-space:nowrap}
 }
 
 /* parish administration: model cards (2026-12-27)
@@ -857,3 +860,32 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 
 /* Administration anchors */
 #hierarchy,#parish-admin,#former-bishops,#former-vicars{scroll-margin-top:90px}
+
+/* About: OUR PARISH text top-aligned with image (no blank space above).
+   Row was align-items-center and left column (image+stats) is taller,
+   pushing the shorter text column down. */
+.page-about section.about-section{padding:40px 0 48px!important}
+.page-about section.about-section>.container>.row:first-child{align-items:flex-start!important}
+.page-about section.about-section .content-wrapper{padding-top:6px}
+@media(max-width:991.98px){
+  .page-about section.about-section{padding:28px 0 36px!important}
+  .page-about section.about-section .content-wrapper{padding-top:0}
+}
+
+/* About: parish image shorter so its bottom lines up with the right
+   content column; stats sit in one full-width row below both columns
+   (no blank space beside them). */
+.page-about .about-parish-img{display:block;width:100%;max-width:440px;margin-inline:auto;object-fit:cover;object-position:center 24%}
+@media(min-width:992px){
+  .page-about .about-parish-img{height:535px}
+  .page-about section.about-section .about-stats-staggered{grid-template-columns:repeat(4,1fr);margin-top:28px!important}
+}
+@media(min-width:992px) and (max-width:1079.98px){
+  .page-about .about-parish-img{height:562px}
+}
+@media(min-width:1200px){
+  .page-about .about-parish-img{height:545px}
+}
+@media(max-width:991.98px){
+  .page-about .about-parish-img{height:420px}
+}

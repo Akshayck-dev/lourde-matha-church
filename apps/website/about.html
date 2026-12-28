@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/bootstrap.css?v=7.0">
     <link rel="stylesheet" href="./assets/css/main.css?v=103.0">
-    <link rel="stylesheet" href="./assets/css/premium.css?v=4.0">
+    <link rel="stylesheet" href="./assets/css/premium.css?v=4.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
@@ -37,7 +37,7 @@
                         <h1>About Lourde Matha Church</h1>
                         <p>Lourde Matha Church is a Catholic parish at Thalayanadu, Idukki — serving the faithful under the patronage of Our Lady of Lourdes since 26 October 1935.</p>
                         <div class="hero-buttons">
-                                    <a href="services#schedule" class="btn btn-outline">Mass Timings</a>
+                                    <a href="about#worship-schedule" class="btn btn-outline">Mass Timings</a>
                                     <a href="gallery" class="btn btn-outline">Gallery</a>
                         </div>
                     </div>
@@ -56,39 +56,8 @@
                             <div class="about-shape shape-1 d-none d-lg-block"></div>
                             <div class="about-shape shape-2 d-none d-lg-block"></div>
                             
-                            <img src="./assets/images/gallery-real-01-sm.jpg" alt="Lourde Matha Church, Thalayanadu" class="img-fluid rounded shadow-lg mb-lg-4" loading="lazy" width="800" height="600" style="max-width: 440px; width: 100%;">
+                            <img src="./assets/images/gallery-real-01-sm.jpg" alt="Lourde Matha Church, Thalayanadu" class="img-fluid rounded shadow-lg about-parish-img" loading="lazy" width="800" height="600">
                             
-                            <!-- Stats Grid Staggered (Desktop ONLY) -->
-                            <div class="about-stats-staggered d-none d-lg-grid mt-4">
-                                <div class="stat-item">
-                                    <i class="fas fa-history stat-icon"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-num">90+ Years</span>
-                                        <span class="stat-text">Of Faith</span>
-                                    </div>
-                                </div>
-                                <div class="stat-item">
-                                    <i class="fas fa-church stat-icon"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-num">Est. 1935</span>
-                                        <span class="stat-text">Parish</span>
-                                    </div>
-                                </div>
-                                <div class="stat-item">
-                                    <i class="fas fa-clock stat-icon"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-num">Open Daily</span>
-                                        <span class="stat-text">6 AM – 8 PM</span>
-                                    </div>
-                                </div>
-                                <div class="stat-item">
-                                    <i class="fas fa-map-marker-alt stat-icon"></i>
-                                    <div class="stat-info">
-                                        <span class="stat-num">Idukki</span>
-                                        <span class="stat-text">Kerala</span>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <div class="col-lg-6 text-center text-lg-start content-wrapper">
@@ -119,64 +88,39 @@
                     </div>
                 </div>
 
-                <!-- Desktop features grid (Reduced Spacing) -->
-                <div class="row mt-4 pt-4 g-4 border-top d-none d-md-flex">
-                    <div class="col-md-4 col-12 text-center" data-aos="fade-up" data-aos-delay="100">
-                        <div class="p-4 feature-card h-100">
-                            <i class="fas fa-church fa-2x text-gold mb-3"></i>
-                            <h4>Catholic Parish</h4>
-                            <p class="small text-muted">Rooted in the faith and traditions of the Catholic Church since 1935.</p>
+                <!-- Stats Grid Staggered (Desktop ONLY) -->
+                <div class="about-stats-staggered d-none d-lg-grid mt-4">
+                    <div class="stat-item">
+                        <i class="fas fa-history stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-num">90+ Years</span>
+                            <span class="stat-text">Of Faith</span>
                         </div>
                     </div>
-                    <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="200">
-                        <div class="p-4 feature-card h-100">
-                            <i class="fas fa-cross fa-2x text-gold mb-3"></i>
-                            <h4>Daily Holy Mass</h4>
-                            <p class="small text-muted">Morning and evening Mass every day, with Sunday celebrations for the whole parish.</p>
+                    <div class="stat-item">
+                        <i class="fas fa-church stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-num">Est. 1935</span>
+                            <span class="stat-text">Parish</span>
                         </div>
                     </div>
-                    <div class="col-md-4 text-center" data-aos="fade-up" data-aos-delay="300">
-                        <div class="p-4 feature-card h-100">
-                            <i class="fas fa-hands-praying fa-2x text-gold mb-3"></i>
-                            <h4>Marian Devotion</h4>
-                            <p class="small text-muted">Under the mantle of Our Lady of Lourdes — novena on the 11th of every month.</p>
+                    <div class="stat-item">
+                        <i class="fas fa-clock stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-num">Open Daily</span>
+                            <span class="stat-text">6 AM – 8 PM</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Mobile features carousel (Reduced Spacing) -->
-                <div id="featuresCarousel" class="carousel slide d-md-none mt-4 pt-4 border-top" data-bs-ride="carousel" data-bs-interval="3100">
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <div class="text-center p-4">
-                                <i class="fas fa-church fa-2x text-gold mb-3"></i>
-                                <h4>Catholic Parish</h4>
-                                <p class="small text-muted px-4">Rooted in the faith and traditions of the Catholic Church since 1935.</p>
-                            </div>
+                    <div class="stat-item">
+                        <i class="fas fa-map-marker-alt stat-icon"></i>
+                        <div class="stat-info">
+                            <span class="stat-num">Idukki</span>
+                            <span class="stat-text">Kerala</span>
                         </div>
-                        <div class="carousel-item">
-                            <div class="text-center p-4">
-                                <i class="fas fa-cross fa-2x text-gold mb-3"></i>
-                                <h4>Daily Holy Mass</h4>
-                                <p class="small text-muted px-4">Morning and evening Mass every day, with Sunday celebrations for the whole parish.</p>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="text-center p-4">
-                                <i class="fas fa-hands-praying fa-2x text-gold mb-3"></i>
-                                <h4>Marian Devotion</h4>
-                                <p class="small text-muted px-4">Under the mantle of Our Lady of Lourdes — novena on the 11th of every month.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-indicators" style="position: relative; margin-top: 10px; margin-bottom: 0;">
-                        <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="0" class="active bg-gold" aria-current="true"></button>
-                        <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="1" class="bg-gold"></button>
-                        <button type="button" data-bs-target="#featuresCarousel" data-bs-slide-to="2" class="bg-gold"></button>
                     </div>
                 </div>
 
-                <!-- Stats Grid (Mobile ONLY) -->
+<!-- Stats Grid (Mobile ONLY) -->
                 <div class="row d-lg-none mt-4 text-center">
                     <div class="col-12">
                         <div class="d-flex flex-wrap justify-content-center gap-2">
