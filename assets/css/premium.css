@@ -776,3 +776,10 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .page-services .course-card-v3:hover{box-shadow:var(--shadow-md)!important}
 .badge.bg-primary{background:var(--burgundy)!important;color:#fff!important}
 .icon-circle{background:var(--gold-pale)!important;color:var(--burgundy)!important}
+
+/* ---------- ministry/org cards: centred logo + title ---------- */
+.org-card{align-items:center!important;text-align:center!important}
+.org-card .org-logo{display:block;margin-left:auto!important;margin-right:auto!important}
+.org-card .org-logo-emoji{text-align:center}
+.org-card .org-name{color:var(--burgundy)!important;text-align:center}
+.org-card .org-desc{text-align:center}
