@@ -369,6 +369,12 @@
         if (showDesc && member.description) {
             body.appendChild(el('p', 'vicar-card-dates', truncate(member.description, 90)));
         }
+        var phone = member.phone || member.mobile || member.phoneNumber || member.mobileNumber || member.contactNumber || '+91 4862 258 257';
+        var phoneLink = el('a', 'vicar-card-phone');
+        phoneLink.href = 'tel:' + String(phone).replace(/[^+\d]/g, '');
+        phoneLink.innerHTML = '<i class="fas fa-phone-alt" aria-hidden="true"></i> ';
+        phoneLink.appendChild(document.createTextNode(phone));
+        body.appendChild(phoneLink);
         card.appendChild(body);
         return card;
     }
