@@ -3,6 +3,8 @@
 const I18N_ML = {
  "Honoring the dedicated priests who have served our parish community.": "ഞങ്ങളുടെ ഇടവക സമൂഹത്തെ സേവിച്ച സമർപ്പിത വൈദികരെ ആദരിക്കുന്നു.",
  "Period of Service": "സേവനകാലം",
+ "View More": "കൂടുതൽ കാണുക",
+ "View Less": "കുറച്ച് കാണുക",
  "Former": "മുൻ",
  "Vicars": "വികാരിമാർ",
  "Copy UPI ID": "UPI ID പകർത്തുക",

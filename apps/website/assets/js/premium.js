@@ -38,3 +38,31 @@
     document.addEventListener('DOMContentLoaded', init);
   } else { init(); }
 })();
+
+/* Former Vicars: show first 8, View More expands all */
+(function(){
+  'use strict';
+  function init(){
+    var sec=document.getElementById('former-vicars');
+    if(!sec) return;
+    var btn=sec.querySelector('.fv-toggle');
+    if(!btn) return;
+    var label=btn.querySelector('.fv-toggle-label');
+    btn.addEventListener('click',function(){
+      var expanded=sec.classList.toggle('fv-expanded');
+      sec.classList.toggle('fv-collapsed',!expanded);
+      btn.setAttribute('aria-expanded',String(expanded));
+      var ml=document.documentElement.lang==='ml'||document.body.classList.contains('lang-ml');
+      if(label) label.textContent=expanded?(ml?'കുറച്ച് കാണുക':'View Less'):(ml?'കൂടുതൽ കാണുക':'View More');
+      if(expanded){
+        sec.querySelectorAll('.row>[class*="col-"]').forEach(function(el,i){
+          if(i>=8){el.classList.add('aos-animate');el.style.opacity='1';el.style.transform='none';}
+        });
+        if(window.AOS&&AOS.refresh) AOS.refresh();
+      }else{
+        sec.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
