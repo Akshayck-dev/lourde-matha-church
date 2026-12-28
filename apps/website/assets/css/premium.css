@@ -961,3 +961,27 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
 .subpage-hero .hero-slide img{width:100%;height:100%;object-fit:cover}
 .subpage-hero .hero-overlay{align-items:center;padding-bottom:56px}
 @media(min-width:992px){.subpage-hero{min-height:640px}}
+
+/* Mobile spacing normalize (2026-12-28): ~40px section padding,
+   compact contact strip. Desktop unchanged. */
+@media(max-width:767.98px){
+  section.section,section.notice-board,section.mass-figma,section.worship-figma,
+  section.heritage-figma,section.final-cta-banner{padding-top:40px!important;padding-bottom:40px!important}
+  section.section:has(.qr-card){padding-top:22px!important;padding-bottom:22px!important}
+  .contact-strip .row{--bs-gutter-y:8px}
+  .contact-strip .p-4{padding:12px 16px!important}
+  .contact-strip i.fa-2x{font-size:1.6rem;margin-bottom:.5rem!important}
+  .contact-strip h5{margin-bottom:.35rem}
+  .contact-strip .text-center.mt-4{margin-top:1rem!important}
+  .heritage-grid{gap:1.8rem}
+  .section .mt-5{margin-top:1.5rem!important}
+  .v12-map-section{padding-bottom:40px!important}
+}
+
+/* CTA button text centred (2026-12-28): text + arrow/icon centred
+   inside the pill on mobile and desktop. */
+.btn,.btn-custom,.btn-primary-custom,.apply-btn,.apply-course-btn,
+.btn-submit-premium,.btn-read-premium,.btn-apply-premium,.btn-premium-outline,
+.btn-read-more,.btn-apply-now-premium,.btn-login,.btn-about,
+.contact-strip .btn,.final-cta-banner .btn,.hero-buttons .btn{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center}
