@@ -679,26 +679,39 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   #parish-administration .admin-slider:not(.swiper-initialized) .swiper-wrapper{grid-template-columns:repeat(2,1fr);gap:12px}
 }
 
-/* ---------- Our Hierarchy: uniform cards, aligned text lines ---------- */
-#hierarchy .row>[class*=col-]{display:flex}
-#hierarchy .vicar-card{width:100%;height:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden}
-#hierarchy .vicar-card-img{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:50% 16%}
-#hierarchy .vicar-card-body{position:absolute;left:0;right:0;bottom:0;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  min-height:172px;padding:56px 16px 16px;
-  background:linear-gradient(to top,rgba(43,10,16,.95) 0%,rgba(43,10,16,.72) 48%,rgba(43,10,16,.18) 78%,transparent 100%)}
-#hierarchy .vicar-card-role{display:block;min-height:1.15em;margin:0 0 5px;
-  color:var(--gold-soft);font-size:.66rem;font-weight:800;letter-spacing:.2em;
-  text-transform:uppercase;line-height:1.15;white-space:nowrap}
-#hierarchy .vicar-card-name{min-height:2.6em;margin:0 0 4px;color:#fff!important;
-  font-family:var(--font-display);font-size:1.08rem;font-weight:600;line-height:1.3}
-#hierarchy .vicar-card-dates{min-height:2.9em;margin:0;color:rgba(255,255,255,.88);
-  font-size:.8rem;line-height:1.45}
+/* ---------- Hierarchy + Former Bishops: text below photo, white card ----------
+   Photo on top (uniform aspect), centred text below on paper white,
+   matching Administration / Former Vicars cards. Reserved line
+   heights keep role / name / description aligned across each row. */
+#hierarchy,#former-bishops{background:linear-gradient(180deg,var(--ivory-2) 0%,var(--ivory) 55%,var(--ivory-2) 100%)}
+#hierarchy .row>[class*=col-],#former-bishops .row>[class*=col-]{display:flex}
+#hierarchy .vicar-card,#former-bishops .vicar-card{
+  width:100%;height:100%;aspect-ratio:auto;display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--line-soft);border-radius:24px;
+  overflow:hidden;box-shadow:var(--shadow-sm);text-align:center;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+#hierarchy .vicar-card:hover,#former-bishops .vicar-card:hover{
+  transform:translateY(-5px);border-color:#dcc08d;box-shadow:var(--shadow-md)}
+#hierarchy .vicar-card-img,#former-bishops .vicar-card-img{
+  position:static;inset:auto;flex:none;width:100%;height:auto;aspect-ratio:1/1;
+  object-fit:cover;object-position:50% 16%;border-bottom:2px solid var(--gold-soft)}
+#hierarchy .vicar-card-body,#former-bishops .vicar-card-body{
+  position:static;flex:1;display:flex;flex-direction:column;align-items:center;
+  background:none;padding:22px 18px 24px}
+#hierarchy .vicar-card-role,#former-bishops .vicar-card-role{
+  display:block;min-height:1.3em;margin:0 0 7px;color:var(--gold);
+  font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;line-height:1.3}
+#hierarchy .vicar-card-name,#former-bishops .vicar-card-name{
+  min-height:2.6em;margin:0 0 6px;color:var(--burgundy-deep)!important;
+  font-family:var(--font-display);font-size:1.28rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#hierarchy .vicar-card-dates,#former-bishops .vicar-card-dates{
+  min-height:4.5em;margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
 @media(max-width:767.98px){
-  #hierarchy .vicar-card{border-radius:16px}
-  #hierarchy .vicar-card-body{min-height:158px;padding:48px 12px 13px}
-  #hierarchy .vicar-card-role{font-size:.56rem;letter-spacing:.16em}
-  #hierarchy .vicar-card-name{font-size:.94rem}
-  #hierarchy .vicar-card-dates{font-size:.72rem}
+  #hierarchy .vicar-card,#former-bishops .vicar-card{border-radius:18px}
+  #hierarchy .vicar-card-body,#former-bishops .vicar-card-body{padding:16px 10px 18px}
+  #hierarchy .vicar-card-role,#former-bishops .vicar-card-role{
+    min-height:2.6em;font-size:.58rem;letter-spacing:.15em}
+  #hierarchy .vicar-card-name,#former-bishops .vicar-card-name{font-size:1.02rem}
+  #hierarchy .vicar-card-dates,#former-bishops .vicar-card-dates{
+    min-height:6em;font-size:.74rem}
 }
