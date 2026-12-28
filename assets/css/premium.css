@@ -834,8 +834,25 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .page-home .hero-slider{height:100vh!important;height:100svh!important;min-height:640px}
   .page-home .hero-slider .hero-overlay{align-items:center;padding-bottom:56px}
 }
+/* Ken Burns slow zoom on the active hero image: odd slides zoom in
+   (1 -> 1.08), even slides zoom out (1.08 -> 1) over ~6.5s ease.
+   Sequential fade (no ghosting) is untouched. */
+.hero-slider .hero-slide{overflow:hidden}
+.hero-slider .hero-slide img{transform-origin:50% 42%;will-change:transform}
+@keyframes hero-kenburns-in{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes hero-kenburns-out{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* prev keeps the same animation (forwards) so the image does not snap
+   back while it fades out; it resets only once fully hidden. */
+.hero-slider .hero-slide.swiper-slide-active img,
+.hero-slider .hero-slide.swiper-slide-prev img,
+.hero-slider:not(.swiper-initialized) .hero-slide:first-child img{
+  animation:hero-kenburns-in 6.5s cubic-bezier(.22,.61,.36,1) forwards}
+.hero-slider .hero-slide:nth-child(even).swiper-slide-active img,
+.hero-slider .hero-slide:nth-child(even).swiper-slide-prev img{
+  animation-name:hero-kenburns-out}
 @media(prefers-reduced-motion:reduce){
   .hero-slider .hero-slide,.hero-slider .hero-content{transition:none!important}
+  .hero-slider .hero-slide img{transform:none!important;animation:none!important}
 }
 
 /* Administration anchors */
