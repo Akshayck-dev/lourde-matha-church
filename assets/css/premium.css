@@ -668,12 +668,12 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 #parish-admin .row>[class*=col],#parish-administration .row>[class*=col]{display:flex}
 #parish-admin .row .vicar-card,#parish-administration .row .vicar-card{width:100%}
 @media(max-width:767.98px){
-  #parish-admin .vicar-card,#parish-administration .vicar-card{padding:24px 14px 20px;border-radius:20px}
+  #parish-admin .vicar-card,#parish-administration .vicar-card{padding:16px 10px 14px;border-radius:18px}
   #parish-admin .vicar-card-img,#parish-administration .vicar-card-img,
-  #parish-admin .vicar-card-avatar,#parish-administration .vicar-card-avatar{width:104px;height:104px}
-  #parish-admin .vicar-card-body,#parish-administration .vicar-card-body{margin-top:18px}
-  #parish-admin .vicar-card-name,#parish-administration .vicar-card-name{font-size:1.08rem}
-  #parish-admin .vicar-card-role,#parish-administration .vicar-card-role{font-size:.64rem;letter-spacing:.2em}
+  #parish-admin .vicar-card-avatar,#parish-administration .vicar-card-avatar{width:92px;height:92px}
+  #parish-admin .vicar-card-body,#parish-administration .vicar-card-body{margin-top:12px}
+  #parish-admin .vicar-card-name,#parish-administration .vicar-card-name{font-size:1.02rem}
+  #parish-admin .vicar-card-role,#parish-administration .vicar-card-role{font-size:.62rem;letter-spacing:.18em;margin:6px 0 8px}
   #parish-admin .vicar-card-dates,#parish-administration .vicar-card-dates{font-size:.78rem}
   #parish-admin .vicar-card-phone,#parish-administration .vicar-card-phone{font-size:.74rem;padding:5px 8px;gap:5px}
 }
