@@ -731,3 +731,48 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .fv-toggle-icon{transition:transform .35s ease}
 .fv-toggle[aria-expanded="true"] .fv-toggle-icon{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){#former-vicars.fv-expanded .row>[class*="col-"]:nth-child(n+9){animation:none}.fv-toggle-icon{transition:none}}
+
+/* footer alignment (2026-12-28): all content kept, neat grid */
+.footer-main{padding-bottom:clamp(40px,5vw,56px)}
+.footer-main .row{align-items:flex-start}
+.footer-main .footer-col>h5{margin-top:0;line-height:1.25}
+.footer-main .den-contact-list{margin-top:0!important}
+.footer-main .footer-links{margin:0}
+.footer-main .footer-contact-item{grid-template-columns:20px 1fr!important;gap:9px!important;margin-bottom:10px!important}
+.footer-main .footer-contact-item i{margin-top:2px!important;font-size:14px!important}
+@media(min-width:992px){
+  .footer-main{text-align:left}
+  .footer-main .footer-logo{align-items:flex-start!important}
+  .footer-main .footer-logo h5{padding-top:2px}
+}
+@media(max-width:991.98px){
+  .footer-main{text-align:left}
+  .footer-main .footer-col:not(:first-child){text-align:left}
+  .footer-main .footer-col:not(:first-child) h5::after{left:0;transform:none}
+  .footer-main .footer-mass li{align-items:flex-start}
+  .footer-main .footer-links a:hover{padding-left:0}
+  .footer-main .contact-section .den-contact-list{display:block}
+}
+@media(max-width:767.98px){
+  .footer-main{padding-top:44px}
+  .footer-main .footer-col>h5{font-size:1.12rem;margin-bottom:.9rem}
+  .footer-main .footer-links li{margin-bottom:.5rem}
+  .footer-main .footer-mass li{padding:.4rem 0}
+  .footer-main .footer-mass strong{font-size:.88rem}
+  .footer-main .footer-mass-open{font-size:.8rem;line-height:1.45}
+  .footer-main .footer-contact-item{grid-template-columns:16px 1fr!important;gap:7px!important}
+  .footer-main .footer-contact-item a,.footer-main .footer-contact-item span{font-size:.8rem!important;line-height:1.45;overflow-wrap:anywhere}
+}
+.footer-main .footer-col>h5{text-align:left!important}
+.footer-main .footer-logo h5::after{display:none}
+.footer-main .footer-mass li{align-items:flex-start;text-align:left}
+.footer-main .footer-mass-open{text-align:left}
+
+/* ---------- site cleanup: blue sweep complete ---------- */
+.page-services .course-card-v3 .icon-box-v3,.icon-box-v3.icon-teal,.icon-box-v3.icon-navy,.icon-box-v3.icon-cyan,.icon-box-v3.icon-emerald,.icon-box-v3.icon-purple,.icon-box-v3.icon-orange,.icon-box-v3.icon-rose,.icon-box-v3.icon-maroon,.page-services .service-mini-icon,.service-mini-icon,.icon-box-premium.blue,.icon-blue{background:linear-gradient(135deg,var(--burgundy-soft),var(--burgundy-deep))!important;box-shadow:0 8px 18px rgba(74,20,32,.22)!important;color:#fff!important}
+.page-services .course-card-v3 .category-tag,.course-card-v3 .category-tag{color:var(--gold)!important}
+.page-services .course-card-v3 .card-title{color:var(--burgundy-deep)!important}
+.page-services .course-card-v3{border-color:var(--line)!important;box-shadow:var(--shadow-sm)!important}
+.page-services .course-card-v3:hover{box-shadow:var(--shadow-md)!important}
+.badge.bg-primary{background:var(--burgundy)!important;color:#fff!important}
+.icon-circle{background:var(--gold-pale)!important;color:var(--burgundy)!important}
