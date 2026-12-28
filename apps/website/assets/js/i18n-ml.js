@@ -380,6 +380,7 @@ const I18N_ML = {
  "at Thalayanadu, on the Kolapra–Thalayanadu Road in Idukki district, Kerala. From a humble beginning, the parish has grown into a vibrant spiritual home for the Catholic families of the region.": "തലയനാട്, ഇടുക്കി ജില്ലയിലെ കൊളപ്ര–തലയനാട് റോഡിലാണ്. എളിയ തുടക്കത്തിൽ നിന്ന്, ഈ ഇടവക പ്രദേശത്തെ കത്തോലിക്കാ കുടുംബങ്ങളുടെ ഊർജ്ജസ്വലമായ ആത്മീയ ഭവനമായി വളർന്നു.",
  "© 2026 Lourde Matha Church, Thalayanadu. All Rights Reserved.": "© 2026 ലൂർദ്ദ് മാതാ ചർച്ച്, തലയനാട്. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.",
  "നിരക്കുകൾ ഇടവക ഓഫീസുമായി ബന്ധപ്പെട്ട് ഉറപ്പാക്കുക — Rates will be updated here; please contact the parish office.": "നിരക്കുകൾ ഇടവക ഓഫീസുമായി ബന്ധപ്പെട്ട് ഉറപ്പാക്കുക — നിരക്കുകൾ ഇവിടെ അപ്ഡേറ്റ് ചെയ്യും; ഇടവക ഓഫീസുമായി ബന്ധപ്പെടുക.",
+ "നിരക്കുകൾ ഇടവക ഓഫീസുമായി ബന്ധപ്പെട്ട് ഉറപ്പാക്കുക — Please confirm with the parish office before sending.": "അയയ്ക്കുന്നതിന് മുമ്പ് നിരക്കുകൾ ഇടവക ഓഫീസുമായി ബന്ധപ്പെട്ട് ഉറപ്പാക്കുക.",
  "✔ Thank you!": "✔ നന്ദി!",
  "@alt|Church sanctuary": "പള്ളിയുടെ അൾത്താര ഭാഗം",
  "@alt|Front view of Lourde Matha Church, Thalayanadu": "തലയനാട് ലൂർദ്ദ് മാതാ ചർച്ചിന്റെ മുൻവശ കാഴ്ച",
