@@ -614,8 +614,9 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
   .fv-card{padding:24px 14px 16px;border-radius:20px}
   .fv-photo{width:104px;height:104px}
   .fv-name{font-size:.9rem;margin:16px 0 14px;line-height:1.45}
-  .fv-period{padding:11px 8px 12px;border-radius:12px}
-  .fv-period-value{font-size:1rem}
+  .fv-period{padding:7px 6px 8px;border-radius:10px}
+  .fv-period-label{font-size:.58rem;letter-spacing:.16em;margin-bottom:2px}
+  .fv-period-value{font-size:.75rem;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
 }
 
 /* parish administration: model cards (2026-12-27)
