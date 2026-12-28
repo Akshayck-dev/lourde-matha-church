@@ -731,3 +731,17 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .fv-toggle-icon{transition:transform .35s ease}
 .fv-toggle[aria-expanded="true"] .fv-toggle-icon{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){#former-vicars.fv-expanded .row>[class*="col-"]:nth-child(n+9){animation:none}.fv-toggle-icon{transition:none}}
+
+/* ---------- footer simple 2026-12-28 ---------- */
+.footer-simple{background:var(--burgundy-deep)!important;text-align:center!important;padding:42px 0 30px!important}
+.footer-simple-brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;margin-bottom:14px}
+.footer-simple-brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(176,141,79,.55)}
+.footer-simple-brand span{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;color:#fff;letter-spacing:.01em}
+.footer-simple-tagline{max-width:520px;margin:0 auto 18px;color:rgba(233,220,196,.78)!important;font-size:.94rem;line-height:1.6}
+.footer-simple-social{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+.footer-simple-divider{width:56px;height:2px;background:var(--gold);border-radius:2px;margin:0 auto 18px;opacity:.85}
+.footer-simple-copy{color:rgba(233,220,196,.85);font-size:.88rem;margin:0 0 4px}
+.footer-simple-powered{color:rgba(233,220,196,.65);font-size:.82rem;margin:0}
+.footer-simple-powered a{color:var(--gold-soft);text-decoration:none}
+.footer-simple-powered a:hover{color:#fff}
+@media(max-width:768px){.footer-simple{padding:34px 0 24px!important}.footer-simple-brand span{font-size:1.45rem}.footer-simple-tagline{font-size:.9rem;padding:0 8px}}
