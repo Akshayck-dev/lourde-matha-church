@@ -178,7 +178,7 @@
                 var message = (n.message || '').trim();
                 if (message && message !== text) text = text ? text + ' — ' + message : message;
                 var link = el('a', null, truncate(text, 160));
-                link.href = safeUrl(n.redirectUrl, 'news#notices');
+                link.href = safeUrl(n.redirectUrl, 'news#notice-board');
                 var sep = el('span', 'nt-sep', '✦');
                 sep.setAttribute('aria-hidden', 'true');
                 frag.appendChild(link);
@@ -191,6 +191,36 @@
         track.style.animation = 'none';
         void track.offsetWidth;
         track.style.animation = '';
+    }
+
+    function renderNoticeBoard(notifications) {
+        var list = document.getElementById('noticeBoardList');
+        if (!list || !notifications) return; // failure: keep empty state
+        var items = notifications
+            .filter(isPublished)
+            .filter(function (n) { return inWindow(n, 'startDate', 'expiryDate'); })
+            .sort(function (a, b) {
+                if (!!b.isImportant !== !!a.isImportant) return b.isImportant ? 1 : -1;
+                var order = byOrder(a, b);
+                if (order !== 0) return order;
+                return (parseDate(b.startDate) || 0) - (parseDate(a.startDate) || 0);
+            })
+            .slice(0, 9);
+        if (!items.length) return; // empty state stays, like the reference
+        var frag = document.createDocumentFragment();
+        items.forEach(function (n) {
+            var card = el('article', 'notice-card');
+            var meta = el('div', 'notice-card-meta');
+            var dateText = formatDate(n.startDate);
+            if (dateText) meta.appendChild(el('span', 'notice-card-date', dateText));
+            if (n.isImportant) meta.appendChild(el('span', 'notice-card-badge', 'Important'));
+            if (meta.childNodes.length) card.appendChild(meta);
+            if ((n.title || '').trim()) card.appendChild(el('h3', null, n.title.trim()));
+            if ((n.message || '').trim()) card.appendChild(el('p', null, n.message.trim()));
+            frag.appendChild(card);
+        });
+        list.textContent = '';
+        list.appendChild(frag);
     }
 
     function sortedNews(news) {
@@ -573,20 +603,21 @@
 
     function start() {
         var hasTicker = !!document.querySelector('.notice-ticker-scroll');
+        var hasNoticeBoard = !!document.getElementById('noticeBoardList');
         var hasHero = !!document.querySelector('.hero-slider');
         var hasCarousel = !!document.getElementById('newsCarousel');
         var hasNewsGrid = !!document.querySelector('.news-card');
         var hasAdminSlider = !!document.querySelector('.admin-slider');
         var hasAdminGrid = !!document.getElementById('parish-admin');
         var hasGallery = !!document.querySelector('#gallery-start .row');
-        if (!hasTicker && !hasHero && !hasCarousel && !hasNewsGrid && !hasAdminSlider && !hasAdminGrid && !hasGallery) return;
+        if (!hasTicker && !hasNoticeBoard && !hasHero && !hasCarousel && !hasNewsGrid && !hasAdminSlider && !hasAdminGrid && !hasGallery) return;
 
         var needNewsEvents = hasCarousel || hasNewsGrid;
         var needAdmin = hasAdminSlider || hasAdminGrid;
         var needMedia = hasHero || needNewsEvents || needAdmin || hasGallery;
 
         Promise.all([
-            hasTicker ? apiGet('/GetNotifications') : null,
+            (hasTicker || hasNoticeBoard) ? apiGet('/GetNotifications') : null,
             needNewsEvents ? apiGet('/GetNews') : null,
             needNewsEvents ? apiGet('/GetEvents') : null,
             hasHero ? apiGet('/GetSliders') : null,
@@ -599,6 +630,7 @@
                 if (m && m.mediaId != null) mediaById[m.mediaId] = m;
             });
             try { renderTicker(results[0]); } catch (e) { /* keep hardcoded */ }
+            try { renderNoticeBoard(results[0]); } catch (e) { /* keep empty state */ }
             try { renderHomeCarousel(results[1], results[2], mediaById); } catch (e) { /* keep hardcoded */ }
             try { renderNewsGrid(results[1], results[2], mediaById); } catch (e) { /* keep hardcoded */ }
             try { renderHero(results[3], mediaById); } catch (e) { /* keep hardcoded */ }

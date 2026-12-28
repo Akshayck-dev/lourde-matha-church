@@ -1,6 +1,14 @@
 /* Malayalam translations for the EN/ML toggle (custom dictionary, no Google Translate).
    Key = normalized English text (or @attr|value for attributes). */
 const I18N_ML = {
+ "Notice": "അറിയിപ്പ്",
+ "All News & Events": "എല്ലാ വാർത്തകളും പരിപാടികളും",
+ "LATEST UPDATES": "ഏറ്റവും പുതിയ വിവരങ്ങൾ",
+ "Board": "ബോർഡ്",
+ "What's happening around the parish this month.": "ഈ മാസം ഇടവകയിൽ നടക്കുന്ന കാര്യങ്ങൾ.",
+ "No active notices at this time.": "ഇപ്പോൾ സജീവമായ അറിയിപ്പുകളൊന്നുമില്ല.",
+ "Check back soon for parish updates and announcements.": "ഇടവക വിവരങ്ങൾക്കും അറിയിപ്പുകൾക്കുമായി ഉടൻ വീണ്ടും പരിശോധിക്കുക.",
+ "Important": "പ്രധാനം",
  "Rates for Religious Services": "തിരുക്കർമ്മങ്ങളുടെ നിരക്ക്",
  "Please Note": "ശ്രദ്ധിക്കുക",
  "Sunday Bulletin — weekly announcements at the church entrance": "ഞായറാഴ്ച ബുള്ളറ്റിൻ — ആഴ്ചത്തെ അറിയിപ്പുകൾ പള്ളി മുഖപ്പിൽ",
