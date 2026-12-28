@@ -977,3 +977,11 @@ section:has(.qr-card){padding-top:2.2rem!important;padding-bottom:2.2rem!importa
   .section .mt-5{margin-top:1.5rem!important}
   .v12-map-section{padding-bottom:40px!important}
 }
+
+/* CTA button text centred (2026-12-28): text + arrow/icon centred
+   inside the pill on mobile and desktop. */
+.btn,.btn-custom,.btn-primary-custom,.apply-btn,.apply-course-btn,
+.btn-submit-premium,.btn-read-premium,.btn-apply-premium,.btn-premium-outline,
+.btn-read-more,.btn-apply-now-premium,.btn-login,.btn-about,
+.contact-strip .btn,.final-cta-banner .btn,.hero-buttons .btn{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center}
