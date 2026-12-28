@@ -803,3 +803,24 @@ label,.form-label{font-weight:600;color:var(--ink);font-size:.88rem;letter-spaci
 .notice-card h3{color:var(--burgundy-deep);font-size:1.35rem;margin:0 0 8px}
 .notice-card p{color:var(--ink-2);margin:0}
 @media(max-width:768px){.notice-board{padding:48px 0}.notice-card{padding:20px}}
+
+/* ---------- mobile hero full screen + sequential fade (no ghosting) ---------- */
+.hero-slider{background:var(--burgundy-deep)}
+/* Only the active slide is visible. Outgoing fades out first, then the
+   incoming slide fades in (delay) — no crossfade double text/image. */
+.hero-slider .hero-slide{opacity:0!important;visibility:hidden;pointer-events:none;
+  transition:opacity .35s ease,visibility 0s linear .35s}
+.hero-slider .hero-slide.swiper-slide-active{opacity:1!important;visibility:visible;pointer-events:auto;
+  transition:opacity .5s ease .35s,visibility 0s}
+.hero-slider:not(.swiper-initialized) .hero-slide:first-child{opacity:1!important;visibility:visible;pointer-events:auto}
+.hero-slider .hero-content{opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .25s ease}
+.hero-slider .swiper-slide-active .hero-content,
+.hero-slider:not(.swiper-initialized) .hero-slide:first-child .hero-content{
+  opacity:1;transform:none;transition:opacity .55s ease .6s,transform .55s ease .6s}
+@media(max-width:991.98px){
+  .hero-slider{height:100vh!important;height:100svh!important;min-height:560px}
+  .hero-slider .hero-overlay{padding-bottom:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-slider .hero-slide,.hero-slider .hero-content{transition:none!important}
+}
