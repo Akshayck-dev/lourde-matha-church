@@ -52,14 +52,14 @@ export function dateInputToIso(value) {
 export function formatDateTime(value) {
   if (!value) return '—';
   const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value);
+  if (Number.isNaN(d.getTime()) || d.getFullYear() < 2000) return '—';
   return d.toLocaleString();
 }
 
 export function formatDate(value) {
   if (!value) return '—';
   const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value);
+  if (Number.isNaN(d.getTime()) || d.getFullYear() < 2000) return '—';
   return d.toLocaleDateString();
 }
 

@@ -87,7 +87,7 @@ export default function MediaLibrary() {
       <div className="head">
         <div>
           <h1>Media Library</h1>
-          <p>{items.length} asset{items.length === 1 ? '' : 's'}</p>
+          <p>{loading ? 'Loading…' : `${items.length} asset${items.length === 1 ? '' : 's'}`}</p>
         </div>
         <div className="actions">
           <button type="button" className="btn" onClick={load} disabled={loading}>

@@ -72,6 +72,7 @@ export function ModuleList({ module }) {
   }, [module]);
 
   useEffect(() => {
+    setItems([]);
     load();
   }, [load]);
 
@@ -103,7 +104,7 @@ export function ModuleList({ module }) {
       <div className="head">
         <div>
           <h1>{module.label}</h1>
-          <p>{items.length} {items.length === 1 ? module.singular.toLowerCase() : module.plural}</p>
+          <p>{loading ? 'Loading…' : `${items.length} ${items.length === 1 ? module.singular.toLowerCase() : module.plural}`}</p>
         </div>
         <div className="actions">
           <button type="button" className="btn" onClick={load} disabled={loading}>
